@@ -1,0 +1,332 @@
+{
+ "type": "FeatureCollection",
+ "name": "SIG_Kel7_Aksesibilitas_Fasilitas_Kesehatan_Polygon",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "ZNA-01",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.401684,
+       0.607978
+      ],
+      [
+       101.401684,
+       0.610378
+      ],
+      [
+       101.399284,
+       0.610378
+      ],
+      [
+       101.399284,
+       0.607978
+      ],
+      [
+       101.401684,
+       0.607978
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "tipe": "polygon",
+    "kode": "ZNA-01",
+    "nama": "Zona Rumbai Bukit (Jl. Sri Palas)",
+    "jenis_objek": "Polygon",
+    "kondisi": "Terbatas",
+    "aksesibilitas": "Sulit",
+    "luas_km2": 0.07,
+    "jumlah_fasilitas": 1,
+    "fasilitas": [
+     "PKM-01"
+    ],
+    "keterangan": "Zona berdiri sendiri: hanya Puskesmas Rumbai Bukit di Jl. Sri Palas, jauh dari jangkauan klaster fasilitas kesehatan lain."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ZNA-02",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.428894,
+       0.567677
+      ],
+      [
+       101.429263,
+       0.56797
+      ],
+      [
+       101.429263,
+       0.57037
+      ],
+      [
+       101.423269,
+       0.570897
+      ],
+      [
+       101.420869,
+       0.570897
+      ],
+      [
+       101.415762,
+       0.570735
+      ],
+      [
+       101.415762,
+       0.568335
+      ],
+      [
+       101.42216,
+       0.567917
+      ],
+      [
+       101.426494,
+       0.567677
+      ],
+      [
+       101.428894,
+       0.567677
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "tipe": "polygon",
+    "kode": "ZNA-02",
+    "nama": "Zona Umban Sari",
+    "jenis_objek": "Polygon",
+    "kondisi": "Baik",
+    "aksesibilitas": "Mudah",
+    "luas_km2": 0.47,
+    "jumlah_fasilitas": 7,
+    "fasilitas": [
+     "PKM-02",
+     "KLN-01",
+     "KLN-02",
+     "APT-02",
+     "APT-04",
+     "PDK-02",
+     "APT-06"
+    ],
+    "keterangan": "Zona pelayanan fasilitas kesehatan (4 jenis fasilitas)."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ZNA-03",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.43608,
+       0.5582
+      ],
+      [
+       101.445493,
+       0.559287
+      ],
+      [
+       101.445493,
+       0.561687
+      ],
+      [
+       101.441793,
+       0.562694
+      ],
+      [
+       101.439393,
+       0.562694
+      ],
+      [
+       101.431939,
+       0.561107
+      ],
+      [
+       101.431939,
+       0.558707
+      ],
+      [
+       101.43368,
+       0.5582
+      ],
+      [
+       101.43608,
+       0.5582
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "tipe": "polygon",
+    "kode": "ZNA-03",
+    "nama": "Zona Meranti Pandak – Limbungan Baru (Jl. Kayangan)",
+    "jenis_objek": "Polygon",
+    "kondisi": "Baik",
+    "aksesibilitas": "Sangat Mudah",
+    "luas_km2": 0.59,
+    "jumlah_fasilitas": 10,
+    "fasilitas": [
+     "KLN-03",
+     "PKM-03",
+     "PKM-04",
+     "APT-01",
+     "APT-05",
+     "APT-07",
+     "APT-08",
+     "PDK-03",
+     "RS-04",
+     "APT-09"
+    ],
+    "keterangan": "Zona pelayanan fasilitas kesehatan (5 jenis fasilitas)."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ZNA-04",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.447944,
+       0.55928
+      ],
+      [
+       101.450786,
+       0.559882
+      ],
+      [
+       101.450786,
+       0.562282
+      ],
+      [
+       101.450282,
+       0.565943
+      ],
+      [
+       101.444333,
+       0.570505
+      ],
+      [
+       101.441933,
+       0.570505
+      ],
+      [
+       101.441933,
+       0.568105
+      ],
+      [
+       101.445544,
+       0.55928
+      ],
+      [
+       101.447944,
+       0.55928
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "tipe": "polygon",
+    "kode": "ZNA-04",
+    "nama": "Zona Limbungan (Jl. Sembilang – Jl. Paus)",
+    "jenis_objek": "Polygon",
+    "kondisi": "Terbatas",
+    "aksesibilitas": "Mudah",
+    "luas_km2": 0.81,
+    "jumlah_fasilitas": 4,
+    "fasilitas": [
+     "KLN-04",
+     "KLN-05",
+     "KLN-06",
+     "KLN-10"
+    ],
+    "keterangan": "Zona pelayanan fasilitas kesehatan (1 jenis fasilitas)."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ZNA-05",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.456832,
+       0.495571
+      ],
+      [
+       101.456832,
+       0.497971
+      ],
+      [
+       101.448849,
+       0.536194
+      ],
+      [
+       101.436941,
+       0.538769
+      ],
+      [
+       101.434541,
+       0.538769
+      ],
+      [
+       101.423876,
+       0.536234
+      ],
+      [
+       101.423876,
+       0.533834
+      ],
+      [
+       101.454432,
+       0.495571
+      ],
+      [
+       101.456832,
+       0.495571
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "tipe": "polygon",
+    "kode": "ZNA-05",
+    "nama": "Zona Senapelan – Sukajadi – Tangkerang (Jl. Riau, Jl. Ahmad Yani & Jl. Jend. Sudirman)",
+    "jenis_objek": "Polygon",
+    "kondisi": "Baik",
+    "aksesibilitas": "Sedang",
+    "luas_km2": 7.84,
+    "jumlah_fasilitas": 10,
+    "fasilitas": [
+     "KLN-07",
+     "KLN-08",
+     "KLN-09",
+     "PDK-01",
+     "PKM-05",
+     "RS-01",
+     "APT-03",
+     "RS-02",
+     "RS-03",
+     "RS-05"
+    ],
+    "keterangan": "Zona pelayanan fasilitas kesehatan (5 jenis fasilitas)."
+   }
+  }
+ ]
+}
