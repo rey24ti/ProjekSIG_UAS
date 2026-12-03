@@ -1199,6 +1199,128 @@
       .sidebar-header h1 { font-size: 0.95rem; }
       .ol-popup { min-width: 190px; max-width: 240px; }
     }
+
+    /* =====================================================================
+       FLOATING LEGEND CARD (MINIMIZABLE)
+       ===================================================================== */
+    .legend-card {
+      position: absolute;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1000;
+      width: 280px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: var(--shadow-lg);
+      padding: 16px 18px;
+      font-family: var(--font);
+      color: var(--ink);
+      transition: all 0.25s ease;
+    }
+
+    .legend-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .legend-card-header h4 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .legend-badge {
+      display: inline-block;
+      background: var(--green-600);
+      color: var(--white);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .legend-toggle-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--green-50);
+      color: var(--ink-soft);
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex: 0 0 auto;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .legend-toggle-btn:hover {
+      background: var(--green-600);
+      color: var(--white);
+      border-color: var(--green-600);
+    }
+
+    .legend-card-body {
+      margin-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .legend-card.minimized .legend-card-body {
+      display: none;
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .legend-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .legend-row img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      flex: 0 0 auto;
+    }
+
+    .legend-info {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.35;
+    }
+
+    .legend-info strong {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .legend-info span {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 620px) {
+      .legend-card {
+        width: 230px;
+        bottom: 14px;
+        right: 14px;
+        padding: 12px 14px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1577,6 +1699,58 @@
         <a href="#" id="popup-closer" class="ol-popup-closer">✕</a>
         <div id="popup-content"></div>
       </div>
+
+      <!-- CARD LEGENDA IKON (BISA DI-MINIMIZE) -->
+      <div id="icon-legend-card" class="legend-card">
+        <div class="legend-card-header">
+          <div>
+            <h4>Legenda Simbol Peta</h4>
+            <span class="legend-badge">Keterangan Ikon Faskes</span>
+          </div>
+          <button type="button" id="btnToggleLegend" class="legend-toggle-btn" title="Minimize / Perluas">
+            −
+          </button>
+        </div>
+
+        <div id="legendCardBody" class="legend-card-body">
+          <div class="legend-row">
+            <img src="./icon/hospital.png" alt="Rumah Sakit" />
+            <div class="legend-info">
+              <strong>Rumah Sakit</strong>
+              <span>Fasilitas rujukan utama &amp; rawat inap</span>
+            </div>
+          </div>
+          <div class="legend-row">
+            <img src="./icon/clinic (1).png" alt="Puskesmas" />
+            <div class="legend-info">
+              <strong>Puskesmas</strong>
+              <span>Pusat kesehatan masyarakat tingkat kecamatan</span>
+            </div>
+          </div>
+          <div class="legend-row">
+            <img src="./icon/clinic.png" alt="Klinik" />
+            <div class="legend-info">
+              <strong>Klinik</strong>
+              <span>Pelayanan medis umum &amp; pratama</span>
+            </div>
+          </div>
+          <div class="legend-row">
+            <img src="./icon/pharmacy.png" alt="Apotik" />
+            <div class="legend-info">
+              <strong>Apotik</strong>
+              <span>Penyedia obat-obatan &amp; alat kesehatan</span>
+            </div>
+          </div>
+          <div class="legend-row">
+            <img src="./icon/specialist.png" alt="Praktek Dokter" />
+            <div class="legend-info">
+              <strong>Praktek Dokter</strong>
+              <span>Layanan konsultasi dokter umum / spesialis</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
     </main>
 
   </div>
@@ -1606,6 +1780,30 @@
       if (homeView) homeView.style.display = 'block';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
+
+    // Toggle Minimize / Expand Card Legenda Ikon
+    document.addEventListener('DOMContentLoaded', function () {
+      var legendCard = document.getElementById('icon-legend-card');
+      var btnToggle = document.getElementById('btnToggleLegend');
+      if (legendCard && btnToggle) {
+        btnToggle.addEventListener('click', function () {
+          legendCard.classList.toggle('minimized');
+          var isMin = legendCard.classList.contains('minimized');
+          btnToggle.textContent = isMin ? '+' : '−';
+          btnToggle.title = isMin ? 'Perluas Legenda' : 'Minimize Legenda';
+        });
+      }
+    });
+    document.addEventListener('DOMContentLoaded', function () {
+  var mapEl = document.getElementById('map');
+  if (mapEl && window.ResizeObserver) {
+    new ResizeObserver(function () {
+      if (window.olMapInstance) {
+        window.olMapInstance.updateSize();
+      }
+    }).observe(mapEl);
+  }
+}); 
   </script>
 
   <script type="module" src="./main.js"></script>
