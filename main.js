@@ -8,7 +8,7 @@ import VectorLayer from 'ol/layer/Vector';
 import OSM from 'ol/source/OSM';
 import VectorSource from 'ol/source/Vector';
 import GeoJSON from 'ol/format/GeoJSON';
-import { fromLonLat, transformExtent } from 'ol/proj';
+import { fromLonLat, toLonLat, transformExtent } from 'ol/proj.js';
 import { Style, Icon, Fill, Stroke, Text } from 'ol/style';
 
 
@@ -1007,19 +1007,174 @@ const lineSource = new VectorSource({
   })
 });
 
+
+async function routeAlongRoads(source) {
+  const features = [...source.getFeatures()];
+
+  for (const feature of features) {
+    if (feature.get('isRouted')) continue;
+    feature.set('isRouted', true);
+
+    const geom = feature.getGeometry();
+    if (!geom || geom.getType() !== 'LineString') continue;
+
+    // 1. Hapus garis-garis cabang pendek/kecil (< 450 meter)
+    if (geom.getLength() < 450) {
+      source.removeFeature(feature);
+      continue;
+    }
+
+    const kode = feature.get('kode') || '';
+    const cacheKey = `osrm_route_v1_${kode}_${geom.getCoordinates().length}`;
+
+    // 2. Cek apakah rute jalan raya sudah tersimpan di cache browser
+    const cached = localStorage.getItem(cacheKey);
+    if (cached) {
+      try {
+        const savedCoords = JSON.parse(cached);
+        geom.setCoordinates(savedCoords.map((c) => fromLonLat(c)));
+        continue;
+      } catch (e) {
+        localStorage.removeItem(cacheKey);
+      }
+    }
+
+    // 3. Ambil dari OSRM dengan jeda singkat & retry otomatis jika terkena rate-limit
+    const coords4326 = geom.getCoordinates().map((c) => toLonLat(c));
+    const waypoints = coords4326.map((c) => `${c[0]},${c[1]}`).join(';');
+    const url = `https://router.project-osrm.org/route/v1/driving/${waypoints}?overview=full&geometries=geojson`;
+
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try {
+        await new Promise((r) => setTimeout(r, attempt * 400)); // Jeda agar tidak kena limit
+        const response = await fetch(url);
+        if (!response.ok) continue;
+
+        const data = await response.json();
+        if (data.code === 'Ok' && data.routes?.length > 0) {
+          const rawRoute = data.routes[0].geometry.coordinates;
+          geom.setCoordinates(rawRoute.map((c) => fromLonLat(c)));
+          localStorage.setItem(cacheKey, JSON.stringify(rawRoute)); // Simpan ke cache
+          break;
+        }
+      } catch (err) {
+        if (attempt === 3) console.error('OSRM gagal setelah 3x percobaan:', err);
+      }
+    }
+  }
+
+  // 4. Tambahkan jalur penghubung Jl. Yos Sudarso -> Jembatan Siak 1 -> FK-015
+  const sudahAdaYosSudarso = source
+    .getFeatures()
+    .some((f) => f.get('kode') === 'JL-YOS-SIAK1');
+
+  if (!sudahAdaYosSudarso && source.getFeatures().length > 0) {
+    const templateFeature = source.getFeatures()[0].clone();
+    templateFeature.set('isRouted', true);
+    templateFeature.set('kode', 'JL-YOS-SIAK1');
+    templateFeature.set('nama', 'Jalur Jl. Yos Sudarso - Jembatan Siak 1');
+
+// Titik presisi menempel pas di as Jalan Yos Sudarso -> Jembatan Siak 1 -> FK-015
+    // Titik presisi mengikuti lekukan as Jalan Yos Sudarso -> Jembatan Siak 1 -> menyatu ke FK-015
+    // Titik presisi menempel pas di as Jalan Yos Sudarso -> Jembatan Siak 1 -> menyatu ke FK-015
+    // Titik presisi menempel pas di as Jalan Yos Sudarso -> Jembatan Siak 1 -> menyatu ke FK-015
+    // 4. Jalur Jl. Yos Sudarso -> Jembatan Siak 1 -> menyatu ke FK-015
+    const jalurYosSiak1 = [
+      [101.4326, 0.5612], // Depan FK-005 (as Jl. Yos Sudarso)
+      [101.4333, 0.5588], // Lurus Jl. Yos Sudarso (depan Jl. Perjuangan)
+      [101.4344, 0.5556], // Pertigaan Jl. Tirtonadi (label 010.12 K)
+      [101.4355, 0.5523], // Lurus Jl. Yos Sudarso (sebelah atas Gang Jaya)
+      [101.4366, 0.5498], // Lurus Jl. Yos Sudarso (depan Jl. Sepat Bakti)
+      [101.4375, 0.5476], // Titik pertigaan asli Jl. Yos Sudarso / Jl. Panglima Undan
+      [101.4373, 0.5462], // Pangkal utara Jembatan Siak 1 (pertigaan Jl. Nelayan)
+      [101.4371, 0.5444], // Tengah Jembatan Siak 1 (melintasi Sungai Siak)
+      [101.4369, 0.5425], // Pangkal selatan Jembatan Siak 1 (label 010.12 K)
+      [101.4368, 0.5405], // Lurus selatan Jembatan Siak 1
+      [101.4367, 0.5392]  // Menyatu penuh ke ujung jalur merah di depan FK-015
+    ];
+
+ // 5. Sambungkan lurus mengikuti as Jl. Jend. Ahmad Yani dari FK-019/FK-017 ke atas (Jl. Juanda / FK-012)
+  const sudahAdaAhmadYani = source
+    .getFeatures()
+    .some((f) => f.get('kode') === 'JL-AHMAD-YANI');
+
+  if (!sudahAdaAhmadYani && source.getFeatures().length > 0) {
+    const templateAhmadYani = source.getFeatures()[0].clone();
+    templateAhmadYani.set('isRouted', true);
+    templateAhmadYani.set('kode', 'JL-AHMAD-YANI');
+    templateAhmadYani.set('nama', 'Jalur Jl. Jend. Ahmad Yani (FK-019 - FK-012)');
+
+    // Koordinat pas di tengah as Jl. Jend. Ahmad Yani dari bawah FK-019 sampai perempatan Jl. Juanda (atas)
+    const jalurAhmadYaniPresisi = [
+      [101.4422, 0.5255], // Menyatu penuh ke garis merah bawah (selatan FK-019)
+      [101.4424, 0.5272], // Melewati belakang ikon FK-019
+      [101.4425, 0.5282], // Melewati belakang ikon FK-017 (perempatan Jl. H. Agus Salim)
+      [101.4426, 0.5295], // Melewati perempatan Jl. Cempaka / Jl. Imam Bonjol (010.46 K)
+      [101.4428, 0.5312], // Lurus di as Jl. Ahmad Yani
+      [101.4429, 0.5326],
+      [101.4431, 0.5345], // Lurus di as Jl. Ahmad Yani (depan Ameera Hotel)
+      [101.4433, 0.5366], // Perempatan Jl. Kenanga / Jl. Teuku Umar
+      [101.4435, 0.5382], // Perempatan Jl. Juanda / Jl. Sisingamangaraja
+      [101.4422, 0.5382]  // Belok kiri menyambung ke garis merah FK-012
+    ];
+
+    templateAhmadYani
+      .getGeometry()
+      .setCoordinates(jalurAhmadYaniPresisi.map((c) => fromLonLat(c)));
+    source.addFeature(templateAhmadYani);
+  }
+
+  // 6. Tambahkan jalur penghubung Jl. Panglima Undan -> Jembatan Siak III -> Jl. Juanda (FK-012)
+  const sudahAdaPanglimaUndan = source
+    .getFeatures()
+    .some((f) => f.get('kode') === 'JL-PANGLIMA-UNDAN');
+
+  if (!sudahAdaPanglimaUndan && source.getFeatures().length > 0) {
+    const templatePU = source.getFeatures()[0].clone();
+    templatePU.set('isRouted', true);
+    templatePU.set('kode', 'JL-PANGLIMA-UNDAN');
+    templatePU.set('nama', 'Jalur Jl. Panglima Undan - Jembatan Siak III');
+
+    // Titik presisi dari percabangan Jl. Yos Sudarso -> Jl. Panglima Undan -> Jembatan Siak III -> Jl. Juanda (FK-012)
+    const jalurPanglimaUndan = [
+      [101.4375, 0.5476], // Titik pertigaan asli Jl. Yos Sudarso / Jl. Panglima Undan
+      [101.4381, 0.5465], // Menyusuri as Jl. Panglima Undan
+      [101.4387, 0.5455], // Pertigaan Jl. Pesisir (pangkal utara Jembatan Siak III)
+      [101.4394, 0.5440], // Tengah Jembatan Siak III (melintasi Sungai Siak)
+      [101.4392, 0.5423], // Pangkal selatan Jembatan Siak III (Boom Baru)
+      [101.4389, 0.5403], // Lurus ke selatan di as jalan Boom Baru / Kampung Bandar
+      [101.4386, 0.5382], // Belokan masuk ke Jl. Juanda / Kampung Bandar
+      [101.4432, 0.5382]  // Dipanjangkan ke timur agar menutup penuh celah putus di Kampung Bandar
+    ];
+
+    templatePU
+      .getGeometry()
+      .setCoordinates(jalurPanglimaUndan.map((c) => fromLonLat(c)));
+    source.addFeature(templatePU);
+  }
+
+    templateFeature.getGeometry().setCoordinates(jalurYosSiak1.map((c) => fromLonLat(c)));
+    source.addFeature(templateFeature);
+  }
+}
+
+routeAlongRoads(lineSource);
+lineSource.on('addfeature', () => {
+  routeAlongRoads(lineSource);
+});
+
 const lineLayer = new VectorLayer({
   source: lineSource,
   style: (feature) => {
-    const warna = feature.get('warna') || '#0284c7';
     return [
       new Style({ stroke: new Stroke({ color: '#ffffff', width: 7 }) }),
       new Style({
-        stroke: new Stroke({ color: warna, width: 4, lineDash: [10, 6] }),
+        stroke: new Stroke({ color: '#e11d48', width: 4 }), // Merah tegas, tanpa lineDash (tidak putus-putus)
         text: new Text({
           text: feature.get('kode'),
           placement: 'line',
           font: 'bold 12px Segoe UI, sans-serif',
-          fill: new Fill({ color: warna }),
+          fill: new Fill({ color: '#e11d48' }),
           stroke: new Stroke({ color: '#ffffff', width: 3.5 })
         })
       })
@@ -1095,11 +1250,16 @@ const vectorLayer = new VectorLayer({
   zIndex: 2
 });
 
-
-
 // =========================================================================
 // 7. INISIALISASI PETA OPENLAYERS
 // =========================================================================
+
+const pekanbaruExtent = transformExtent(
+  [101.280, 0.390, 101.580, 0.670],
+  'EPSG:4326',
+  'EPSG:3857'
+);
+
 const map = new Map({
   target: 'map',
   layers: [
@@ -1109,8 +1269,11 @@ const map = new Map({
     vectorLayer
   ],
   view: new View({
-    center: fromLonLat([101.435, 0.555]),
-    zoom: 12.5
+    center: fromLonLat([101.445, 0.530]), // Titik tengah Kota Pekanbaru
+    zoom: 12,
+    minZoom: 11.5,                        // Mengunci agar tidak bisa zoom out keluar Pekanbaru
+    maxZoom: 19,
+    extent: pekanbaruExtent               // Mengunci agar peta tidak bisa digeser keluar Pekanbaru
   })
 });
 window.olMapInstance = map;
@@ -1430,3 +1593,4 @@ renderSidebarList();
 
 // Auto-fit tampilan peta mencakup seluruh poligon, garis, dan titik
 map.getView().fit(polygonSource.getExtent(), { padding: [50, 50, 50, 50], maxZoom: 14 });
+
