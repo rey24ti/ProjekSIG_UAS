@@ -1807,49 +1807,73 @@
     }
 
     // =====================================================================
-    // PERBAIKAN: BERSIHKAN TEKS DOBEL DARI MAIN.JS SEBELUM INJECT CARD
+    // PERBAIKAN: PISAHKAN DETEKSI JALAN (JL-...) DARI TITIK FASKES (FK-...)
     // =====================================================================
     function enhancePopup() {
       var popupContent = document.getElementById('popup-content');
-      if (!popupContent || !sourceRef) return;
+      if (!popupContent) return;
 
+      var html = popupContent.innerHTML || '';
       var text = popupContent.textContent || '';
-      var match = text.match(/(FK|JL|ZN)-\d{3}/); 
-      
-      if (!match) return;
-      var kode = match[0];
 
-      // Cek jika sudah di-enhance dengan kode yang sama
-      if (popupContent.dataset.enhancedKode === kode) return; 
+      // Cek apakah ini popup JALUR/JALAN atau ZONA terlebih dahulu (jangan tertipu FK- di Titik Awal/Akhir)
+      var isLinePopup = html.indexOf('Jalur Akses (Polyline)') !== -1 ||
+                        html.indexOf('Titik Awal') !== -1 ||
+                        /JL-[A-Z0-9-]+/i.test(text);
+      var isPolyPopup = html.indexOf('Zona Layanan (Polygon)') !== -1 ||
+                        /ZN-\d+/i.test(text);
 
-      var feature = sourceRef.getFeatures().find(function (f) {
-        return f.get('kode') === kode;
+      var kode = null;
+      var tipe = 'point';
+
+      if (isLinePopup) {
+        tipe = 'line';
+        var mLine = text.match(/JL-[A-Z0-9-]+/i);
+        kode = mLine ? mLine[0].toUpperCase() : 'LINE-POPUP';
+      } else if (isPolyPopup) {
+        tipe = 'polygon';
+        var mPoly = text.match(/ZN-\d+/i);
+        kode = mPoly ? mPoly[0].toUpperCase() : 'POLY-POPUP';
+      } else {
+        var mPoint = text.match(/FK-\d{3}/i);
+        if (!mPoint) return;
+        kode = mPoint[0].toUpperCase();
+        tipe = 'point';
+      }
+
+      if (popupContent.dataset.enhancedKode === kode) return;
+
+      // Cari fitur dari seluruh layer peta
+      var allFeatures = [];
+      if (sourceRef && typeof sourceRef.getFeatures === 'function') {
+        allFeatures = allFeatures.concat(sourceRef.getFeatures());
+      }
+      if (window.olMapInstance && typeof window.olMapInstance.getLayers === 'function') {
+        window.olMapInstance.getLayers().forEach(function (layer) {
+          var src = layer && typeof layer.getSource === 'function' ? layer.getSource() : null;
+          if (src && typeof src.getFeatures === 'function') {
+            src.getFeatures().forEach(function (f) {
+              if (!f.get('isBuffer') && allFeatures.indexOf(f) === -1) allFeatures.push(f);
+            });
+          }
+        });
+      }
+
+      var feature = allFeatures.find(function (f) {
+        var fKode = (f.get('kode') || '').toUpperCase();
+        var fNama = f.get('nama') || '';
+        return (fKode && fKode === kode) || (tipe === 'line' && fNama && text.indexOf(fNama) !== -1);
       });
-      if (!feature) return;
 
-      var tipe = feature.get('tipe_layer') === 'polygon' ? 'polygon' : feature.get('tipe_layer') === 'line' ? 'line' : 'point';
-      var props = feature.getProperties();
+      var props = feature ? feature.getProperties() : {};
 
-      // ==========================================
-      // 1. BERSIHKAN SISA HTML LAMA DARI MAIN.JS
-      // ==========================================
-      // Hapus teks Alasan/Analisis lama (baik class .popup-section atau versi card dari main.js)
-      popupContent.querySelectorAll('.popup-section, .popup-section-analisis, .popup-cards-container').forEach(function(el) {
+      // Bersihkan sisa elemen lama
+      popupContent.querySelectorAll('.popup-section, .popup-section-analisis, .popup-cards-container, .popup-photo, .popup-pasien').forEach(function (el) {
         el.remove();
       });
-      
-      // Hapus foto & pasien lama (jika main.js atau injeksi sebelumnya sudah menambahkannya)
-      var oldPhoto = popupContent.querySelector('.popup-photo');
-      if (oldPhoto) oldPhoto.remove();
-      var oldPasien = popupContent.querySelector('.popup-pasien');
-      if (oldPasien) oldPasien.remove();
 
-      // ==========================================
-      // 2. SUNTIKKAN KONTEN BARU
-      // ==========================================
-      
-      // Tambahkan Foto & Pasien (Hanya untuk Point)
-      if (tipe === 'point') {
+      // Foto & Jumlah Pasien HANYA muncul jika tipe === 'point' (Faskes), TIDAK PERNAH untuk Jalan!
+      if (tipe === 'point' && feature) {
         var namaFile = props.foto || '';
         var photoUrl = resolvePhotoUrl(kode, namaFile);
         var pasien = props.jumlah_pasien;
@@ -1858,41 +1882,41 @@
         if (photoUrl) {
           popupContent.insertAdjacentHTML('beforeend', '<img class="popup-photo" src="' + photoUrl + '" alt="Foto ' + props.nama + '" onerror="this.style.display=\'none\';" />');
         }
-
         if (pasienFmt) {
           popupContent.insertAdjacentHTML('beforeend', '<div class="popup-pasien"><span class="pasien-icon">👥</span>' + pasienFmt + ' pasien/bulan</div>');
         }
       }
 
-      // Tambahkan Card Alasan & Analisis Spasial
-      var alasan   = getAlasan(props, tipe);
-      var analisis = getAnalisisSpasial(props, tipe);
+      // Card Alasan & Analisis Spasial sesuai tipe (line / polygon / point)
+      if (feature) {
+        var alasan = getAlasan(props, tipe);
+        var analisis = getAnalisisSpasial(props, tipe);
 
-      var blokAnalisis = `
-        <div class="popup-cards-container">
-          <div class="info-card card-alasan">
-            <div class="info-card-header">
-              <div class="info-icon icon-alasan">📍</div>
-              <h4>Alasan Penetapan</h4>
-            </div>
-            <div class="info-card-body">${alasan}</div>
-          </div>
-          <div class="info-card card-analisis">
-            <div class="info-card-header">
-              <div class="info-icon icon-analisis">🗺️</div>
-              <h4>Analisis Spasial</h4>
-            </div>
-            <div class="info-card-body">${analisis}</div>
-          </div>
-        </div>
-      `;
-      popupContent.insertAdjacentHTML('beforeend', blokAnalisis);
+        var blokAnalisis =
+          '<div class="popup-cards-container">' +
+            '<div class="info-card card-alasan">' +
+              '<div class="info-card-header">' +
+                '<div class="info-icon icon-alasan">📍</div>' +
+                '<h4>Alasan Penetapan</h4>' +
+              '</div>' +
+              '<div class="info-card-body">' + alasan + '</div>' +
+            '</div>' +
+            '<div class="info-card card-analisis">' +
+              '<div class="info-card-header">' +
+                '<div class="info-icon icon-analisis">🗺️</div>' +
+                '<h4>Analisis Spasial</h4>' +
+              '</div>' +
+              '<div class="info-card-body">' + analisis + '</div>' +
+            '</div>' +
+          '</div>';
+        popupContent.insertAdjacentHTML('beforeend', blokAnalisis);
+      }
 
       popupContent.dataset.enhancedKode = kode;
     }
 
     // =========================================================================
-    // 1. FUNGSI PEMBUAT BINTANG & PENILAIAN JALAN
+    // FUNGSI TERPUSAT RATING JALAN (SINKRON 100% ANTARA TABEL & BUFFER)
     // =========================================================================
     function buildStarIconsHtml(rating) {
       var html = '';
@@ -1910,37 +1934,68 @@
       return html;
     }
 
-    function evaluateRoadFaskesRating(roadFeature) {
-      if (!sourceRef || !roadFeature) return { count: 0, rating: 1, label: 'Minim Fasilitas', names: [] };
+    window.hitungRatingJalan = function (roadFeature, customRadius) {
+      var sliderEl = document.getElementById('bufferSlider');
+      var radiusMeter = customRadius || (sliderEl ? parseInt(sliderEl.value, 10) : 200) || 200;
 
-      var roadGeom = roadFeature.getGeometry();
-      if (!roadGeom) return { count: 0, rating: 1, label: 'Minim Fasilitas', names: [] };
+      if (!roadFeature) {
+        return { count: 0, rating: 1, label: 'Minim Fasilitas', names: [], faskesList: [], breakdown: {}, radius: radiusMeter };
+      }
 
-      var pointFeatures = sourceRef.getFeatures().filter(function (f) {
-        return f.get('tipe_layer') === 'point';
-      });
+      var roadGeom = roadFeature.get('lineGeom') || roadFeature.getGeometry();
+      if (!roadGeom) {
+        return { count: 0, rating: 1, label: 'Minim Fasilitas', names: [], faskesList: [], breakdown: {}, radius: radiusMeter };
+      }
+
+      var allPoints = [];
+      if (sourceRef && typeof sourceRef.getFeatures === 'function') {
+        sourceRef.getFeatures().forEach(function (f) {
+          if ((f.get('tipe_layer') === 'point' || /^FK-/i.test(f.get('kode') || '')) && allPoints.indexOf(f) === -1) {
+            allPoints.push(f);
+          }
+        });
+      }
+      if (window.olMapInstance && typeof window.olMapInstance.getLayers === 'function') {
+        window.olMapInstance.getLayers().forEach(function (l) {
+          var s = l && typeof l.getSource === 'function' ? l.getSource() : null;
+          if (s && typeof s.getFeatures === 'function') {
+            s.getFeatures().forEach(function (f) {
+              if ((f.get('tipe_layer') === 'point' || /^FK-/i.test(f.get('kode') || '')) && allPoints.indexOf(f) === -1) {
+                allPoints.push(f);
+              }
+            });
+          }
+        });
+      }
 
       var titikAwal = (roadFeature.get('titik_awal') || '').toLowerCase();
       var titikAkhir = (roadFeature.get('titik_akhir') || '').toLowerCase();
       var matchedFaskes = [];
+      var matchedNames = [];
+      var breakdown = {};
 
-      pointFeatures.forEach(function (pt) {
+      allPoints.forEach(function (pt) {
         var ptGeom = pt.getGeometry();
         if (!ptGeom) return;
 
         var ptCoord = ptGeom.getCoordinates();
-        var closestPt = roadGeom.getClosestPoint(ptCoord);
-
-        var dx = ptCoord[0] - closestPt[0];
-        var dy = ptCoord[1] - closestPt[1];
-        var distMeters = Math.sqrt(dx * dx + dy * dy);
-
         var kode = (pt.get('kode') || '').toLowerCase();
         var isEndpoint = (kode && (titikAwal.includes(kode) || titikAkhir.includes(kode)));
 
-        // Dihitung jika berjarak <= 350m dari badan jalan atau menjadi titik awal/akhir jalan
-        if (distMeters <= 350 || isEndpoint) {
-          matchedFaskes.push(pt.get('nama') || pt.get('kode'));
+        var masuk = false;
+        if (typeof roadGeom.getClosestPoint === 'function') {
+          var closestPt = roadGeom.getClosestPoint(ptCoord);
+          var dx = ptCoord[0] - closestPt[0];
+          var dy = ptCoord[1] - closestPt[1];
+          var distMeters = Math.sqrt(dx * dx + dy * dy);
+          if (distMeters <= radiusMeter) masuk = true;
+        }
+
+        if (masuk || isEndpoint) {
+          matchedFaskes.push(pt);
+          matchedNames.push(pt.get('nama') || pt.get('kode'));
+          var jenis = pt.get('jenis') || 'Lainnya';
+          breakdown[jenis] = (breakdown[jenis] || 0) + 1;
         }
       });
 
@@ -1953,8 +2008,16 @@
       else if (count >= 3) { rating = 3; label = 'Cukup Terjangkau'; }
       else if (count >= 1) { rating = 2; label = 'Akses Terbatas'; }
 
-      return { count: count, rating: rating, label: label, names: matchedFaskes };
-    }
+      return {
+        count: count,
+        rating: rating,
+        label: label,
+        names: matchedNames,
+        faskesList: matchedFaskes,
+        breakdown: breakdown,
+        radius: radiusMeter
+      };
+    };
 
     function injectRoadRatingCard(popupContent) {
       if (!popupContent) return;
@@ -1962,7 +2025,8 @@
 
       var popupText = popupContent.textContent || '';
       var isRoadPopup = popupContent.innerHTML.indexOf('Jalur Akses (Polyline)') !== -1 ||
-                        /JL-\d+/i.test(popupText);
+                        popupContent.innerHTML.indexOf('Titik Awal') !== -1 ||
+                        /JL-[A-Z0-9-]+/i.test(popupText);
 
       if (!isRoadPopup) return;
 
@@ -1972,13 +2036,11 @@
       }
       if (window.olMapInstance && typeof window.olMapInstance.getLayers === 'function') {
         window.olMapInstance.getLayers().forEach(function (layer) {
-          if (layer && typeof layer.getSource === 'function') {
-            var src = layer.getSource();
-            if (src && typeof src.getFeatures === 'function') {
-              src.getFeatures().forEach(function (f) {
-                if (allFeatures.indexOf(f) === -1) allFeatures.push(f);
-              });
-            }
+          var src = layer && typeof layer.getSource === 'function' ? layer.getSource() : null;
+          if (src && typeof src.getFeatures === 'function') {
+            src.getFeatures().forEach(function (f) {
+              if (!f.get('isBuffer') && allFeatures.indexOf(f) === -1) allFeatures.push(f);
+            });
           }
         });
       }
@@ -1995,28 +2057,7 @@
         return (kode && popupText.indexOf(kode) !== -1) || (nama && popupText.indexOf(nama) !== -1);
       });
 
-      var info = { count: 0, rating: 1, label: 'Minim Fasilitas', names: [] };
-
-      if (activeRoad) {
-        info = evaluateRoadFaskesRating(activeRoad);
-      } else {
-        // Cadangan pembacaan langsung dari teks tabel popup (Titik Awal & Titik Akhir)
-        var pointFeatures = allFeatures.filter(function (f) {
-          return (f.get('tipe_layer') || '').toLowerCase() === 'point' || /^FK-/i.test(f.get('kode') || '');
-        });
-        var textLower = popupText.toLowerCase();
-        var matched = [];
-        pointFeatures.forEach(function (pt) {
-          var kode = (pt.get('kode') || '').toLowerCase();
-          var nama = (pt.get('nama') || '').toLowerCase();
-          if ((kode && textLower.indexOf(kode) !== -1) || (nama && textLower.indexOf(nama) !== -1)) {
-            matched.push(pt.get('nama') || pt.get('kode'));
-          }
-        });
-        var r = c >= 8 ? 5 : c >= 5 ? 4 : c >= 3 ? 3 : c >= 1 ? 2 : 1;
-        var l = c >= 8 ? 'Koridor Utama Kesehatan' : c >= 5 ? 'Akses Layanan Baik' : c >= 3 ? 'Cukup Terjangkau' : c >= 1 ? 'Akses Terbatas' : 'Minim Fasilitas';
-        info = { count: c, rating: r, label: l, names: matched };
-      }
+      var info = window.hitungRatingJalan(activeRoad);
 
       var rowHtml =
         '<tr class="road-rating-row">' +
@@ -2026,11 +2067,10 @@
               buildStarIconsHtml(info.rating) +
               '<span style="font-weight:700;color:#b45309;margin-left:5px;">' + info.rating + '.0/5 (' + info.count + ' Faskes)</span>' +
             '</div>' +
-            '<div style="font-size:11px;color:#64748b;margin-top:2px;">' + info.label + '</div>' +
+            '<div style="font-size:11px;color:#64748b;margin-top:2px;">' + info.label + ' · Radius ' + info.radius + 'm</div>' +
           '</td>' +
         '</tr>';
 
-      // Sisipkan langsung sebagai baris baru di dalam kotak tabel jalan (.popup-table)
       var tableBody = popupContent.querySelector('.popup-table tbody') || popupContent.querySelector('.popup-table');
       if (tableBody) {
         tableBody.insertAdjacentHTML('beforeend', rowHtml);
@@ -2237,55 +2277,21 @@
       }
 
       function analisisBuffer(feat) {
-        const geom = feat.getGeometry();
-        const lineGeom = feat.get('lineGeom');
         const radiusMeter = feat.get('bufferMeters') || currentRadius;
-        const faskesDiDalam = [];
-        const breakdown = {};
-        const titikAwal = (feat.get('titik_awal') || '').toLowerCase();
-        const titikAkhir = (feat.get('titik_akhir') || '').toLowerCase();
-
-        const allPoints = [];
-        map.getLayers().forEach(l => {
-          const s = l && typeof l.getSource === 'function' ? l.getSource() : null;
-          if (s && typeof s.getFeatures === 'function') {
-            s.getFeatures().forEach(f => {
-              if (f.get('tipe_layer') === 'point' || /^FK-/i.test(f.get('kode') || '')) {
-                if (allPoints.indexOf(f) === -1) allPoints.push(f);
-              }
-            });
-          }
-        });
-
-        allPoints.forEach(f => {
-          const pt = f.getGeometry();
-          if (!pt) return;
-          const ptCoord = pt.getCoordinates();
-          const kode = (f.get('kode') || '').toLowerCase();
-          const isEndpoint = kode && (titikAwal.includes(kode) || titikAkhir.includes(kode));
-
-          let masuk = false;
-          if (lineGeom && typeof lineGeom.getClosestPoint === 'function') {
-            const closest = lineGeom.getClosestPoint(ptCoord);
-            const dx = ptCoord[0] - closest[0];
-            const dy = ptCoord[1] - closest[1];
-            const distMeter = Math.sqrt(dx * dx + dy * dy);
-            if (distMeter <= radiusMeter) masuk = true;
-          } else if (geom.intersectsCoordinate(ptCoord)) {
-            masuk = true;
-          }
-
-          if (masuk || isEndpoint) {
-            faskesDiDalam.push(f);
-            const jenis = f.get('jenis') || 'Lainnya';
-            breakdown[jenis] = (breakdown[jenis] || 0) + 1;
-          }
-        });
+        const hasil = window.hitungRatingJalan
+          ? window.hitungRatingJalan(feat, radiusMeter)
+          : { faskesList: [], breakdown: {}, rating: 1 };
 
         const panjangKm = parseFloat(feat.get('panjangKm')) || 0.1;
-        const kepadatan = (faskesDiDalam.length / panjangKm).toFixed(1);
+        const kepadatan = (hasil.faskesList.length / panjangKm).toFixed(1);
 
-        return { faskesDiDalam, breakdown, panjangKm, kepadatan };
+        return {
+          faskesDiDalam: hasil.faskesList,
+          breakdown: hasil.breakdown,
+          panjangKm,
+          kepadatan,
+          rating: hasil.rating
+        };
       }
 
       function buildBuffers() {
@@ -2333,6 +2339,9 @@
           document.getElementById('bufferVal').textContent = currentRadius;
           clearTimeout(window.__bufTimer);
           window.__bufTimer = setTimeout(buildBuffers, 300);
+
+          const existingRow = document.querySelector('#popup-content .road-rating-row');
+          if (existingRow) existingRow.remove();
         });
       }
 
