@@ -1,0 +1,1372 @@
+{
+ "type": "FeatureCollection",
+ "name": "SIG_Kel7_Aksesibilitas_Fasilitas_Kesehatan",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "id": "PKM-01",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.400484,
+     0.609178
+    ]
+   },
+   "properties": {
+    "tipe": "point",
+    "kode": "PKM-01",
+    "nama": "Puskesmas Rumbai Bukit",
+    "jenis_fasilitas": "Puskesmas",
+    "jenis_objek": "Point",
+    "alamat": "Jln. Sri Palas, Kelurahan Rumbai Bukit",
+    "kondisi": "Baik",
+    "aksesibilitas": "Sulit",
+    "jalur_terdekat": "JLN-01",
+    "zona": "ZNA-01",
+    "keterangan": "Puskesmas di Jln. Sri Palas. Termasuk ZNA-01 (Zona Rumbai Bukit (Jl. Sri Palas)). Jalur akses utama terdekat: JLN-01 (Jalur Jl. Yos Sudarso – Jl. Umban Sari (Rumbai)). Aksesibilitas Sulit (0 fasilitas lain dalam radius 1 km).",
+    "foto": "foto/PKM-01.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "PKM-02",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.416962,
+     0.569535
+    ]
+   },
+   "properties": {
+    "tipe": "point",
+    "kode": "PKM-02",
+    "nama": "Puskesmas Umban Sari",
+    "jenis_fasilitas": "Puskesmas",
+    "jenis_objek": "Point",
+    "alamat": "Jln. Purnama Sari No.1, Umban Sari, Rumbai Kota Pekanbaru, Riau 28266",
+    "kondisi": "Baik",
+    "aksesibilitas": "Sedang",
+    "jalur_terdekat": "JLN-01",
+    "zona": "ZNA-02",
+    "keterangan": "Puskesmas di Jln. Purnama Sari No.1. Termasuk ZNA-02 (Zona Umban Sari). Jalur akses utama terdekat: JLN-01 (Jalur Jl. Yos Sudarso – Jl. Umban Sari (Rumbai)). Aksesibilitas Sedang (2 fasilitas lain dalam radius 1 km).",
+    "foto": "foto/PKM-02.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "KLN-01",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.422069,
+     0.569697
+    ]
+   },
+   "properties": {
+    "tipe": "point",
+    "kode": "KLN-01",
+    "nama": "Klinik Abdul Hady",
+    "jenis_fasilitas": "Klinik",
+    "jenis_objek": "Point",
+    "alamat": "Jln. Umban Sari No.99, Umban Sari. Kota Pekanbaru, Riau 28266",
+    "kondisi": "Baik",
+    "aksesibilitas": "Mudah",
+    "jalur_terdekat": "JLN-01",
+    "zona": "ZNA-02",
+    "keterangan": "Klinik di Jln. Umban Sari No.99. Termasuk ZNA-02 (Zona Umban Sari). Jalur akses utama terdekat: JLN-01 (Jalur Jl. Yos Sudarso – Jl. Umban Sari (Rumbai)). Aksesibilitas Mudah (6 fasilitas lain dalam radius 1 km).",
+    "foto": "foto/KLN-01.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "KLN-02",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.42336,
+     0.569117
+    ]
+   },
+   "properties": {
+    "tipe": "point",
+    "kode": "KLN-02",
+    "nama": "Unilak Medical Centre",
+    "jenis_fasilitas": "Klinik",
+    "jenis_objek": "Point",
+    "alamat": "Jln. Umban Sari, Umban Sari. Kota Pekanbaru, Riau 28266",
+    "kondisi": "Baik",
+    "aksesibilitas": "Mudah",
+    "jalur_terdekat": "JLN-01",
+    "zona": "ZNA-02",
+    "keterangan": "Klinik di Jln. Umban Sari. Termasuk ZNA-02 (Zona Umban Sari). Jalur akses utama terdekat: JLN-01 (Jalur Jl. Yos Sudarso – Jl. Umban Sari (Rumbai)). Aksesibilitas Mudah (6 fasilitas lain dalam radius 1 km).",
+    "foto": "foto/KLN-02.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "KLN-03",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.433139,
+     0.559907
+    ]
+   },
+   "properties": {
+    "tipe": "point",
+    "kode": "KLN-03",
+    "nama": "Klinik Dr Misbah Yos",
+    "jenis_fasilitas": "Klinik",
+    "jenis_objek": "Point",
+    "alamat": "Jln. Yos Sudarso, Rumbai",
+    "kondisi": "Cukup Baik",
+    "aksesibilitas": "Mudah",
+    "jalur_terdekat": "JLN-01",
+    "zona": "ZNA-03",
+    "keterangan": "Klinik di Jln. Yos Sudarso. Termasuk ZNA-03 (Zona Meranti Pandak – Limbungan Baru (Jl. Kayangan)). Jalur akses utama terdekat: JLN-01 (Jalur Jl. Yos Sudarso – Jl. Umban Sari (Rumbai)). Aksesibilitas Mudah (7 fasilitas lain dalam radius 1 km).",
+    "foto": "foto/KLN-03.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "PKM-03",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.440593,
+     0.561494
+    ]
+   },
+   "properties": {
+    "tipe": "point",
+    "kode": "PKM-03",
+    "nama": "Puskesmas Karya Wanita",
+    "jenis_fasilitas": "Puskesmas",
+    "jenis_objek": "Point",
+    "alamat": "Jln. Gabus Raya No.3, Limbungan Baru. Rumbai Timur, Kota Pekanbaru, Riau 28266",
+    "kondisi": "Baik",
+    "aksesibilitas": "Sangat Mudah",
+    "jalur_terdekat": "JLN-02",
+    "zona": "ZNA-03",
+    "keterangan": "Puskesmas di Jln. Gabus Raya No.3. Termasuk ZNA-03 (Zona Meranti Pandak – Limbungan Baru (Jl. Kayangan)). Jalur akses utama terdekat: JLN-02 (Jalur Jl. Kayangan (Meranti Pandak – Limbungan Baru)). Aksesibilitas Sangat Mudah (11 fasilitas lain dalam radius 1 km).",
+    "foto": "foto/PKM-03.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "PKM-04",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.440823,
+     0.560409
+    ]
+   },
+   "properties": {
+    "tipe": "point",
+    "kode": "PKM-04",
+    "nama": "Puskesmas Rumbai",
+    "jenis_fasilitas": "Puskesmas",
+    "jenis_objek": "Point",
+    "alamat": "Jln. Kayangan No.52, Meranti Pandak, Rumbai, Kota Pekanbaru, Riau 28266",
+    "kondisi": "Baik",
+    "aksesibilitas": "Sangat Mudah",
+    "jalur_terdekat": "JLN-02",
+    "zona": "ZNA-03",
+    "keterangan": "Puskesmas di Jln. Kayangan No.52. Termasuk ZNA-03 (Zona Meranti Pandak – Limbungan Baru (Jl. Kayangan)). Jalur akses utama terdekat: JLN-02 (Jalur Jl. Kayangan (Meranti Pandak – Limbungan Baru)). Aksesibilitas Sangat Mudah (11 fasilitas lain dalam radius 1 km).",
+    "foto": "foto/PKM-04.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "KLN-04",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.443133,
+     0.569305
+    ]
+   },
+   "properties": {
+    "tipe": "point",
+    "kode": "KLN-04",
+    "nama": "Klinik Pratama BMC",
+    "jenis_fasilitas": "Klinik",
+    "jenis_objek": "Point",
+    "alamat": "Jln. Paus No.32F, Limbungan Baru, Rumbai, Kota Pekanbaru, Riau 28262",
+    "kondisi": "Baik",
+    "aksesibilitas": "Sedang",
+    "jalur_terdekat": "JLN-03",
+    "zona": "ZNA-04",
+    "keterangan": "Klinik di Jln. Paus No.32F. Termasuk ZNA-04 (Zona Limbungan (Jl. Sembilang – Jl. Paus)). Jalur akses utama terdekat: JLN-03 (Jalur Jl. Sembilang – Jl. Paus (Limbungan)). Aksesibilitas Sedang (4 fasilitas lain dalam radius 1 km).",
+    "foto": "foto/KLN-04.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "KLN-05",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.449586,
+     0.561082
+    ]
+   },
+   "properties": {
+    "tipe": "point",
+    "kode": "KLN-05",
+    "nama": "Klinik Mutiara Hati",
+    "jenis_fasilitas": "Klinik",
+    "jenis_objek": "Point",
+    "alamat": "Jln. Sembilang No.108, Kel.Limbungan, Kec.Rumbai Pesisit Riau 28261",
+    "kondisi": "Baik",
+    "aksesibilitas": "Mudah",
+    "jalur_terdekat": "JLN-03",
+    "zona": "ZNA-04",
+    "keterangan": "Klinik di Jln. Sembilang No.108. Termasuk ZNA-04 (Zona Limbungan (Jl. Sembilang – Jl. Paus)). Jalur akses utama terdekat: JLN-03 (Jalur Jl. Sembilang – Jl. Paus (Limbungan)). Aksesibilitas Mudah (5 fasilitas lain dalam radius 1 km).",
+    "foto": "foto/KLN-05.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "KLN-06",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.446744,
+     0.56048
+    ]
+   },
+   "properties": {
+    "tipe": "point",
+    "kode": "KLN-06",
+    "nama": "Klinik Pratama New",
+    "jenis_fasilitas": "Klinik",
+    "jenis_objek": "Point",
+    "alamat": "Jln. Sekolah / Khayangan, Meranti Pandak, Rumbai, Kota Pekanbaru, Riau 28266",
+    "kondisi": "Baik",
+    "aksesibilitas": "Mudah",
+    "jalur_terdekat": "JLN-03",
+    "zona": "ZNA-04",
+    "keterangan": "Klinik di Jln. Sekolah / Khayangan. Termasuk ZNA-04 (Zona Limbungan (Jl. Sembilang – Jl. Paus)). Jalur akses utama terdekat: JLN-03 (Jalur Jl. Sembilang – Jl. Paus (Limbungan)). Aksesibilitas Mudah (9 fasilitas lain dalam radius 1 km).",
+    "foto": "foto/KLN-06.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "KLN-07",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.447649,
+     0.534994
+    ]
+   },
+   "properties": {
+    "tipe": "point",
+    "kode": "KLN-07",
+    "nama": "Dental Clinic",
+    "jenis_fasilitas": "Klinik",
+    "jenis_objek": "Point",
+    "alamat": "Jln. Jend. Sudirman, Rintis, Lima Puluh, Kota Pekanbaru, Riau 28155",
+    "kondisi": "Baik",
+    "aksesibilitas": "Sedang",
+    "jalur_terdekat": "JLN-04",
+    "zona": "ZNA-05",
+    "keterangan": "Klinik di Jln. Jend. Sudirman. Termasuk ZNA-05 (Zona Senapelan – Sukajadi – Tangkerang (Jl. Riau, Jl. Ahmad Yani & Jl. Jend. Sudirman)). Jalur akses utama terdekat: JLN-04 (Jalur Jl. Jend. Sudirman). Aksesibilitas Sedang (1 fasilitas lain dalam radius 1 km).",
+    "foto": "foto/KLN-07.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "KLN-08",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.440559,
+     0.535286
+    ]
+   },
+   "properties": {
+    "tipe": "point",
+    "kode": "KLN-08",
+    "nama": "Dental Clinic Gaia",
+    "jenis_fasilitas": "Klinik",
+    "jenis_objek": "Point",
+    "alamat": "Jln. Riau No.26, Kp. Bandar, Senapelan, Kota Pekanbaru, Riau 28153",
+    "kondisi": "Baik",
+    "aksesibilitas": "Sedang",
+    "jalur_terdekat": "JLN-05",
+    "zona": "ZNA-05",
+    "keterangan": "Klinik di Jln. Riau No.26. Termasuk ZNA-05 (Zona Senapelan – Sukajadi – Tangkerang (Jl. Riau, Jl. Ahmad Yani & Jl. Jend. Sudirman)). Jalur akses utama terdekat: JLN-05 (Jalur Jl. Jend. Ahmad Yani – Jl. Riau). Aksesibilitas Sedang (4 fasilitas lain dalam radius 1 km).",
+    "foto": "foto/KLN-08.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "KLN-09",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.425076,
+     0.535034
+    ]
+   },
+   "properties": {
+    "tipe": "point",
+    "kode": "KLN-09",
+    "nama": "Klinik Pratama Lumos",
+    "jenis_fasilitas": "Klinik",
+    "jenis_objek": "Point",
+    "alamat": "Jln. Air Hitam, Payung Sekaki, Kota Pekanbaru, Riau 28291",
+    "kondisi": "Baik",
+    "aksesibilitas": "Sedang",
+    "jalur_terdekat": "JLN-05",
+    "zona": "ZNA-05",
+    "keterangan": "Klinik di Jln. Air Hitam. Termasuk ZNA-05 (Zona Senapelan – Sukajadi – Tangkerang (Jl. Riau, Jl. Ahmad Yani & Jl. Jend. Sudirman)). Jalur akses utama terdekat: JLN-05 (Jalur Jl. Jend. Ahmad Yani – Jl. Riau). Aksesibilitas Sedang (1 fasilitas lain dalam radius 1 km).",
+    "foto": "foto/KLN-09.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "PDK-01",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.428366,
+     0.535252
+    ]
+   },
+   "properties": {
+    "tipe": "point",
+    "kode": "PDK-01",
+    "nama": "Riau Dental Care",
+    "jenis_fasilitas": "Praktek Dokter",
+    "jenis_objek": "Point",
+    "alamat": "Jln. Riau No.177, Padang Terubuk, Senapelan, Kota Pekanbaru, Riau 28291",
+    "kondisi": "Baik",
+    "aksesibilitas": "Sedang",
+    "jalur_terdekat": "JLN-05",
+    "zona": "ZNA-05",
+    "keterangan": "Praktek Dokter di Jln. Riau No.177. Termasuk ZNA-05 (Zona Senapelan – Sukajadi – Tangkerang (Jl. Riau, Jl. Ahmad Yani & Jl. Jend. Sudirman)). Jalur akses utama terdekat: JLN-05 (Jalur Jl. Jend. Ahmad Yani – Jl. Riau). Aksesibilitas Sedang (2 fasilitas lain dalam radius 1 km).",
+    "foto": "foto/PDK-01.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "PKM-05",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.435741,
+     0.537569
+    ]
+   },
+   "properties": {
+    "tipe": "point",
+    "kode": "PKM-05",
+    "nama": "Puskesmas Kec Senapelan",
+    "jenis_fasilitas": "Puskesmas",
+    "jenis_objek": "Point",
+    "alamat": "Jln. Jati, Kp. Baru, Senapelan, Kota Pekanbaru, Riau 28155",
+    "kondisi": "Baik",
+    "aksesibilitas": "Sedang",
+    "jalur_terdekat": "JLN-05",
+    "zona": "ZNA-05",
+    "keterangan": "Puskesmas di Jln. Jati. Termasuk ZNA-05 (Zona Senapelan – Sukajadi – Tangkerang (Jl. Riau, Jl. Ahmad Yani & Jl. Jend. Sudirman)). Jalur akses utama terdekat: JLN-05 (Jalur Jl. Jend. Ahmad Yani – Jl. Riau). Aksesibilitas Sedang (2 fasilitas lain dalam radius 1 km).",
+    "foto": "foto/PKM-05.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "APT-01",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.436324,
+     0.559786
+    ]
+   },
+   "properties": {
+    "tipe": "point",
+    "kode": "APT-01",
+    "nama": "Apotek Farmasia",
+    "jenis_fasilitas": "Apotik",
+    "jenis_objek": "Point",
+    "alamat": "Jln. Kayangan, Meranti Pandak, Rumbai, Kota Pekanbaru, Riau 28266",
+    "kondisi": "Baik",
+    "aksesibilitas": "Mudah",
+    "jalur_terdekat": "JLN-02",
+    "zona": "ZNA-03",
+    "keterangan": "Apotik di Jln. Kayangan. Termasuk ZNA-03 (Zona Meranti Pandak – Limbungan Baru (Jl. Kayangan)). Jalur akses utama terdekat: JLN-02 (Jalur Jl. Kayangan (Meranti Pandak – Limbungan Baru)). Aksesibilitas Mudah (9 fasilitas lain dalam radius 1 km).",
+    "foto": "foto/APT-01.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "RS-01",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.4424,
+     0.527637
+    ]
+   },
+   "properties": {
+    "tipe": "point",
+    "kode": "RS-01",
+    "nama": "Rumah Sakit Santa Maria",
+    "jenis_fasilitas": "Rumah Sakit",
+    "jenis_objek": "Point",
+    "alamat": "Jln. Jend. Ahmad Yani No.68, Pulau Karam, Sukajadi, Kota Pekanbaru, Riau 28127",
+    "kondisi": "Baik",
+    "aksesibilitas": "Sedang",
+    "jalur_terdekat": "JLN-05",
+    "zona": "ZNA-05",
+    "keterangan": "Rumah Sakit di Jln. Jend. Ahmad Yani No.68. Termasuk ZNA-05 (Zona Senapelan – Sukajadi – Tangkerang (Jl. Riau, Jl. Ahmad Yani & Jl. Jend. Sudirman)). Jalur akses utama terdekat: JLN-05 (Jalur Jl. Jend. Ahmad Yani – Jl. Riau). Aksesibilitas Sedang (3 fasilitas lain dalam radius 1 km).",
+    "foto": "foto/RS-01.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "APT-02",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.42624,
+     0.569067
+    ]
+   },
+   "properties": {
+    "tipe": "point",
+    "kode": "APT-02",
+    "nama": "Apotek Keluarga 25",
+    "jenis_fasilitas": "Apotik",
+    "jenis_objek": "Point",
+    "alamat": "Jln.Umban Sari No.1, Umban Sari, Rumbai, Kota Pekanbaru, Riau 28266",
+    "kondisi": "Baik",
+    "aksesibilitas": "Mudah",
+    "jalur_terdekat": "JLN-01",
+    "zona": "ZNA-02",
+    "keterangan": "Apotik di Jln.Umban Sari No.1. Termasuk ZNA-02 (Zona Umban Sari). Jalur akses utama terdekat: JLN-01 (Jalur Jl. Yos Sudarso – Jl. Umban Sari (Rumbai)). Aksesibilitas Mudah (5 fasilitas lain dalam radius 1 km).",
+    "foto": "foto/APT-02.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "APT-03",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.442451,
+     0.526624
+    ]
+   },
+   "properties": {
+    "tipe": "point",
+    "kode": "APT-03",
+    "nama": "Apotek Asia Sehat",
+    "jenis_fasilitas": "Apotik",
+    "jenis_objek": "Point",
+    "alamat": "Jln. Jend. Ahmad Yani No. 68A, Pulau Karam, Sukajadi, Kota Pekanbaru, Riau 28156",
+    "kondisi": "Baik",
+    "aksesibilitas": "Sedang",
+    "jalur_terdekat": "JLN-05",
+    "zona": "ZNA-05",
+    "keterangan": "Apotik di Jln. Jend. Ahmad Yani No. 68A. Termasuk ZNA-05 (Zona Senapelan – Sukajadi – Tangkerang (Jl. Riau, Jl. Ahmad Yani & Jl. Jend. Sudirman)). Jalur akses utama terdekat: JLN-05 (Jalur Jl. Jend. Ahmad Yani – Jl. Riau). Aksesibilitas Sedang (3 fasilitas lain dalam radius 1 km).",
+    "foto": "foto/APT-03.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "APT-04",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.42624,
+     0.569067
+    ]
+   },
+   "properties": {
+    "tipe": "point",
+    "kode": "APT-04",
+    "nama": "Apotek Keluarga",
+    "jenis_fasilitas": "Apotik",
+    "jenis_objek": "Point",
+    "alamat": "Jln. Yos Sudarso No.68, Rumbai, Kota Pekanbaru",
+    "kondisi": "Baik",
+    "aksesibilitas": "Mudah",
+    "jalur_terdekat": "JLN-01",
+    "zona": "ZNA-02",
+    "keterangan": "Apotik di Jln. Yos Sudarso No.68. Termasuk ZNA-02 (Zona Umban Sari). Jalur akses utama terdekat: JLN-01 (Jalur Jl. Yos Sudarso – Jl. Umban Sari (Rumbai)). Aksesibilitas Mudah (5 fasilitas lain dalam radius 1 km).",
+    "foto": "foto/APT-04.png"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "PDK-02",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.427694,
+     0.568877
+    ]
+   },
+   "properties": {
+    "tipe": "point",
+    "kode": "PDK-02",
+    "nama": "Praktek Dokter Gigi Dr.Dewi Harmoni",
+    "jenis_fasilitas": "Praktek Dokter",
+    "jenis_objek": "Point",
+    "alamat": "Jln. Yos Sudarso, Limbungan Baru, Rumbai, Kota Pekanbaru",
+    "kondisi": "Baik",
+    "aksesibilitas": "Mudah",
+    "jalur_terdekat": "JLN-01",
+    "zona": "ZNA-02",
+    "keterangan": "Praktek Dokter di Jln. Yos Sudarso. Termasuk ZNA-02 (Zona Umban Sari). Jalur akses utama terdekat: JLN-01 (Jalur Jl. Yos Sudarso – Jl. Umban Sari (Rumbai)). Aksesibilitas Mudah (5 fasilitas lain dalam radius 1 km).",
+    "foto": "foto/PDK-02.png"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "APT-05",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.44234,
+     0.560461
+    ]
+   },
+   "properties": {
+    "tipe": "point",
+    "kode": "APT-05",
+    "nama": "Apotek Ss Piramidda",
+    "jenis_fasilitas": "Apotik",
+    "jenis_objek": "Point",
+    "alamat": "Jln. Kayangan No.7i, Limbungan Baru, Rumbai, Kota Pekanbaru, Riau 28266",
+    "kondisi": "Baik",
+    "aksesibilitas": "Sangat Mudah",
+    "jalur_terdekat": "JLN-02",
+    "zona": "ZNA-03",
+    "keterangan": "Apotik di Jln. Kayangan No.7i. Termasuk ZNA-03 (Zona Meranti Pandak – Limbungan Baru (Jl. Kayangan)). Jalur akses utama terdekat: JLN-02 (Jalur Jl. Kayangan (Meranti Pandak – Limbungan Baru)). Aksesibilitas Sangat Mudah (12 fasilitas lain dalam radius 1 km).",
+    "foto": "foto/APT-05.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "APT-06",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.428063,
+     0.56917
+    ]
+   },
+   "properties": {
+    "tipe": "point",
+    "kode": "APT-06",
+    "nama": "Apotek Mekar Farma",
+    "jenis_fasilitas": "Apotik",
+    "jenis_objek": "Point",
+    "alamat": "Jln. Umban Sari, Umban Sari. Kota Pekanbaru, Riau 28266",
+    "kondisi": "Baik",
+    "aksesibilitas": "Mudah",
+    "jalur_terdekat": "JLN-01",
+    "zona": "ZNA-02",
+    "keterangan": "Apotik di Jln. Umban Sari. Termasuk ZNA-02 (Zona Umban Sari). Jalur akses utama terdekat: JLN-01 (Jalur Jl. Yos Sudarso – Jl. Umban Sari (Rumbai)). Aksesibilitas Mudah (5 fasilitas lain dalam radius 1 km).",
+    "foto": "foto/APT-06.png"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "APT-07",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.43488,
+     0.5594
+    ]
+   },
+   "properties": {
+    "tipe": "point",
+    "kode": "APT-07",
+    "nama": "Apotek Agam",
+    "jenis_fasilitas": "Apotik",
+    "jenis_objek": "Point",
+    "alamat": "Jln. Kayangan No.12A, Meranti Pandak, Rumbai, Kota Pekanbaru, Riau 28266",
+    "kondisi": "Baik",
+    "aksesibilitas": "Mudah",
+    "jalur_terdekat": "JLN-02",
+    "zona": "ZNA-03",
+    "keterangan": "Apotik di Jln. Kayangan No.12A. Termasuk ZNA-03 (Zona Meranti Pandak – Limbungan Baru (Jl. Kayangan)). Jalur akses utama terdekat: JLN-02 (Jalur Jl. Kayangan (Meranti Pandak – Limbungan Baru)). Aksesibilitas Mudah (8 fasilitas lain dalam radius 1 km).",
+    "foto": "foto/APT-07.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "APT-08",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.438897,
+     0.560249
+    ]
+   },
+   "properties": {
+    "tipe": "point",
+    "kode": "APT-08",
+    "nama": "Apotek Bersama",
+    "jenis_fasilitas": "Apotik",
+    "jenis_objek": "Point",
+    "alamat": "Jln. Kayangan No.65, Meranti Pandak, Rumbai, Kota Pekanbaru, Riau 28266",
+    "kondisi": "Baik",
+    "aksesibilitas": "Sangat Mudah",
+    "jalur_terdekat": "JLN-02",
+    "zona": "ZNA-03",
+    "keterangan": "Apotik di Jln. Kayangan No.65. Termasuk ZNA-03 (Zona Meranti Pandak – Limbungan Baru (Jl. Kayangan)). Jalur akses utama terdekat: JLN-02 (Jalur Jl. Kayangan (Meranti Pandak – Limbungan Baru)). Aksesibilitas Sangat Mudah (10 fasilitas lain dalam radius 1 km).",
+    "foto": "foto/APT-08.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "RS-02",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.443159,
+     0.520878
+    ]
+   },
+   "properties": {
+    "tipe": "point",
+    "kode": "RS-02",
+    "nama": "Rumah Sakit Awal Bros Ahmad Yani",
+    "jenis_fasilitas": "Rumah Sakit",
+    "jenis_objek": "Point",
+    "alamat": "Jln. Jend. Ahmad Yani No.73, Tanah Datar, Kota Pekanbaru, Riau 28156",
+    "kondisi": "Baik",
+    "aksesibilitas": "Sedang",
+    "jalur_terdekat": "JLN-05",
+    "zona": "ZNA-05",
+    "keterangan": "Rumah Sakit di Jln. Jend. Ahmad Yani No.73. Termasuk ZNA-05 (Zona Senapelan – Sukajadi – Tangkerang (Jl. Riau, Jl. Ahmad Yani & Jl. Jend. Sudirman)). Jalur akses utama terdekat: JLN-05 (Jalur Jl. Jend. Ahmad Yani – Jl. Riau). Aksesibilitas Sedang (2 fasilitas lain dalam radius 1 km).",
+    "foto": "foto/RS-02.png"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "PDK-03",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.439323,
+     0.560368
+    ]
+   },
+   "properties": {
+    "tipe": "point",
+    "kode": "PDK-03",
+    "nama": "Praktek Dokter Gigi Yessy Arman",
+    "jenis_fasilitas": "Praktek Dokter",
+    "jenis_objek": "Point",
+    "alamat": "Jln. Kayangan No.70, Meranti Pandak, Rumbai, Kota Pekanbaru, Riau 28266",
+    "kondisi": "Baik",
+    "aksesibilitas": "Sangat Mudah",
+    "jalur_terdekat": "JLN-02",
+    "zona": "ZNA-03",
+    "keterangan": "Praktek Dokter di Jln. Kayangan No.70. Termasuk ZNA-03 (Zona Meranti Pandak – Limbungan Baru (Jl. Kayangan)). Jalur akses utama terdekat: JLN-02 (Jalur Jl. Kayangan (Meranti Pandak – Limbungan Baru)). Aksesibilitas Sangat Mudah (10 fasilitas lain dalam radius 1 km).",
+    "foto": "foto/PDK-03.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "RS-03",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.454972,
+     0.49839
+    ]
+   },
+   "properties": {
+    "tipe": "point",
+    "kode": "RS-03",
+    "nama": "Rumah Sakit Syafira",
+    "jenis_fasilitas": "Rumah Sakit",
+    "jenis_objek": "Point",
+    "alamat": "Jln. Jend. Sudirman No.134, Tangkerang Tengah, Marpoyan Damai, Kota Pekanbaru, Riau 28282",
+    "kondisi": "Baik",
+    "aksesibilitas": "Sedang",
+    "jalur_terdekat": "JLN-04",
+    "zona": "ZNA-05",
+    "keterangan": "Rumah Sakit di Jln. Jend. Sudirman No.134. Termasuk ZNA-05 (Zona Senapelan – Sukajadi – Tangkerang (Jl. Riau, Jl. Ahmad Yani & Jl. Jend. Sudirman)). Jalur akses utama terdekat: JLN-04 (Jalur Jl. Jend. Sudirman). Aksesibilitas Sedang (1 fasilitas lain dalam radius 1 km).",
+    "foto": "foto/RS-03.png"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "RS-04",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.437803,
+     0.560158
+    ]
+   },
+   "properties": {
+    "tipe": "point",
+    "kode": "RS-04",
+    "nama": "Rumah Sakit Ibu & Anak Hermina",
+    "jenis_fasilitas": "Rumah Sakit",
+    "jenis_objek": "Point",
+    "alamat": "Jln. Kayangan No. 53, Limbungan Baru, Rumbai, Kota Pekanbaru, Riau 28266",
+    "kondisi": "Baik",
+    "aksesibilitas": "Sangat Mudah",
+    "jalur_terdekat": "JLN-02",
+    "zona": "ZNA-03",
+    "keterangan": "Rumah Sakit di Jln. Kayangan No. 53. Termasuk ZNA-03 (Zona Meranti Pandak – Limbungan Baru (Jl. Kayangan)). Jalur akses utama terdekat: JLN-02 (Jalur Jl. Kayangan (Meranti Pandak – Limbungan Baru)). Aksesibilitas Sangat Mudah (10 fasilitas lain dalam radius 1 km).",
+    "foto": "foto/RS-04.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "RS-05",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.455632,
+     0.496771
+    ]
+   },
+   "properties": {
+    "tipe": "point",
+    "kode": "RS-05",
+    "nama": "Rumah Sakit Awal Bros Sudirman",
+    "jenis_fasilitas": "Rumah Sakit",
+    "jenis_objek": "Point",
+    "alamat": "Jln. Jend. Sudirman No.117, Tangkerang Sel, Bukit Raya, Kota Pekanbaru, Riau 28128",
+    "kondisi": "Baik",
+    "aksesibilitas": "Sedang",
+    "jalur_terdekat": "JLN-04",
+    "zona": "ZNA-05",
+    "keterangan": "Rumah Sakit di Jln. Jend. Sudirman No.117. Termasuk ZNA-05 (Zona Senapelan – Sukajadi – Tangkerang (Jl. Riau, Jl. Ahmad Yani & Jl. Jend. Sudirman)). Jalur akses utama terdekat: JLN-04 (Jalur Jl. Jend. Sudirman). Aksesibilitas Sedang (1 fasilitas lain dalam radius 1 km).",
+    "foto": "foto/RS-05.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "APT-09",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.444293,
+     0.560487
+    ]
+   },
+   "properties": {
+    "tipe": "point",
+    "kode": "APT-09",
+    "nama": "Apotek Green Parma",
+    "jenis_fasilitas": "Apotik",
+    "jenis_objek": "Point",
+    "alamat": "Jln. Kayangan No.80, Meranti Pandak, Rumbai, Kota Pekanbaru, Riau 28266",
+    "kondisi": "Baik",
+    "aksesibilitas": "Sangat Mudah",
+    "jalur_terdekat": "JLN-02",
+    "zona": "ZNA-03",
+    "keterangan": "Apotik di Jln. Kayangan No.80. Termasuk ZNA-03 (Zona Meranti Pandak – Limbungan Baru (Jl. Kayangan)). Jalur akses utama terdekat: JLN-02 (Jalur Jl. Kayangan (Meranti Pandak – Limbungan Baru)). Aksesibilitas Sangat Mudah (11 fasilitas lain dalam radius 1 km).",
+    "foto": "foto/APT-09.png"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "KLN-10",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     101.449082,
+     0.564743
+    ]
+   },
+   "properties": {
+    "tipe": "point",
+    "kode": "KLN-10",
+    "nama": "Klinik Misbah-RMC",
+    "jenis_fasilitas": "Klinik",
+    "jenis_objek": "Point",
+    "alamat": "Jln. Sembilang No.107, Limbungan, Rumbai Timur, Kota Pekanbaru, Riau 28261",
+    "kondisi": "Baik",
+    "aksesibilitas": "Mudah",
+    "jalur_terdekat": "JLN-03",
+    "zona": "ZNA-04",
+    "keterangan": "Klinik di Jln. Sembilang No.107. Termasuk ZNA-04 (Zona Limbungan (Jl. Sembilang – Jl. Paus)). Jalur akses utama terdekat: JLN-03 (Jalur Jl. Sembilang – Jl. Paus (Limbungan)). Aksesibilitas Mudah (5 fasilitas lain dalam radius 1 km).",
+    "foto": "foto/KLN-10.png"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "JLN-01",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      101.416962,
+      0.569535
+     ],
+     [
+      101.422069,
+      0.569697
+     ],
+     [
+      101.42336,
+      0.569117
+     ],
+     [
+      101.42624,
+      0.569067
+     ],
+     [
+      101.427694,
+      0.568877
+     ],
+     [
+      101.428063,
+      0.56917
+     ],
+     [
+      101.433139,
+      0.559907
+     ]
+    ]
+   },
+   "properties": {
+    "tipe": "line",
+    "kode": "JLN-01",
+    "nama": "Jalur Jl. Yos Sudarso – Jl. Umban Sari (Rumbai)",
+    "jenis_objek": "Line",
+    "kondisi": "Baik",
+    "panjang_km": 2.43,
+    "fasilitas": [
+     "PKM-02",
+     "KLN-01",
+     "KLN-02",
+     "APT-02",
+     "PDK-02",
+     "APT-06",
+     "KLN-03"
+    ],
+    "keterangan": "Jalur akses utama menuju fasilitas kesehatan; 8 fasilitas berada ≤100 m dari jalur."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "JLN-02",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      101.43488,
+      0.5594
+     ],
+     [
+      101.436324,
+      0.559786
+     ],
+     [
+      101.437803,
+      0.560158
+     ],
+     [
+      101.438897,
+      0.560249
+     ],
+     [
+      101.439323,
+      0.560368
+     ],
+     [
+      101.440823,
+      0.560409
+     ],
+     [
+      101.44234,
+      0.560461
+     ],
+     [
+      101.444293,
+      0.560487
+     ]
+    ]
+   },
+   "properties": {
+    "tipe": "line",
+    "kode": "JLN-02",
+    "nama": "Jalur Jl. Kayangan (Meranti Pandak – Limbungan Baru)",
+    "jenis_objek": "Line",
+    "kondisi": "Baik",
+    "panjang_km": 1.06,
+    "fasilitas": [
+     "APT-07",
+     "APT-01",
+     "RS-04",
+     "APT-08",
+     "PDK-03",
+     "PKM-04",
+     "APT-05",
+     "APT-09"
+    ],
+    "keterangan": "Jalur akses utama menuju fasilitas kesehatan; 8 fasilitas berada ≤100 m dari jalur."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "JLN-03",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      101.446744,
+      0.56048
+     ],
+     [
+      101.449586,
+      0.561082
+     ],
+     [
+      101.449082,
+      0.564743
+     ],
+     [
+      101.443133,
+      0.569305
+     ]
+    ]
+   },
+   "properties": {
+    "tipe": "line",
+    "kode": "JLN-03",
+    "nama": "Jalur Jl. Sembilang – Jl. Paus (Limbungan)",
+    "jenis_objek": "Line",
+    "kondisi": "Baik",
+    "panjang_km": 1.56,
+    "fasilitas": [
+     "KLN-06",
+     "KLN-05",
+     "KLN-10",
+     "KLN-04"
+    ],
+    "keterangan": "Jalur akses utama menuju fasilitas kesehatan; 4 fasilitas berada ≤100 m dari jalur."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "JLN-04",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      101.447649,
+      0.534994
+     ],
+     [
+      101.454972,
+      0.49839
+     ],
+     [
+      101.455632,
+      0.496771
+     ]
+    ]
+   },
+   "properties": {
+    "tipe": "line",
+    "kode": "JLN-04",
+    "nama": "Jalur Jl. Jend. Sudirman",
+    "jenis_objek": "Line",
+    "kondisi": "Baik",
+    "panjang_km": 4.32,
+    "fasilitas": [
+     "KLN-07",
+     "RS-03",
+     "RS-05"
+    ],
+    "keterangan": "Jalur akses utama menuju fasilitas kesehatan; 3 fasilitas berada ≤100 m dari jalur."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "JLN-05",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      101.443159,
+      0.520878
+     ],
+     [
+      101.442451,
+      0.526624
+     ],
+     [
+      101.4424,
+      0.527637
+     ],
+     [
+      101.440559,
+      0.535286
+     ],
+     [
+      101.428366,
+      0.535252
+     ],
+     [
+      101.425076,
+      0.535034
+     ]
+    ]
+   },
+   "properties": {
+    "tipe": "line",
+    "kode": "JLN-05",
+    "nama": "Jalur Jl. Jend. Ahmad Yani – Jl. Riau",
+    "jenis_objek": "Line",
+    "kondisi": "Baik",
+    "panjang_km": 3.35,
+    "fasilitas": [
+     "RS-02",
+     "APT-03",
+     "RS-01",
+     "KLN-08",
+     "PDK-01",
+     "KLN-09"
+    ],
+    "keterangan": "Jalur akses utama menuju fasilitas kesehatan; 6 fasilitas berada ≤100 m dari jalur."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ZNA-01",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.401684,
+       0.607978
+      ],
+      [
+       101.401684,
+       0.610378
+      ],
+      [
+       101.399284,
+       0.610378
+      ],
+      [
+       101.399284,
+       0.607978
+      ],
+      [
+       101.401684,
+       0.607978
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "tipe": "polygon",
+    "kode": "ZNA-01",
+    "nama": "Zona Rumbai Bukit (Jl. Sri Palas)",
+    "jenis_objek": "Polygon",
+    "kondisi": "Terbatas",
+    "aksesibilitas": "Sulit",
+    "luas_km2": 0.07,
+    "jumlah_fasilitas": 1,
+    "fasilitas": [
+     "PKM-01"
+    ],
+    "keterangan": "Zona berdiri sendiri: hanya Puskesmas Rumbai Bukit di Jl. Sri Palas, jauh dari jangkauan klaster fasilitas kesehatan lain."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ZNA-02",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.428894,
+       0.567677
+      ],
+      [
+       101.429263,
+       0.56797
+      ],
+      [
+       101.429263,
+       0.57037
+      ],
+      [
+       101.423269,
+       0.570897
+      ],
+      [
+       101.420869,
+       0.570897
+      ],
+      [
+       101.415762,
+       0.570735
+      ],
+      [
+       101.415762,
+       0.568335
+      ],
+      [
+       101.42216,
+       0.567917
+      ],
+      [
+       101.426494,
+       0.567677
+      ],
+      [
+       101.428894,
+       0.567677
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "tipe": "polygon",
+    "kode": "ZNA-02",
+    "nama": "Zona Umban Sari",
+    "jenis_objek": "Polygon",
+    "kondisi": "Baik",
+    "aksesibilitas": "Mudah",
+    "luas_km2": 0.47,
+    "jumlah_fasilitas": 7,
+    "fasilitas": [
+     "PKM-02",
+     "KLN-01",
+     "KLN-02",
+     "APT-02",
+     "APT-04",
+     "PDK-02",
+     "APT-06"
+    ],
+    "keterangan": "Zona pelayanan fasilitas kesehatan (4 jenis fasilitas)."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ZNA-03",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.43608,
+       0.5582
+      ],
+      [
+       101.445493,
+       0.559287
+      ],
+      [
+       101.445493,
+       0.561687
+      ],
+      [
+       101.441793,
+       0.562694
+      ],
+      [
+       101.439393,
+       0.562694
+      ],
+      [
+       101.431939,
+       0.561107
+      ],
+      [
+       101.431939,
+       0.558707
+      ],
+      [
+       101.43368,
+       0.5582
+      ],
+      [
+       101.43608,
+       0.5582
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "tipe": "polygon",
+    "kode": "ZNA-03",
+    "nama": "Zona Meranti Pandak – Limbungan Baru (Jl. Kayangan)",
+    "jenis_objek": "Polygon",
+    "kondisi": "Baik",
+    "aksesibilitas": "Sangat Mudah",
+    "luas_km2": 0.59,
+    "jumlah_fasilitas": 10,
+    "fasilitas": [
+     "KLN-03",
+     "PKM-03",
+     "PKM-04",
+     "APT-01",
+     "APT-05",
+     "APT-07",
+     "APT-08",
+     "PDK-03",
+     "RS-04",
+     "APT-09"
+    ],
+    "keterangan": "Zona pelayanan fasilitas kesehatan (5 jenis fasilitas)."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ZNA-04",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.447944,
+       0.55928
+      ],
+      [
+       101.450786,
+       0.559882
+      ],
+      [
+       101.450786,
+       0.562282
+      ],
+      [
+       101.450282,
+       0.565943
+      ],
+      [
+       101.444333,
+       0.570505
+      ],
+      [
+       101.441933,
+       0.570505
+      ],
+      [
+       101.441933,
+       0.568105
+      ],
+      [
+       101.445544,
+       0.55928
+      ],
+      [
+       101.447944,
+       0.55928
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "tipe": "polygon",
+    "kode": "ZNA-04",
+    "nama": "Zona Limbungan (Jl. Sembilang – Jl. Paus)",
+    "jenis_objek": "Polygon",
+    "kondisi": "Terbatas",
+    "aksesibilitas": "Mudah",
+    "luas_km2": 0.81,
+    "jumlah_fasilitas": 4,
+    "fasilitas": [
+     "KLN-04",
+     "KLN-05",
+     "KLN-06",
+     "KLN-10"
+    ],
+    "keterangan": "Zona pelayanan fasilitas kesehatan (1 jenis fasilitas)."
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "ZNA-05",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.456832,
+       0.495571
+      ],
+      [
+       101.456832,
+       0.497971
+      ],
+      [
+       101.448849,
+       0.536194
+      ],
+      [
+       101.436941,
+       0.538769
+      ],
+      [
+       101.434541,
+       0.538769
+      ],
+      [
+       101.423876,
+       0.536234
+      ],
+      [
+       101.423876,
+       0.533834
+      ],
+      [
+       101.454432,
+       0.495571
+      ],
+      [
+       101.456832,
+       0.495571
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "tipe": "polygon",
+    "kode": "ZNA-05",
+    "nama": "Zona Senapelan – Sukajadi – Tangkerang (Jl. Riau, Jl. Ahmad Yani & Jl. Jend. Sudirman)",
+    "jenis_objek": "Polygon",
+    "kondisi": "Baik",
+    "aksesibilitas": "Sedang",
+    "luas_km2": 7.84,
+    "jumlah_fasilitas": 10,
+    "fasilitas": [
+     "KLN-07",
+     "KLN-08",
+     "KLN-09",
+     "PDK-01",
+     "PKM-05",
+     "RS-01",
+     "APT-03",
+     "RS-02",
+     "RS-03",
+     "RS-05"
+    ],
+    "keterangan": "Zona pelayanan fasilitas kesehatan (5 jenis fasilitas)."
+   }
+  }
+ ]
+}

@@ -1,0 +1,2502 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebGIS Fasilitas Kesehatan Pekanbaru — Kelompok 7 SIG</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+
+  <style>
+    /* =====================================================================
+       DESIGN SYSTEM — HOSPITAL GREEN & WHITE
+       ===================================================================== */
+    :root {
+      --green-950: #04241f;
+      --green-900: #07332c;
+      --green-800: #0a4a3f;
+      --green-700: #0d6353;
+      --green-600: #0f8069;
+      --green-500: #12a184;
+      --green-400: #2ec4a0;
+      --green-300: #7ee0c6;
+      --green-200: #bfeadd;
+      --green-100: #dcf5ee;
+      --green-50:  #f1faf7;
+
+      --white: #ffffff;
+      --ink: #0a2620;
+      --ink-soft: #3f635b;
+      --muted: #6b8b83;
+      --line: #dcece7;
+
+      --shadow-xs: 0 1px 2px rgba(9, 45, 38, 0.06);
+      --shadow-sm: 0 4px 12px -6px rgba(9, 45, 38, 0.18);
+      --shadow-md: 0 14px 34px -18px rgba(9, 45, 38, 0.30);
+      --shadow-lg: 0 34px 70px -34px rgba(9, 45, 38, 0.38);
+
+      --radius-sm: 10px;
+      --radius: 16px;
+      --radius-lg: 24px;
+
+      --font: 'Plus Jakarta Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+
+    /* NAVBAR */
+    .navbar {
+      position: sticky; top: 0; z-index: 1000;
+      display: flex; justify-content: space-between; align-items: center; gap: 20px;
+      padding: 12px clamp(18px, 5vw, 56px);
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 0.98rem; letter-spacing: -0.01em; color: var(--green-900); }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 11px;
+      display: grid; place-items: center;
+      background: linear-gradient(145deg, var(--green-600), var(--green-400));
+      box-shadow: 0 8px 18px -10px rgba(18, 161, 132, 0.9);
+      flex: 0 0 auto;
+    }
+    .brand-mark svg { width: 20px; height: 20px; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand-text small { font-size: 0.66rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-600); }
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a {
+      position: relative; text-decoration: none; color: var(--ink-soft);
+      font-size: 0.88rem; font-weight: 600; padding: 4px 0;
+      transition: color 0.2s ease;
+    }
+    .nav-links a::after {
+      content: ""; position: absolute; left: 0; bottom: -2px;
+      width: 0; height: 2px; border-radius: 2px;
+      background: var(--green-500); transition: width 0.25s ease;
+    }
+    .nav-links a:hover { color: var(--green-700); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* BUTTONS */
+    .btn-primary, .btn-outline {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 12px 22px; border-radius: 12px;
+      font-family: inherit; font-size: 0.88rem; font-weight: 700;
+      letter-spacing: -0.01em; cursor: pointer; text-decoration: none;
+      border: 1px solid transparent; white-space: nowrap;
+      transition: transform 0.16s ease, box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(140deg, var(--green-600), var(--green-500));
+      color: var(--white) !important;
+      box-shadow: 0 12px 26px -14px rgba(18, 161, 132, 0.95);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(140deg, var(--green-700), var(--green-600));
+      transform: translateY(-2px);
+      box-shadow: 0 18px 32px -16px rgba(13, 99, 83, 0.9);
+    }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-outline {
+      background: var(--white); color: var(--green-700) !important;
+      border-color: var(--green-200); box-shadow: var(--shadow-xs);
+    }
+    .btn-outline:hover {
+      background: var(--green-50); border-color: var(--green-400);
+      transform: translateY(-2px); box-shadow: var(--shadow-sm);
+    }
+    .btn-sm { padding: 9px 16px; font-size: 0.82rem; border-radius: 10px; }
+
+    /* HERO */
+    .hero {
+      position: relative; overflow: hidden;
+      padding: clamp(56px, 8vw, 92px) clamp(18px, 5vw, 56px) clamp(56px, 7vw, 80px);
+      background:
+        radial-gradient(900px 460px at 8% -18%, #d6f2e9 0%, rgba(214, 242, 233, 0) 62%),
+        radial-gradient(760px 420px at 96% -6%, #e6f7f1 0%, rgba(230, 247, 241, 0) 58%),
+        linear-gradient(180deg, #ffffff 0%, #f8fdfb 100%);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(13, 99, 83, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(13, 99, 83, 0.055) 1px, transparent 1px);
+      background-size: 58px 58px;
+      -webkit-mask-image: radial-gradient(circle at 50% 15%, #000 0%, transparent 74%);
+      mask-image: radial-gradient(circle at 50% 15%, #000 0%, transparent 74%);
+      pointer-events: none;
+    }
+    .hero-container {
+      position: relative; z-index: 1;
+      max-width: 1180px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.12fr 0.88fr;
+      gap: clamp(32px, 5vw, 60px); align-items: center;
+    }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--green-100); color: var(--green-700);
+      font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; padding: 7px 14px;
+      border-radius: 999px; border: 1px solid var(--green-200); margin-bottom: 20px;
+    }
+    .pulse-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--green-500);
+      box-shadow: 0 0 0 0 rgba(18, 161, 132, 0.6); animation: pulse 2.2s infinite;
+    }
+    @keyframes pulse {
+      0%   { box-shadow: 0 0 0 0 rgba(18, 161, 132, 0.55); }
+      70%  { box-shadow: 0 0 0 9px rgba(18, 161, 132, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(18, 161, 132, 0); }
+    }
+    .hero h1 {
+      font-size: clamp(1.85rem, 3.6vw, 2.85rem);
+      line-height: 1.15; letter-spacing: -0.028em;
+      font-weight: 800; color: var(--green-950); margin-bottom: 18px;
+    }
+    .grad-text {
+      background: linear-gradient(100deg, var(--green-600) 10%, var(--green-400) 90%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p { font-size: 1rem; color: var(--ink-soft); max-width: 60ch; margin-bottom: 30px; }
+    .hero p strong { color: var(--green-800); font-weight: 700; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
+
+    .coverage { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .coverage-label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--muted); margin-right: 4px;
+    }
+    .coverage span.chip {
+      font-size: 0.76rem; font-weight: 600; color: var(--green-800);
+      background: rgba(255, 255, 255, 0.85); border: 1px solid var(--green-200);
+      padding: 5px 12px; border-radius: 999px;
+    }
+
+    /* Kartu statistik */
+    .hero-card {
+      background: var(--white); border: 1px solid var(--line);
+      border-radius: var(--radius-lg); padding: 26px;
+      box-shadow: var(--shadow-lg); position: relative;
+    }
+    .hero-card::after {
+      content: ""; position: absolute; inset: -1px; border-radius: var(--radius-lg); padding: 1px;
+      background: linear-gradient(150deg, rgba(46, 196, 160, 0.55), rgba(255, 255, 255, 0) 45%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
+    }
+    .hero-card-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--green-50);
+    }
+    .hero-card-head h3 { font-size: 0.95rem; font-weight: 800; color: var(--green-900); letter-spacing: -0.01em; }
+    .live-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--green-700);
+      background: var(--green-100); border-radius: 999px; padding: 4px 10px;
+    }
+    .stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .stat-box {
+      background: var(--green-50); border: 1px solid var(--green-100);
+      border-radius: 14px; padding: 15px 16px;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    .stat-box:hover { background: var(--green-100); border-color: var(--green-200); transform: translateY(-2px); }
+    .stat-num { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: var(--green-700); font-variant-numeric: tabular-nums; }
+    .stat-label { font-size: 0.74rem; font-weight: 600; color: var(--muted); margin-top: 5px; line-height: 1.35; }
+    .legend-mini { display: flex; flex-wrap: wrap; gap: 7px; }
+    .legend-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--green-50); border: 1px solid var(--green-100);
+      padding: 4px 11px; border-radius: 999px;
+      font-size: 0.73rem; font-weight: 600; color: var(--ink-soft);
+    }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; }
+
+    /* SECTION */
+    .section { max-width: 1180px; margin: 0 auto; padding: clamp(52px, 7vw, 84px) clamp(18px, 5vw, 56px); }
+    .section-header { text-align: center; max-width: 700px; margin: 0 auto clamp(34px, 5vw, 48px); }
+    .eyebrow {
+      display: inline-block; font-size: 0.72rem; font-weight: 800;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--green-600); margin-bottom: 12px;
+    }
+    .section-header h2 {
+      font-size: clamp(1.4rem, 2.6vw, 1.85rem); font-weight: 800;
+      letter-spacing: -0.025em; color: var(--green-950); line-height: 1.25; margin-bottom: 12px;
+    }
+    .section-header p { color: var(--muted); font-size: 0.95rem; }
+
+    /* FITUR CARD */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .feature-card {
+      position: relative; background: var(--white); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 26px 24px;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .feature-card::before {
+      content: ""; position: absolute; left: 24px; right: 24px; top: 0;
+      height: 3px; border-radius: 0 0 4px 4px;
+      background: linear-gradient(90deg, var(--green-400), var(--green-600));
+      opacity: 0; transition: opacity 0.25s ease;
+    }
+    .feature-card:hover { transform: translateY(-4px); border-color: var(--green-200); box-shadow: var(--shadow-md); }
+    .feature-card:hover::before { opacity: 1; }
+    .icon-box {
+      width: 46px; height: 46px; border-radius: 13px;
+      display: grid; place-items: center; font-size: 1.15rem; margin-bottom: 16px;
+      background: var(--green-100); color: var(--green-700); border: 1px solid var(--green-200);
+    }
+    .feature-card h3 { font-size: 1.02rem; font-weight: 800; letter-spacing: -0.015em; color: var(--green-900); margin-bottom: 8px; }
+    .feature-card p { font-size: 0.87rem; color: var(--ink-soft); }
+    .feature-card code {
+      font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.82em;
+      background: var(--green-50); color: var(--green-700);
+      padding: 1px 6px; border-radius: 5px; border: 1px solid var(--green-100);
+    }
+
+    /* BANNER ANALISIS */
+    .analysis-banner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: clamp(28px, 5vw, 52px); align-items: center;
+      background: var(--white); border: 1px solid var(--line);
+      border-radius: var(--radius-lg); padding: clamp(26px, 4vw, 42px);
+      box-shadow: var(--shadow-sm);
+    }
+    .analysis-banner h2 {
+      font-size: clamp(1.25rem, 2.2vw, 1.55rem); font-weight: 800;
+      letter-spacing: -0.02em; color: var(--green-950); margin-bottom: 12px; line-height: 1.28;
+    }
+    .analysis-banner p { font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 16px; }
+    .analysis-list { list-style: none; padding: 0; margin: 0 0 22px; display: flex; flex-direction: column; gap: 10px; }
+    .analysis-list li { position: relative; padding-left: 24px; font-size: 0.86rem; color: var(--ink-soft); }
+    .analysis-list li::before {
+      content: ""; position: absolute; left: 0; top: 8px;
+      width: 9px; height: 9px; border-radius: 3px;
+      background: var(--green-400); box-shadow: 0 0 0 3px var(--green-100);
+    }
+    .analysis-list strong { color: var(--green-800); font-weight: 700; }
+    .analysis-list code {
+      font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.82em;
+      background: var(--green-50); color: var(--green-700);
+      padding: 1px 6px; border-radius: 5px;
+    }
+    .bar-row { margin-bottom: 18px; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-label {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+      font-size: 0.82rem; font-weight: 700; color: var(--green-900); margin-bottom: 7px;
+    }
+    .bar-label .bar-val { font-size: 0.76rem; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .bar-track {
+      width: 100%; height: 9px; background: var(--green-50);
+      border: 1px solid var(--green-100); border-radius: 999px; overflow: hidden;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; animation: growBar 1.1s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes growBar { from { transform: scaleX(0); transform-origin: left; } to { transform: scaleX(1); transform-origin: left; } }
+
+    /* FITUR GRID */
+    .fitur-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .fitur-item {
+      display: flex; gap: 14px; align-items: flex-start;
+      background: var(--green-50); border: 1px solid var(--green-100);
+      border-radius: var(--radius); padding: 20px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .fitur-item:hover { background: var(--white); border-color: var(--green-200); }
+    .fitur-num {
+      flex: 0 0 auto; width: 30px; height: 30px; border-radius: 9px;
+      display: grid; place-items: center; font-size: 0.8rem; font-weight: 800;
+      color: var(--white); background: linear-gradient(145deg, var(--green-600), var(--green-400));
+    }
+    .fitur-item h4 { font-size: 0.9rem; font-weight: 800; color: var(--green-900); margin-bottom: 3px; letter-spacing: -0.01em; }
+    .fitur-item p { font-size: 0.82rem; color: var(--ink-soft); }
+
+    /* CTA */
+    .cta-wrap { padding: 0 clamp(18px, 5vw, 56px) clamp(52px, 7vw, 84px); }
+    .cta {
+      max-width: 1180px; margin: 0 auto; position: relative; overflow: hidden;
+      border-radius: var(--radius-lg); padding: clamp(34px, 5vw, 54px); text-align: center;
+      background:
+        radial-gradient(600px 260px at 15% 0%, rgba(46, 196, 160, 0.35) 0%, rgba(46, 196, 160, 0) 65%),
+        linear-gradient(135deg, var(--green-800), var(--green-700) 55%, var(--green-600));
+      color: var(--white); box-shadow: var(--shadow-lg);
+    }
+    .cta::after {
+      content: ""; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+      background-size: 46px 46px;
+      -webkit-mask-image: radial-gradient(circle at 70% 50%, #000 0%, transparent 78%);
+      mask-image: radial-gradient(circle at 70% 50%, #000 0%, transparent 78%);
+      pointer-events: none;
+    }
+    .cta > * { position: relative; z-index: 1; }
+    .cta h2 { font-size: clamp(1.35rem, 2.6vw, 1.85rem); font-weight: 800; letter-spacing: -0.025em; margin-bottom: 10px; }
+    .cta p { font-size: 0.92rem; color: rgba(255, 255, 255, 0.82); max-width: 56ch; margin: 0 auto 26px; }
+    .cta .btn-primary { background: var(--white); color: var(--green-800) !important; box-shadow: 0 16px 34px -18px rgba(0, 0, 0, 0.65); }
+    .cta .btn-primary:hover { background: var(--green-100); transform: translateY(-2px); }
+
+    /* FOOTER */
+    footer { background: var(--green-950); color: rgba(255, 255, 255, 0.62); padding: 44px clamp(18px, 5vw, 56px) 32px; font-size: 0.84rem; }
+    .footer-inner {
+      max-width: 1180px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 28px;
+      padding-bottom: 26px; border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .footer-brand { max-width: 380px; }
+    .footer-brand .nav-brand { color: var(--white); margin-bottom: 12px; }
+    .footer-brand .brand-text small { color: var(--green-300); }
+    .footer-brand p { font-size: 0.82rem; line-height: 1.7; color: rgba(255, 255, 255, 0.55); }
+    .footer-cols { display: flex; flex-wrap: wrap; gap: 48px; }
+    .footer-col h5 {
+      font-size: 0.7rem; font-weight: 800; letter-spacing: 0.13em;
+      text-transform: uppercase; color: var(--green-300); margin-bottom: 12px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-col a { color: rgba(255, 255, 255, 0.62); text-decoration: none; font-size: 0.83rem; transition: color 0.2s ease; }
+    .footer-col a:hover { color: var(--white); }
+    .footer-bottom {
+      max-width: 1180px; margin: 22px auto 0;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+      font-size: 0.78rem; color: rgba(255, 255, 255, 0.42);
+    }
+    .footer-bottom strong { color: rgba(255, 255, 255, 0.78); font-weight: 700; }
+
+    /* MAP VIEW */
+    #map-view {
+      display: none; position: fixed; inset: 0; z-index: 2000;
+      width: 100vw; height: 100vh; overflow: hidden;
+      background: var(--white); font-family: var(--font);
+    }
+    #map-view.active { display: flex; }
+
+    /* 1. Pastikan tinggi sidebar benar-benar setinggi layar penuh */
+.sidebar {
+  height: 100vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+#filterContainer, .filter-list {
+  max-height: none !important;
+}
+
+/* 3. Tempelkan DAFTAR FASILITAS KESEHATAN pas di paling bawah sidebar */
+.list-section {
+  flex: 0 0 auto !important;
+  margin-top: auto !important;
+  padding-bottom: 12px !important;
+}
+
+/* 4. Tampilan daftar kartu pas 2 item utuh */
+.point-list {
+  display: flex !important;
+  flex-direction: column !important;
+  max-height: 192px !important;
+  overflow-y: auto !important;
+  gap: 6px !important;
+}
+
+.sidebar > .sidebar-section:has(#filterContainer),
+.filter-section {
+  flex: 1 1 auto !important;
+  max-height: none !important;
+  overflow-y: auto !important;
+  min-height: 0 !important;
+}
+    .sidebar-header {
+      position: relative; overflow: hidden;
+      padding: 18px 20px 20px; color: var(--white);
+      background: linear-gradient(150deg, var(--green-800) 0%, var(--green-700) 45%, var(--green-600) 100%);
+    }
+    .sidebar-header::after {
+      content: ""; position: absolute; right: -40px; top: -60px;
+      width: 180px; height: 180px; border-radius: 50%;
+      background: rgba(46, 196, 160, 0.28); filter: blur(6px); pointer-events: none;
+    }
+    .sidebar-header > * { position: relative; z-index: 1; }
+    .btn-back-home {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      width: 100%; padding: 9px 12px; margin-bottom: 14px;
+      border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.12); color: var(--white);
+      font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .btn-back-home:hover { background: rgba(255, 255, 255, 0.24); border-color: rgba(255, 255, 255, 0.5); }
+    .sidebar-header h1 { font-size: 1.06rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; margin-bottom: 4px; }
+    .sidebar-header p { font-size: 0.76rem; color: rgba(255, 255, 255, 0.72); line-height: 1.5; }
+
+    .sidebar-section { padding: 15px 18px; border-bottom: 1px solid var(--line); }
+    /* =====================================================================
+   PERBAIKAN POSISI IKON PENCARIAN
+   ===================================================================== */
+.search-section {
+  padding: 12px 16px !important;
+}
+
+.search-box {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+}
+
+.search-box svg {
+  position: absolute !important;
+  left: 14px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 16px !important;
+  height: 16px !important;
+  stroke: var(--green-600) !important;
+  opacity: 0.75 !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+}
+
+#searchInput {
+  width: 100% !important;
+  padding: 10px 14px 10px 40px !important; /* Ruang 40px di kiri agar teks tidak menabrak ikon */
+  font-family: inherit !important;
+  font-size: 0.82rem !important;
+  color: var(--ink) !important;
+  background: var(--green-50) !important;
+  border: 1px solid var(--green-200) !important;
+  border-radius: 10px !important;
+  outline: none !important;
+  transition: all 0.2s ease !important;
+}
+
+#searchInput::placeholder {
+  color: var(--muted) !important;
+  font-size: 0.78rem !important;
+}
+
+#searchInput:focus {
+  background: var(--white) !important;
+  border-color: var(--green-500) !important;
+  box-shadow: 0 0 0 3px rgba(18, 161, 132, 0.15) !important;
+}
+
+    .sidebar-section h3 {
+      font-size: 0.68rem; font-weight: 800; letter-spacing: 0.13em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 11px;
+    }
+
+    /* 1. Perlebar tinggi area filter ke bawah agar tombol Pilih Semua & Kosongkan tidak terpotong */
+    #filterContainer, .filter-list {
+      display: flex; flex-direction: column; gap: 7px;
+      max-height: 290px; /* Naikkan dari 216px agar area atas lebih lebar ke bawah */
+      overflow-y: auto; padding-right: 4px;
+    }
+    #filterContainer label, #filterContainer .filter-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 12px; font-size: 0.83rem; font-weight: 600;
+      color: var(--ink-soft); background: var(--white);
+      border: 1px solid var(--line); border-radius: 10px; cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+    #filterContainer label:hover, #filterContainer .filter-item:hover {
+      background: var(--green-50); border-color: var(--green-200); color: var(--green-800);
+    }
+    #filterContainer input[type="checkbox"] {
+      width: 15px; height: 15px; accent-color: var(--green-500); cursor: pointer; flex: 0 0 auto;
+    }
+
+   /* 2. Dorong DAFTAR FASILITAS ke paling bawah sidebar (mentok ke bawah) */
+    .list-section {
+      flex: 0 0 auto; /* Ubah dari flex: 1 agar tidak menarik ruang kosong di bawah */
+      margin-top: auto; /* Menempelkan seluruh blok daftar faskes pas di paling bawah */
+      min-height: 0; display: flex; flex-direction: column;
+      border-bottom: none; padding-bottom: 12px;
+    }
+    .faskes-count {
+      display: inline-block; font-size: 0.66rem; font-weight: 800;
+      color: var(--green-700); background: var(--green-100);
+      padding: 2px 8px; border-radius: 999px; margin-left: 6px;
+      letter-spacing: 0.04em;
+    }
+    /* Tampilkan sekitar 2 - 2.5 kartu faskes dengan utuh; sisanya tetap bisa di-scroll */
+/* 3. Pas-kan tinggi scroll daftar faskes untuk tepat 2 kartu di tampilan awal */
+    .point-list {
+      flex: 0 1 auto;
+      display: flex; flex-direction: column;
+      max-height: 192px; /* Pas untuk 2 kartu (FK-001 & FK-002), bisa disesuaikan 185px - 198px */
+      overflow-y: auto;
+      gap: 6px;
+      padding-bottom: 4px;
+      padding-right: 3px;
+    }
+    .point-list > * {
+      display: block; padding: 10px 12px;
+      font-size: 0.82rem; line-height: 1.45; color: var(--ink-soft);
+      background: var(--white); border: 1px solid var(--line);
+      border-left: 3px solid var(--green-300); border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease, color 0.18s ease;
+    }
+    .point-list > *:hover {
+      background: var(--green-50); border-color: var(--green-200);
+      border-left-color: var(--green-500); color: var(--green-900);
+      transform: translateX(2px);
+    }
+
+    .faskes-item { display: block; }
+    .faskes-item-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 5px;
+    }
+    .faskes-item-kode {
+      font-size: 0.7rem; font-weight: 800; color: var(--green-700);
+      letter-spacing: 0.05em;
+    }
+    .faskes-item-jenis {
+      font-size: 0.65rem; font-weight: 700; color: var(--green-600);
+      background: var(--green-100); padding: 2px 7px; border-radius: 5px;
+      white-space: nowrap;
+    }
+    .faskes-item-nama {
+      font-size: 0.84rem; font-weight: 700; color: var(--green-900);
+      line-height: 1.35; margin-bottom: 3px;
+    }
+    .faskes-item-alamat {
+      font-size: 0.72rem; color: var(--muted); line-height: 1.4;
+      display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .faskes-item.is-hidden { display: none !important; }
+
+    /* ========== KARTU FASILITAS v2: FOTO + JUMLAH PASIEN ========== */
+    .point-list .faskes-item {
+      display: flex !important;
+      gap: 10px;
+      padding: 10px !important;
+      align-items: flex-start;
+    }
+
+    .faskes-item-photo {
+      flex: 0 0 60px;
+      width: 60px;
+      height: 60px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--green-50);
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .faskes-item-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .faskes-item-photo.is-empty::after {
+      content: "🏥";
+      font-size: 1.4rem;
+      opacity: 0.4;
+    }
+
+    .faskes-item-photo.is-empty img { display: none; }
+
+    .faskes-item-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .faskes-item-pasien {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 5px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--green-800);
+      background: var(--green-100);
+      border: 1px solid var(--green-200);
+      border-radius: 999px;
+      padding: 2px 9px;
+      line-height: 1.4;
+    }
+
+    .faskes-item-pasien .pasien-icon { font-size: 0.78rem; }
+
+    .faskes-item-pasien.is-empty {
+      color: var(--muted);
+      background: var(--green-50);
+      border-color: var(--line);
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    /* MAP WRAPPER */
+    .map-wrapper { position: relative; flex: 1; min-width: 0; height: 100%; background: var(--green-50); }
+    #map { width: 100%; height: 100%; }
+
+    /* =====================================================================
+       UPGRADE CSS: POPUP PETA (LEBIH RAPI & MODERN)
+       ===================================================================== */
+    .ol-popup {
+      background: var(--white); border: 1px solid var(--line);
+      border-radius: 14px; box-shadow: var(--shadow-lg);
+      padding: 0; /* Padding dipindah ke dalam elemen */
+      min-width: 300px; max-width: 340px;
+      font-family: var(--font); font-size: 0.84rem; color: var(--ink-soft);
+      bottom: 16px; left: 50%; transform: translateX(-50%);
+      overflow: hidden; /* Agar sudut melengkung rapi */
+    }
+    .ol-popup::after {
+      content: ""; position: absolute; left: 50%; bottom: -8px;
+      width: 14px; height: 14px; transform: translateX(-50%) rotate(45deg);
+      background: var(--white); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    #popup-content { position: relative; }
+    #popup-content h4, #popup-content strong { color: var(--green-800); font-weight: 800; }
+    .ol-popup {
+      background: var(--white); border: 1px solid var(--line);
+      border-radius: 14px; box-shadow: var(--shadow-lg);
+      padding: 0;
+      min-width: 280px; max-width: 320px;
+      font-family: var(--font); font-size: 0.82rem; color: var(--ink-soft);
+      bottom: 16px; left: 50%; transform: translateX(-50%);
+      overflow: hidden;
+    }
+    .ol-popup::after {
+      content: ""; position: absolute; left: 50%; bottom: -8px;
+      width: 14px; height: 14px; transform: translateX(-50%) rotate(45deg);
+      background: var(--white); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    #popup-content {
+      position: relative;
+      max-height: 55vh;
+      overflow-y: auto;
+      overflow-x: hidden; /* Hilangkan scrollbar horizontal di bawah */
+      padding-top: 26px;  /* Beri jarak di atas agar teks tidak nabrak tombol X */
+      padding-bottom: 6px;
+    }
+
+    .ol-popup-closer {
+      position: absolute;
+      top: 10px;
+      right: 14px; /* Digeser sedikit ke kiri agar tidak ketutupan scrollbar */
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #ffffff;
+      color: var(--green-800);
+      border: 1px solid var(--green-200);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 800;
+      line-height: 1;
+      z-index: 20; /* Pastikan selalu berada di lapisan paling atas */
+      transition: background 0.18s ease, color 0.18s ease;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+    .ol-popup-closer:hover {
+      background: #dc2626; /* Merah saat disentuh kursor agar lebih jelas */
+      color: #ffffff;
+      border-color: #dc2626;
+    }
+
+    .popup-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      color: #fff;
+      margin: 0 16px 12px 16px;
+    }
+
+    /* Desain Tabel di Popup */
+    .popup-table {
+      width: calc(100% - 32px);
+      margin: 0 16px 16px 16px;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .popup-table td {
+      padding: 6px 0;
+      color: #334155;
+      vertical-align: top;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+    .popup-table tr:last-child td { border-bottom: none; }
+    .popup-table td:first-child {
+      font-weight: 600;
+      color: #64748b;
+      width: 38%;
+    }
+    .popup-table td:last-child {
+      color: #0f172a;
+    }
+
+    /* ==========================================
+       DESAIN BARU: CARD ALASAN & ANALISIS
+       ========================================== */
+    .popup-cards-container {
+      padding: 0 16px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .info-card {
+      border-radius: 8px;
+      padding: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+
+    .info-card-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .info-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .icon-alasan { background: #fef08a; color: #854d0e; }
+    .icon-analisis { background: #bfdbfe; color: #1e40af; }
+
+    .info-card-header h4 {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 800;
+      color: #1e293b;
+    }
+
+    .info-card-body {
+      font-size: 12px;
+      line-height: 1.6;
+      color: #475569;
+    }
+
+    .card-alasan { border-left: 4px solid #eab308; }
+    .card-analisis { border-left: 4px solid #3b82f6; }
+
+    .text-highlight {
+      background: #e2e8f0;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* ========== POPUP EXISTING ENHANCEMENT ========== */
+    .popup-photo {
+      width: calc(100% - 32px);
+      max-height: 140px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin: 0 16px 12px 16px;
+      border: 1px solid var(--line);
+      display: block;
+    }
+
+    .popup-pasien {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin: 0 16px 12px 16px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--green-800);
+      background: var(--green-100);
+      border: 1px solid var(--green-200);
+      border-radius: 999px;
+      padding: 3px 10px;
+    }
+
+    /* SCROLLBAR */
+    .point-list::-webkit-scrollbar, #filterContainer::-webkit-scrollbar, .filter-list::-webkit-scrollbar { width: 7px; }
+    .point-list::-webkit-scrollbar-thumb, #filterContainer::-webkit-scrollbar-thumb, .filter-list::-webkit-scrollbar-thumb {
+      background: var(--green-200); border-radius: 999px;
+    }
+    .point-list::-webkit-scrollbar-thumb:hover, #filterContainer::-webkit-scrollbar-thumb:hover, .filter-list::-webkit-scrollbar-thumb:hover { background: var(--green-300); }
+    .point-list::-webkit-scrollbar-track, #filterContainer::-webkit-scrollbar-track, .filter-list::-webkit-scrollbar-track { background: transparent; }
+
+    /* LEGEND FLOATING */
+    .legend-card {
+      position: absolute; bottom: 24px; right: 24px; z-index: 1000;
+      width: 280px; background: var(--white); border: 1px solid var(--line);
+      border-radius: 14px; box-shadow: var(--shadow-lg);
+      padding: 16px 18px; font-family: var(--font); color: var(--ink);
+      transition: all 0.25s ease;
+    }
+    .legend-card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .legend-card-header h4 { font-size: 0.96rem; font-weight: 800; color: var(--ink); line-height: 1.25; margin-bottom: 6px; }
+    .legend-badge {
+      display: inline-block; background: var(--green-600); color: var(--white);
+      font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 6px;
+    }
+    .legend-toggle-btn {
+      width: 28px; height: 28px; border-radius: 50%;
+      border: 1px solid var(--line); background: var(--green-50); color: var(--ink-soft);
+      font-size: 1.1rem; font-weight: 700; line-height: 1;
+      display: grid; place-items: center; cursor: pointer; flex: 0 0 auto;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .legend-toggle-btn:hover { background: var(--green-600); color: var(--white); border-color: var(--green-600); }
+    .legend-card-body { margin-top: 12px; border-top: 1px solid var(--line); }
+    .legend-card.minimized .legend-card-body { display: none; }
+    .legend-row {
+      display: flex; align-items: center; gap: 12px;
+      padding: 9px 0; border-bottom: 1px solid var(--line);
+    }
+    .legend-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .legend-row img { width: 28px; height: 28px; object-fit: contain; flex: 0 0 auto; }
+    .legend-info { display: flex; flex-direction: column; line-height: 1.35; }
+    .legend-info strong { font-size: 0.82rem; font-weight: 700; color: var(--ink); }
+    .legend-info span { font-size: 0.72rem; color: var(--muted); }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) { .hero-container { grid-template-columns: 1fr; } .hero-card { max-width: 560px; } }
+    @media (max-width: 900px) {
+      .grid-3, .fitur-grid, .analysis-banner { grid-template-columns: 1fr; }
+      .nav-links a.hide-mobile { display: none; }
+      .sidebar { width: 310px; flex-basis: 310px; }
+    }
+    @media (max-width: 620px) {
+      .navbar { padding: 10px 16px; } .nav-links { gap: 10px; }
+      .nav-links .btn-primary { padding: 10px 14px; font-size: 0.8rem; }
+      .hero-actions .btn-primary, .hero-actions .btn-outline { width: 100%; }
+      .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-cols { gap: 32px; }
+      .sidebar { width: 268px; flex-basis: 268px; }
+      .sidebar-header h1 { font-size: 0.95rem; }
+      .ol-popup { min-width: 260px; max-width: 300px; }
+      .legend-card { width: 230px; bottom: 14px; right: 14px; padding: 12px 14px; }
+    }
+
+    /* =====================================================================
+       PENYESUAIAN KARTU INFO POJOK KANAN ATAS (UKURAN SEDANG & ANTI TABRAKAN)
+       ===================================================================== */
+    .map-wrapper > div[style*="right: 16px"][style*="top: 16px"],
+    .map-wrapper > div[style*="right: 20px"][style*="top: 20px"],
+    #map > div[style*="right: 16px"],
+    #map > div[style*="right: 20px"] {
+      width: 260px !important;         /* Lebar sedang (lebih ramping dari legenda 280px) */
+      max-width: 260px !important;
+      max-height: 220px !important;    /* Batasi tinggi maksimal agar tidak menyentuh legenda */
+      overflow-y: auto !important;     /* Aktifkan scroll internal jika isinya panjang */
+      padding: 12px 14px !important;   /* Ruang dalam lebih ringkas */
+      font-size: 0.76rem !important;   /* Ukuran teks proporsional */
+      line-height: 1.4 !important;
+      border-radius: 12px !important;
+    }
+
+    /* Merapikan jarak tabel & judul di dalam kartu kanan atas */
+    .map-wrapper > div[style*="right:"] table td,
+    #map > div[style*="right:"] table td {
+      padding: 3px 0 !important;
+      font-size: 0.75rem !important;
+    }
+
+    .map-wrapper > div[style*="right:"] h3,
+    .map-wrapper > div[style*="right:"] h4,
+    #map > div[style*="right:"] h3,
+    #map > div[style*="right:"] h4 {
+      font-size: 0.88rem !important;
+      margin-bottom: 6px !important;
+      line-height: 1.25 !important;
+    }
+
+    /* Scrollbar tipis agar tetap bersih */
+    .map-wrapper > div[style*="right:"]::-webkit-scrollbar,
+    #map > div[style*="right:"]::-webkit-scrollbar {
+      width: 4px;
+    }
+    .map-wrapper > div[style*="right:"]::-webkit-scrollbar-thumb,
+    #map > div[style*="right:"]::-webkit-scrollbar-thumb {
+      background: var(--green-200);
+      border-radius: 999px;
+    }
+
+    /* RAPIKAN SIDEBAR KIRI */
+.sidebar-header { padding: 12px 16px 14px; }
+.btn-back-home {
+  width: auto; padding: 6px 12px; margin-bottom: 10px;
+  font-size: 0.72rem; border-radius: 999px;
+}
+.sidebar-header h1 { font-size: 0.98rem; margin-bottom: 2px; }
+.sidebar-header p { font-size: 0.7rem; line-height: 1.4; }
+
+.sidebar-section { padding: 11px 16px; }
+.search-section { padding: 10px 16px; }
+#searchInput { padding: 9px 12px 9px 36px; font-size: 0.8rem; border-radius: 10px; }
+
+.sidebar-section h3 {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; margin-bottom: 9px; font-size: 0.64rem;
+}
+
+/* Filter: satu area scroll saja */
+.filter-section { flex: 0 0 auto; max-height: 36vh; overflow-y: auto; }
+.filter-section #filterContainer, .filter-section .filter-list {
+  max-height: none; overflow: visible; padding-right: 0; gap: 5px;
+}
+.filter-section #filterContainer label,
+.filter-section #filterContainer .filter-item { padding: 6px 10px; font-size: 0.78rem; border-radius: 8px; }
+.filter-section select { padding: 8px 10px !important; font-size: 0.78rem !important; }
+
+.filter-toggle {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 9px; border-radius: 999px; cursor: pointer;
+  font-family: inherit; font-size: 0.64rem; font-weight: 700;
+  letter-spacing: 0.02em; text-transform: none;
+  color: var(--green-700); background: var(--green-50);
+  border: 1px solid var(--green-200);
+  transition: background 0.18s ease;
+}
+.filter-toggle:hover { background: var(--green-100); }
+.filter-toggle svg { transition: transform 0.2s ease; }
+.filter-section.collapsed { max-height: none; overflow: visible; }
+.filter-section.collapsed > *:not(h3) { display: none !important; }
+.filter-section.collapsed h3 { margin-bottom: 0; }
+.filter-section.collapsed .filter-toggle svg { transform: rotate(180deg); }
+
+/* Daftar faskes: kartu ringkas */
+.list-section { padding-top: 11px; }
+.point-list { gap: 6px; padding-bottom: 14px; padding-right: 3px; }
+.point-list .faskes-item {
+  gap: 9px; padding: 8px 10px !important; align-items: center;
+  border-radius: 10px;
+}
+.point-list > *:hover { transform: none; }
+.faskes-item-photo { flex: 0 0 44px; width: 44px; height: 44px; border-radius: 8px; }
+.faskes-item-photo.is-empty::after { font-size: 1.05rem; }
+.faskes-item-head { margin-bottom: 1px; }
+.faskes-item-kode { font-size: 0.64rem; }
+.faskes-item-jenis { font-size: 0.6rem; padding: 1px 6px; }
+.faskes-item-nama {
+  font-size: 0.8rem; margin-bottom: 1px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.faskes-item-alamat { font-size: 0.68rem; line-height: 1.3; }
+.faskes-item-pasien { margin-top: 3px; font-size: 0.64rem; padding: 1px 7px; }
+.faskes-item-pasien .pasien-icon { font-size: 0.7rem; }
+
+/* Layar pendek */
+@media (max-height: 760px) {
+  .sidebar-header p { display: none; }
+  .sidebar-header { padding-bottom: 12px; }
+  .filter-section { max-height: 30vh; }
+}
+
+/* ===== FILTER: ringkas, tanpa scroll ganda ===== */
+.filter-section {
+  max-height: 44vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--green-200) transparent;
+}
+.filter-section::-webkit-scrollbar { width: 4px; }
+.filter-section::-webkit-scrollbar-thumb { background: var(--green-200); border-radius: 999px; }
+.filter-section.collapsed { max-height: none; overflow: visible; }
+
+/* matikan scroll di dalam #filterContainer */
+#filterContainer, .filter-list {
+  max-height: none !important;
+  overflow: visible !important;
+  padding-right: 0 !important;
+}
+
+/* wadah checkbox jadi 2 kolom */
+.filter-section :has(> label input[type="checkbox"]),
+.filter-section :has(> .filter-item input[type="checkbox"]) {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px !important;
+}
+
+/* dropdown, "Pilih Semua / Kosongkan", dll tetap selebar penuh */
+#filterContainer > :not(label:has(input[type="checkbox"])):not(.filter-item) {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+/* item checkbox lebih ringkas */
+.filter-section label:has(input[type="checkbox"]),
+.filter-section .filter-item {
+  padding: 5px 8px !important;
+  gap: 6px !important;
+  font-size: 0.72rem !important;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  border-radius: 8px !important;
+}
+
+/* daftar faskes tidak boleh terjepit saat filter dibuka */
+.list-section { min-height: 180px; }
+
+/* ===== LAYAR PENDEK: beri ruang lebih untuk daftar faskes ===== */
+@media (max-height: 800px) {
+  /* header jadi 1 baris */
+  .sidebar-header {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 10px 14px;
+  }
+  .sidebar-header::after { display: none; }
+  .btn-back-home { margin: 0; flex: 0 0 auto; padding: 5px 10px; font-size: 0.68rem; }
+  .sidebar-header h1 { margin: 0; font-size: 0.8rem; text-align: right; line-height: 1.2; }
+  .sidebar-header p { display: none; }
+
+  .search-section { padding: 8px 14px; }
+  #searchInput { padding: 7px 10px 7px 34px; }
+
+  /* filter lebih pendek */
+  .filter-section { max-height: 24vh; padding: 8px 14px; }
+  .filter-section.collapsed { max-height: none; }
+
+  /* daftar faskes mengisi sisa tinggi */
+  .list-section { min-height: 0; padding-top: 8px; }
+}
+
+/* =====================================================================
+   KARTU RATING JALAN (BERDASARKAN JUMLAH FASKES DI SEPANJANG JALAN)
+   ===================================================================== */
+.road-rating-card {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  border: 1px solid #fde68a;
+  border-left: 4px solid #f59e0b;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(245, 158, 11, 0.08);
+}
+
+.road-rating-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.road-rating-title {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #92400e;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.road-rating-score {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #b45309;
+  background: #ffffff;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid #fcd34d;
+}
+
+.road-rating-stars {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin: 4px 0 6px 0;
+}
+
+.road-rating-stars svg {
+  width: 18px;
+  height: 18px;
+}
+
+.road-rating-desc {
+  font-size: 0.72rem;
+  color: #78350f;
+  line-height: 1.45;
+}
+
+.road-rating-list {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed #fcd34d;
+  font-size: 0.69rem;
+  color: #92400e;
+  font-weight: 600;
+}
+  </style>
+
+    <script>
+    (function () {
+      var sec = document.getElementById('filterSection');
+      var btn = document.getElementById('btnToggleFilter');
+      if (!sec || !btn) return;
+      var label = btn.querySelector('.ft-label');
+      function setCollapsed(c) {
+        sec.classList.toggle('collapsed', c);
+        btn.setAttribute('aria-expanded', String(!c));
+        label.textContent = c ? 'Tampilkan' : 'Sembunyikan';
+      }
+      btn.addEventListener('click', function () {
+        setCollapsed(!sec.classList.contains('collapsed'));
+      });
+      setCollapsed(window.innerHeight < 800);
+    })();
+  </script>
+</body>
+</html>
+</head>
+<body>
+
+  <!-- HOME VIEW -->
+  <div id="home-view">
+
+    <nav class="navbar">
+      <div class="nav-brand">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 4v16M4 12h16" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <small>Kelompok 7 · SIG</small>
+          <span>WebGIS Faskes Pekanbaru</span>
+        </span>
+      </div>
+
+      <div class="nav-links">
+        <a href="#tentang" class="hide-mobile">Profil Sistem</a>
+        <a href="#data-spasial" class="hide-mobile">Layer Spasial</a>
+        <a href="#hasil-analisis" class="hide-mobile">Hasil Analisis</a>
+        <button type="button" class="btn-primary btn-sm" id="btnOpenMapNav"
+                onclick="window.openMapView && window.openMapView()">
+          🗺️ Buka Peta
+        </button>
+      </div>
+    </nav>
+
+    <header class="hero" id="tentang">
+      <div class="hero-container">
+        <div>
+          <span class="hero-pill">
+            <span class="pulse-dot"></span>
+            Sistem Informasi Geografis · Kota Pekanbaru
+          </span>
+          <h1>
+            Pemetaan Spasial &amp; Analisis Aksesibilitas
+            <span class="grad-text">Fasilitas Kesehatan</span>
+          </h1>
+          <p>
+            Platform WebGIS interaktif berbasis <strong>OpenLayers</strong> yang menyajikan hasil survei
+            lapangan terhadap <strong>32 titik fasilitas kesehatan</strong> di Kota Pekanbaru — meliputi
+            kawasan Rumbai, Senapelan, Sukajadi, Lima Puluh, Payung Sekaki, hingga Marpoyan Damai —
+            lengkap dengan jaringan koridor akses dan zonasi layanan.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn-primary" id="btnOpenMapHero"
+                    onclick="window.openMapView && window.openMapView()">
+              🗺️ Jelajahi Peta Spasial
+            </button>
+            <a href="#hasil-analisis" class="btn-outline">📊 Lihat Ringkasan Analisis</a>
+          </div>
+          <div class="coverage">
+            <span class="coverage-label">Cakupan Wilayah</span>
+            <span class="chip">Rumbai</span>
+            <span class="chip">Senapelan</span>
+            <span class="chip">Sukajadi</span>
+            <span class="chip">Lima Puluh</span>
+            <span class="chip">Payung Sekaki</span>
+            <span class="chip">Marpoyan Damai</span>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <div class="hero-card-head">
+            <h3>Ringkasan Dataset Survei</h3>
+            <span class="live-chip"><span class="pulse-dot"></span> Live</span>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-box"><div class="stat-num">32</div><div class="stat-label">Titik Faskes<br>(Point)</div></div>
+            <div class="stat-box"><div class="stat-num">5</div><div class="stat-label">Jalur Koridor<br>(Polyline)</div></div>
+            <div class="stat-box"><div class="stat-num">5</div><div class="stat-label">Zona Layanan<br>(Polygon)</div></div>
+            <div class="stat-box"><div class="stat-num">86,7%</div><div class="stat-label">Akses Mudah &amp;<br>Sangat Mudah</div></div>
+          </div>
+          <div class="legend-mini">
+            <span class="legend-chip"><span class="dot" style="background:#dc2626"></span>Rumah Sakit (5)</span>
+            <span class="legend-chip"><span class="dot" style="background:#16a34a"></span>Puskesmas (5)</span>
+            <span class="legend-chip"><span class="dot" style="background:#2563eb"></span>Klinik (10)</span>
+            <span class="legend-chip"><span class="dot" style="background:#d97706"></span>Apotik (9)</span>
+            <span class="legend-chip"><span class="dot" style="background:#7c3aed"></span>Praktek Dokter (3)</span>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <section class="section" id="data-spasial">
+      <div class="section-header">
+        <span class="eyebrow">Struktur Data</span>
+        <h2>Struktur Layer Data Spasial</h2>
+        <p>Data hasil survei lapangan diorganisasikan ke dalam tiga tipe geometri vektor standar SIG
+           untuk memudahkan analisis sebaran, konektivitas jalan, dan cakupan wilayah pelayanan.</p>
+      </div>
+      <div class="grid-3">
+        <article class="feature-card">
+          <div class="icon-box">📍</div>
+          <h3>1. Layer Titik — 32 Point</h3>
+          <p>Merepresentasikan lokasi absolut (<code>EPSG:4326</code>) dari 5 Rumah Sakit, 5 Puskesmas,
+             9 Klinik, 8 Apotik, dan 3 Praktek Dokter beserta atribut alamat, dokumentasi foto survei,
+             dan jarak terdekat.</p>
+        </article>
+        <article class="feature-card">
+          <div class="icon-box">〰️</div>
+          <h3>2. Layer Garis — 5 Polyline</h3>
+          <p>Memetakan 5 koridor jalan utama penghubung antar fasilitas kesehatan (Koridor Umban Sari,
+             Kayangan, Rumbai Pesisir, Jl. Riau–Senapelan, serta Koridor RS Rujukan A. Yani–Sudirman)
+             sepanjang 17,59 km.</p>
+        </article>
+        <article class="feature-card">
+          <div class="icon-box">⬡</div>
+          <h3>3. Layer Area — 5 Polygon</h3>
+          <p>Mendeliniasi 5 zona cakupan pelayanan kesehatan (<code>ZN-01</code> hingga <code>ZN-05</code>)
+             untuk mengidentifikasi tingkat kepadatan klaster layanan dan wilayah yang masih minim fasilitas.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="hasil-analisis" style="padding-top: 0;">
+      <div class="analysis-banner">
+        <div>
+          <span class="eyebrow">Hasil Analisis Spasial</span>
+          <h2>Klasifikasi Tingkat Aksesibilitas</h2>
+          <p>Berdasarkan analisis jarak ketetanggaan terdekat (<em>Nearest Neighbor</em> rata-rata
+             <strong>415,2 m</strong>), kedekatan dengan jalan arteri, serta jarak menuju Rumah Sakit rujukan terdekat:</p>
+          <ul class="analysis-list">
+            <li><strong>Konsentrasi Tinggi:</strong> 66,7% (20 titik) terklaster di koridor Jl. Kayangan dan Jl. Umban Sari (Rumbai).</li>
+            <li><strong>Pencilan Spasial:</strong> Puskesmas Rumbai Bukit (<code>FK-001</code>) berjarak 4,77 km dari faskes terdekat.</li>
+            <li><strong>Filter Interaktif:</strong> Pengguna dapat memfilter peta berdasarkan kategori jenis maupun hasil analisis akses via <em>Listbox &amp; Checkbox</em>.</li>
+          </ul>
+          <button type="button" class="btn-primary" id="btnOpenMapAnalysis"
+                  onclick="window.openMapView && window.openMapView()">
+            🔍 Eksplorasi Filter &amp; Data di Peta
+          </button>
+        </div>
+        <div>
+          <div class="bar-row">
+            <div class="bar-label">
+              <span>Sangat Mudah <span style="font-weight:600;color:var(--muted)">· Klaster padat &amp; dekat RS</span></span>
+              <span class="bar-val">16 titik · 53,3%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:53.3%; background:linear-gradient(90deg,#0d6353,#0f8069);"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">
+              <span>Mudah <span style="font-weight:600;color:var(--muted)">· Koridor jalan arteri</span></span>
+              <span class="bar-val">10 titik · 33,3%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:33.3%; background:linear-gradient(90deg,#12a184,#2ec4a0);"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">
+              <span>Sedang <span style="font-weight:600;color:var(--muted)">· Jarak menengah</span></span>
+              <span class="bar-val">3 titik · 10,0%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:10%; background:linear-gradient(90deg,#e0a92e,#f0c14b);"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">
+              <span>Sulit <span style="font-weight:600;color:var(--muted)">· Terpisah di Utara Rumbai</span></span>
+              <span class="bar-val">1 titik · 3,3%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:3.3%; background:linear-gradient(90deg,#c2413f,#e26a68);"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="section-header">
+        <span class="eyebrow">Fitur Peta</span>
+        <h2>Yang Bisa Anda Lakukan di Peta</h2>
+        <p>Tiga fitur utama untuk mengeksplorasi sebaran dan aksesibilitas fasilitas kesehatan.</p>
+      </div>
+      <div class="fitur-grid">
+        <div class="fitur-item"><span class="fitur-num">01</span><div><h4>Pencarian &amp; Filter</h4><p>Cari nama, kode (FK-001), atau alamat, lalu filter per kategori dan tingkat aksesibilitas.</p></div></div>
+        <div class="fitur-item"><span class="fitur-num">02</span><div><h4>Popup Atribut</h4><p>Klik tiap titik untuk melihat detail atribut, foto survei, dan jarak faskes terdekat.</p></div></div>
+        <div class="fitur-item"><span class="fitur-num">03</span><div><h4>Legenda Kategori</h4><p>Simbolisasi warna memudahkan membedakan Rumah Sakit, Puskesmas, Klinik, Apotik, dan Dokter.</p></div></div>
+      </div>
+    </section>
+
+    <div class="cta-wrap">
+      <div class="cta">
+        <h2>Siap menjelajahi sebaran fasilitas kesehatan?</h2>
+        <p>Buka peta interaktif dan telusuri 32 titik fasilitas kesehatan, 5 koridor akses, serta 5 zona layanan di Kota Pekanbaru.</p>
+        <button type="button" class="btn-primary" onclick="window.openMapView && window.openMapView()">
+          🗺️ Buka Peta Interaktif
+        </button>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="nav-brand">
+            <span class="brand-mark">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 4v16M4 12h16" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand-text"><small>Kelompok 7 · SIG</small><span>WebGIS Faskes Pekanbaru</span></span>
+          </div>
+          <p>WebGIS Pemetaan Fasilitas Kesehatan Kota Pekanbaru — hasil survei lapangan dan analisis spasial aksesibilitas berbasis OpenLayers.</p>
+        </div>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h5>Navigasi</h5>
+            <ul>
+              <li><a href="#tentang">Profil Sistem</a></li>
+              <li><a href="#data-spasial">Layer Spasial</a></li>
+              <li><a href="#hasil-analisis">Hasil Analisis</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h5>Dataset</h5>
+            <ul>
+              <li><a href="#data-spasial">32 Titik Faskes</a></li>
+              <li><a href="#data-spasial">5 Jalur Koridor</a></li>
+              <li><a href="#data-spasial">5 Zona Layanan</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span><strong>WebGIS Fasilitas Kesehatan Kota Pekanbaru</strong> — Kelompok 7 Mata Kuliah Sistem Informasi Geografis.</span>
+        <span>© 2025 · Dibangun dengan OpenLayers</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MAP VIEW -->
+  <div id="map-view">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <button type="button" id="btnBackHome" class="btn-back-home"
+                onclick="window.backToHomeView && window.backToHomeView()">
+          ← Kembali ke Halaman Home
+        </button>
+        <h1>WebGIS Faskes Pekanbaru</h1>
+        <p>Data Survei Kelompok 7 SIG · 32 Titik · 5 Jalur · 5 Zona</p>
+      </div>
+
+      <div class="sidebar-section search-section">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.6-3.6"></path>
+          </svg>
+          <input type="text" id="searchInput"
+                 placeholder="Cari nama, kode (FK-001), atau alamat..." />
+        </div>
+      </div>
+
+            <div class="sidebar-section filter-section" id="filterSection">
+        <h3>Filter Data Spasial
+          <button type="button" id="btnToggleFilter" class="filter-toggle" aria-expanded="true">
+            <span class="ft-label">Sembunyikan</span>
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg>
+          </button>
+        </h3>
+        <div id="filterContainer" class="filter-list"></div>
+      </div>
+
+      <div class="sidebar-section list-section">
+        <h3>Daftar Fasilitas Kesehatan
+          <span id="faskesCount" class="faskes-count">0</span>
+        </h3>
+        <div id="pointList" class="point-list"></div>
+      </div>
+    </aside>
+
+    <main class="map-wrapper">
+      <div id="map"></div>
+            <!-- UI Tambah Jalan -->
+      <button type="button" id="btnAddRoad" class="map-btn-draw">➕ Tambah Jalan</button>
+      <div id="drawInfo" class="map-draw-info">
+        🖊️ <b>Mode Gambar Jalan</b><br>
+        • Klik peta untuk menambah titik<br>
+        • Double-click untuk mengakhiri<br>
+        • Tekan <b>ESC</b> untuk batal
+      </div>
+
+      <!-- UI Kontrol Buffer -->
+      <div class="buffer-control">
+        <label style="display:block; font-weight:600; margin-bottom:6px; color:var(--ink-soft);">
+          Radius Buffer: <span id="bufferVal">200</span> m
+        </label>
+        <input type="range" id="bufferSlider" min="50" max="1000" step="50" value="200" />
+      </div>
+
+      <!-- Modal Form Jalan Baru -->
+      <div id="roadModal" class="modal-overlay">
+        <div class="modal-box">
+          <h3>Tambah Jalan Baru</h3>
+          <label>Kode Jalan</label>
+          <input type="text" id="rd-kode" placeholder="JL-06" />
+          <label>Nama Jalan</label>
+          <input type="text" id="rd-nama" placeholder="Nama jalan..." />
+          <label>Kondisi</label>
+          <select id="rd-kondisi">
+            <option>Sangat Baik (Jalan Protokol)</option>
+            <option selected>Baik (Jalan Beraspal)</option>
+            <option>Sedang (Jalan Kolektor)</option>
+            <option>Rusak Ringan</option>
+          </select>
+          <div style="text-align:right; margin-top:16px;">
+            <button type="button" class="btn-cancel" id="rd-cancel">Batal</button>
+            <button type="button" class="btn-save" id="rd-save">Simpan Jalur</button>
+          </div>
+        </div>
+      </div>
+      <div id="popup" class="ol-popup">
+        <a href="#" id="popup-closer" class="ol-popup-closer">✕</a>
+        <div id="popup-content"></div>
+      </div>
+
+      <div id="icon-legend-card" class="legend-card">
+        <div class="legend-card-header">
+          <div>
+            <h4>Legenda Simbol Peta</h4>
+            <span class="legend-badge">Keterangan Ikon Faskes</span>
+          </div>
+          <button type="button" id="btnToggleLegend" class="legend-toggle-btn" title="Minimize / Perluas">−</button>
+        </div>
+        <div id="legendCardBody" class="legend-card-body">
+          <div class="legend-row">
+            <img src="./icon/hospital.png" alt="Rumah Sakit" />
+            <div class="legend-info"><strong>Rumah Sakit</strong><span>Fasilitas rujukan utama &amp; rawat inap</span></div>
+          </div>
+          <div class="legend-row">
+            <img src="./icon/clinic (1).png" alt="Puskesmas" />
+            <div class="legend-info"><strong>Puskesmas</strong><span>Pusat kesehatan masyarakat tingkat kecamatan</span></div>
+          </div>
+          <div class="legend-row">
+            <img src="./icon/clinic.png" alt="Klinik" />
+            <div class="legend-info"><strong>Klinik</strong><span>Pelayanan medis umum &amp; pratama</span></div>
+          </div>
+          <div class="legend-row">
+            <img src="./icon/pharmacy.png" alt="Apotik" />
+            <div class="legend-info"><strong>Apotik</strong><span>Penyedia obat-obatan &amp; alat kesehatan</span></div>
+          </div>
+          <div class="legend-row">
+            <img src="./icon/specialist.png" alt="Praktek Dokter" />
+            <div class="legend-info"><strong>Praktek Dokter</strong><span>Layanan konsultasi dokter umum / spesialis</span></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- =====================================================================
+       SCRIPT : TOGGLE VIEW + LEGEND + RESIZE
+       ===================================================================== -->
+  <script>
+    window.openMapView = function () {
+      var homeView = document.getElementById('home-view');
+      var mapView = document.getElementById('map-view');
+      if (homeView) homeView.style.display = 'none';
+      if (mapView) mapView.classList.add('active');
+
+      if (window.olMapInstance && typeof window.olMapInstance.updateSize === 'function') {
+        setTimeout(function () {
+          window.olMapInstance.updateSize();
+        }, 60);
+      }
+      window.dispatchEvent(new Event('resize'));
+    };
+
+    window.backToHomeView = function () {
+      var homeView = document.getElementById('home-view');
+      var mapView = document.getElementById('map-view');
+      if (mapView) mapView.classList.remove('active');
+      if (homeView) homeView.style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var legendCard = document.getElementById('icon-legend-card');
+      var btnToggle = document.getElementById('btnToggleLegend');
+      if (legendCard && btnToggle) {
+        btnToggle.addEventListener('click', function () {
+          legendCard.classList.toggle('minimized');
+          var isMin = legendCard.classList.contains('minimized');
+          btnToggle.textContent = isMin ? '+' : '−';
+          btnToggle.title = isMin ? 'Perluas Legenda' : 'Minimize Legenda';
+        });
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var mapEl = document.getElementById('map');
+      if (mapEl && window.ResizeObserver) {
+        new ResizeObserver(function () {
+          if (window.olMapInstance) {
+            window.olMapInstance.updateSize();
+          }
+        }).observe(mapEl);
+      }
+    });
+  </script>
+
+  <!-- =====================================================================
+       SCRIPT : DAFTAR FASILITAS & PENYUNTIKAN POPUP (CARD ALASAN & ANALISIS)
+       ===================================================================== -->
+  <script>
+  (function () {
+    'use strict';
+
+    var CATEGORY_COLORS = {
+      'Rumah Sakit': '#dc2626',
+      'Puskesmas': '#16a34a',
+      'Klinik': '#2563eb',
+      'Apotik': '#d97706',
+      'Praktek Dokter': '#7c3aed'
+    };
+
+    var FOTO_BASE_PATH = './foto/';
+
+    // Mapping Jumlah Pasien per Bulan
+    var JUMLAH_PASIEN_MAP = {
+      'FK-001': 1650,   'FK-002': 2200,   'FK-003':  680,   'FK-004':  750,
+      'FK-005':  540,   'FK-006': 1850,   'FK-007': 3200,   'FK-008':  490,
+      'FK-009':  720,   'FK-010':  610,   'FK-011':  380,   'FK-012':  420,
+      'FK-013':  560,   'FK-014':  340,   'FK-015': 2750,   'FK-016':  980,
+      'FK-017': 6500,   'FK-018':  750,   'FK-019': 1120,   'FK-020':  680,
+      'FK-021':  280,   'FK-022':  890,   'FK-023':  720,   'FK-024':  840,
+      'FK-025':  920,   'FK-026': 7200,   'FK-027':  310,   'FK-028': 4100,
+      'FK-029': 3800,   'FK-030': 7800,   'FK-031':  810,   'FK-032':  470
+    };
+
+    var pointListEl   = document.getElementById('pointList');
+    var faskesCountEl = document.getElementById('faskesCount');
+    var sourceRef     = null;
+    var styleFnRef    = null;
+    var isRendering   = false;
+    
+    var enhanceTimer  = null;
+    var isEnhancing   = false; 
+    var pasienApplied = false;
+
+    // Helper untuk membuat teks Alasan & Analisis Spasial (Versi Rinci & Singkat)
+    function getAlasan(props, tipe) {
+      if (props.alasan) return props.alasan;
+      if (tipe === 'polygon') {
+        return `Klasifikasi <span class="text-highlight">${props.klasifikasi || '-'}</span> (${props.dasar || 'zona layanan'}) untuk cakupan <strong>${props.fasilitas || '-'}</strong>.`;
+      }
+      if (tipe === 'line') {
+        return `Koridor <span class="text-highlight">${props.kondisi || '-'}</span> penghubung <strong>${props.titik_awal || '-'}</strong> ke <strong>${props.titik_akhir || '-'}</strong>.`;
+      }
+      return `Akses <span class="text-highlight">${props.klasifikasi || '-'}</span> · Jarak faskes terdekat <strong>${props.jarak_tetangga || '-'}</strong> & RS terdekat <strong>${props.jarak_rs || '-'}</strong>.`;
+    }
+
+    function getAnalisisSpasial(props, tipe) {
+      if (props.analisis_spasial) return props.analisis_spasial;
+      if (tipe === 'polygon') {
+        return `Tingkat keterjangkauan spasial dipengaruhi kepadatan faskes dan konektivitas koridor jalan di dalam zona.`;
+      }
+      if (tipe === 'line') {
+        return `Jalur arteri utama yang menentukan efisiensi waktu tempuh masyarakat menuju fasilitas kesehatan sekitar.`;
+      }
+      return `Koordinat <strong>${(props.lat || 0).toFixed(5)}, ${(props.lon || 0).toFixed(5)}</strong> · Terhubung langsung dengan koridor akses utama sehingga jangkauan layanan optimal.`;
+    }
+
+    function resolvePhotoUrl(kode, namaFile) {
+      if (window.faskesPhotos && window.faskesPhotos[kode]) {
+        return window.faskesPhotos[kode];
+      }
+      if (namaFile && namaFile !== '-' && namaFile !== '') {
+        return FOTO_BASE_PATH + encodeURIComponent(namaFile);
+      }
+      return null;
+    }
+
+    function formatPasien(num) {
+      if (num === null || num === undefined || num === '' || isNaN(Number(num))) return null;
+      var n = Number(num);
+      if (n <= 0) return null;
+      return n.toLocaleString('id-ID');
+    }
+
+    function buildPhotoHtml(photoUrl, nama) {
+      if (photoUrl) {
+        return '<div class="faskes-item-photo"><img src="' + photoUrl + '" alt="Foto ' + nama + '" loading="lazy" onerror="this.parentElement.classList.add(\'is-empty\'); this.remove();" /></div>';
+      }
+      return '<div class="faskes-item-photo is-empty"></div>';
+    }
+
+    function buildPasienHtml(pasien) {
+      var fmt = formatPasien(pasien);
+      if (fmt) {
+        return '<span class="faskes-item-pasien"><span class="pasien-icon">👥</span>' + fmt + ' pasien/bln</span>';
+      }
+      return '<span class="faskes-item-pasien is-empty"><span class="pasien-icon">👥</span>Belum tersedia</span>';
+    }
+
+    function applyJumlahPasien() {
+      if (pasienApplied || !sourceRef) return;
+      sourceRef.getFeatures().forEach(function (f) {
+        var kode = f.get('kode');
+        if (kode && JUMLAH_PASIEN_MAP[kode] !== undefined) {
+          f.set('jumlah_pasien', JUMLAH_PASIEN_MAP[kode]);
+        }
+      });
+      pasienApplied = true;
+    }
+
+    function waitForMap() {
+      if (!window.olMapInstance) return setTimeout(waitForMap, 120);
+
+      var layers = window.olMapInstance.getLayers().getArray();
+      var pointLayer = null;
+      for (var i = 0; i < layers.length; i++) {
+        if (layers[i].get('zIndex') === 2) { pointLayer = layers[i]; break; }
+      }
+      if (!pointLayer) return setTimeout(waitForMap, 120);
+
+      var src = pointLayer.getSource();
+      if (!src) return setTimeout(waitForMap, 120);
+
+      sourceRef = src;
+      styleFnRef = typeof pointLayer.getStyleFunction === 'function' ? pointLayer.getStyleFunction() : null;
+
+      applyJumlahPasien();
+      renderSortedList();
+      setupPopupObserver();
+
+      var searchInputEl = document.getElementById('searchInput');
+      if (searchInputEl) {
+        searchInputEl.addEventListener('input', function () {
+          renderSortedList();
+        });
+      }
+
+      if (pointListEl) {
+        var observer = new MutationObserver(function () {
+          if (isRendering) return;
+          var first = pointListEl.firstElementChild;
+          if (!first || !first.classList.contains('faskes-item')) {
+            renderSortedList();
+          }
+        });
+        observer.observe(pointListEl, { childList: true });
+      }
+    }
+
+    function renderSortedList() {
+      if (!sourceRef || !pointListEl) return;
+      isRendering = true;
+      applyJumlahPasien();
+
+      var features = sourceRef.getFeatures().filter(function (f) {
+        return f.get('tipe_layer') === 'point';
+      });
+
+      if (typeof styleFnRef === 'function') {
+        features = features.filter(function (f) {
+          try {
+            var s = styleFnRef(f);
+            return s !== null && s !== undefined;
+          } catch (e) { return true; }
+        });
+      }
+
+      var searchEl = document.getElementById('searchInput');
+      var query = searchEl ? (searchEl.value || '').toLowerCase().trim() : '';
+
+      if (query !== '') {
+        features = features.filter(function (f) {
+          var kode   = (f.get('kode') || '').toLowerCase();
+          var nama   = (f.get('nama') || '').toLowerCase();
+          var alamat = (f.get('alamat') || '').toLowerCase();
+          return kode.includes(query) || nama.includes(query) || alamat.includes(query);
+        });
+      }
+
+      features.sort(function (a, b) {
+        return (a.get('no') || 0) - (b.get('no') || 0);
+      });
+
+      if (faskesCountEl) faskesCountEl.textContent = features.length + ' / 32';
+
+      if (features.length === 0) {
+        var pesanKosong = query !== ''
+          ? 'Tidak ada fasilitas yang cocok dengan "' + query + '".'
+          : 'Tidak ada fasilitas yang sesuai filter.';
+        pointListEl.innerHTML = '<div style="text-align:center;padding:16px;font-size:0.78rem;color:#94a3b8;font-style:italic;">' + pesanKosong + '</div>';
+        isRendering = false;
+        return;
+      }
+
+      pointListEl.innerHTML = features.map(function (f) {
+        var kode     = f.get('kode') || '-';
+        var nama     = f.get('nama') || '-';
+        var jenis    = f.get('jenis') || '-';
+        var alamat   = f.get('alamat') || '-';
+        var namaFile = f.get('foto') || '';
+        var pasien   = f.get('jumlah_pasien');
+        var color    = CATEGORY_COLORS[jenis] || '#12a184';
+        var photoUrl = resolvePhotoUrl(kode, namaFile);
+
+        return (
+          '<div class="faskes-item" data-kode="' + kode + '" style="border-left-color:' + color + ';">' +
+            buildPhotoHtml(photoUrl, nama) +
+            '<div class="faskes-item-body">' +
+              '<div class="faskes-item-head">' +
+                '<span class="faskes-item-kode">' + kode + '</span>' +
+                '<span class="faskes-item-jenis">' + jenis + '</span>' +
+              '</div>' +
+              '<div class="faskes-item-nama">' + nama + '</div>' +
+              '<div class="faskes-item-alamat">' + alamat + '</div>' +
+              buildPasienHtml(pasien) +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+
+      var items = pointListEl.querySelectorAll('.faskes-item');
+      Array.prototype.forEach.call(items, function (el) {
+        el.addEventListener('click', function () {
+          var kode = el.getAttribute('data-kode');
+          var feature = sourceRef.getFeatures().find(function (f) { return f.get('kode') === kode; });
+          if (!feature) return;
+          var geom = feature.getGeometry();
+          if (!geom) return;
+          window.olMapInstance.getView().animate({ center: geom.getCoordinates(), zoom: 16.5, duration: 700 });
+        });
+      });
+
+      setTimeout(function () { isRendering = false; }, 0);
+    }
+
+    // =====================================================================
+    // PERBAIKAN: BERSIHKAN TEKS DOBEL DARI MAIN.JS SEBELUM INJECT CARD
+    // =====================================================================
+    function enhancePopup() {
+      var popupContent = document.getElementById('popup-content');
+      if (!popupContent || !sourceRef) return;
+
+      var text = popupContent.textContent || '';
+      var match = text.match(/(FK|JL|ZN)-\d{3}/); 
+      
+      if (!match) return;
+      var kode = match[0];
+
+      // Cek jika sudah di-enhance dengan kode yang sama
+      if (popupContent.dataset.enhancedKode === kode) return; 
+
+      var feature = sourceRef.getFeatures().find(function (f) {
+        return f.get('kode') === kode;
+      });
+      if (!feature) return;
+
+      var tipe = feature.get('tipe_layer') === 'polygon' ? 'polygon' : feature.get('tipe_layer') === 'line' ? 'line' : 'point';
+      var props = feature.getProperties();
+
+      // ==========================================
+      // 1. BERSIHKAN SISA HTML LAMA DARI MAIN.JS
+      // ==========================================
+      // Hapus teks Alasan/Analisis lama (baik class .popup-section atau versi card dari main.js)
+      popupContent.querySelectorAll('.popup-section, .popup-section-analisis, .popup-cards-container').forEach(function(el) {
+        el.remove();
+      });
+      
+      // Hapus foto & pasien lama (jika main.js atau injeksi sebelumnya sudah menambahkannya)
+      var oldPhoto = popupContent.querySelector('.popup-photo');
+      if (oldPhoto) oldPhoto.remove();
+      var oldPasien = popupContent.querySelector('.popup-pasien');
+      if (oldPasien) oldPasien.remove();
+
+      // ==========================================
+      // 2. SUNTIKKAN KONTEN BARU
+      // ==========================================
+      
+      // Tambahkan Foto & Pasien (Hanya untuk Point)
+      if (tipe === 'point') {
+        var namaFile = props.foto || '';
+        var photoUrl = resolvePhotoUrl(kode, namaFile);
+        var pasien = props.jumlah_pasien;
+        var pasienFmt = formatPasien(pasien);
+
+        if (photoUrl) {
+          popupContent.insertAdjacentHTML('beforeend', '<img class="popup-photo" src="' + photoUrl + '" alt="Foto ' + props.nama + '" onerror="this.style.display=\'none\';" />');
+        }
+
+        if (pasienFmt) {
+          popupContent.insertAdjacentHTML('beforeend', '<div class="popup-pasien"><span class="pasien-icon">👥</span>' + pasienFmt + ' pasien/bulan</div>');
+        }
+      }
+
+      // Tambahkan Card Alasan & Analisis Spasial
+      var alasan   = getAlasan(props, tipe);
+      var analisis = getAnalisisSpasial(props, tipe);
+
+      var blokAnalisis = `
+        <div class="popup-cards-container">
+          <div class="info-card card-alasan">
+            <div class="info-card-header">
+              <div class="info-icon icon-alasan">📍</div>
+              <h4>Alasan Penetapan</h4>
+            </div>
+            <div class="info-card-body">${alasan}</div>
+          </div>
+          <div class="info-card card-analisis">
+            <div class="info-card-header">
+              <div class="info-icon icon-analisis">🗺️</div>
+              <h4>Analisis Spasial</h4>
+            </div>
+            <div class="info-card-body">${analisis}</div>
+          </div>
+        </div>
+      `;
+      popupContent.insertAdjacentHTML('beforeend', blokAnalisis);
+
+      popupContent.dataset.enhancedKode = kode;
+    }
+
+    // =========================================================================
+    // 1. FUNGSI PEMBUAT BINTANG & PENILAIAN JALAN
+    // =========================================================================
+    function buildStarIconsHtml(rating) {
+      var html = '';
+      for (var i = 1; i <= 5; i++) {
+        if (i <= rating) {
+          html += '<svg viewBox="0 0 24 24" fill="#f59e0b" stroke="#d97706" stroke-width="1.5" style="width:16px;height:16px;flex-shrink:0;">' +
+                    '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>' +
+                  '</svg>';
+        } else {
+          html += '<svg viewBox="0 0 24 24" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1.5" style="width:16px;height:16px;flex-shrink:0;">' +
+                    '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>' +
+                  '</svg>';
+        }
+      }
+      return html;
+    }
+
+    function evaluateRoadFaskesRating(roadFeature) {
+      if (!sourceRef || !roadFeature) return { count: 0, rating: 1, label: 'Minim Fasilitas', names: [] };
+
+      var roadGeom = roadFeature.getGeometry();
+      if (!roadGeom) return { count: 0, rating: 1, label: 'Minim Fasilitas', names: [] };
+
+      var pointFeatures = sourceRef.getFeatures().filter(function (f) {
+        return f.get('tipe_layer') === 'point';
+      });
+
+      var titikAwal = (roadFeature.get('titik_awal') || '').toLowerCase();
+      var titikAkhir = (roadFeature.get('titik_akhir') || '').toLowerCase();
+      var matchedFaskes = [];
+
+      pointFeatures.forEach(function (pt) {
+        var ptGeom = pt.getGeometry();
+        if (!ptGeom) return;
+
+        var ptCoord = ptGeom.getCoordinates();
+        var closestPt = roadGeom.getClosestPoint(ptCoord);
+
+        var dx = ptCoord[0] - closestPt[0];
+        var dy = ptCoord[1] - closestPt[1];
+        var distMeters = Math.sqrt(dx * dx + dy * dy);
+
+        var kode = (pt.get('kode') || '').toLowerCase();
+        var isEndpoint = (kode && (titikAwal.includes(kode) || titikAkhir.includes(kode)));
+
+        // Dihitung jika berjarak <= 350m dari badan jalan atau menjadi titik awal/akhir jalan
+        if (distMeters <= 350 || isEndpoint) {
+          matchedFaskes.push(pt.get('nama') || pt.get('kode'));
+        }
+      });
+
+      var count = matchedFaskes.length;
+      var rating = 1;
+      var label = 'Minim Fasilitas';
+
+      if (count >= 8) { rating = 5; label = 'Koridor Utama Kesehatan'; }
+      else if (count >= 5) { rating = 4; label = 'Akses Layanan Baik'; }
+      else if (count >= 3) { rating = 3; label = 'Cukup Terjangkau'; }
+      else if (count >= 1) { rating = 2; label = 'Akses Terbatas'; }
+
+      return { count: count, rating: rating, label: label, names: matchedFaskes };
+    }
+
+    function injectRoadRatingCard(popupContent) {
+      if (!popupContent) return;
+      if (popupContent.querySelector('.road-rating-row')) return;
+
+      var popupText = popupContent.textContent || '';
+      var isRoadPopup = popupContent.innerHTML.indexOf('Jalur Akses (Polyline)') !== -1 ||
+                        /JL-\d+/i.test(popupText);
+
+      if (!isRoadPopup) return;
+
+      var allFeatures = [];
+      if (sourceRef && typeof sourceRef.getFeatures === 'function') {
+        allFeatures = allFeatures.concat(sourceRef.getFeatures());
+      }
+      if (window.olMapInstance && typeof window.olMapInstance.getLayers === 'function') {
+        window.olMapInstance.getLayers().forEach(function (layer) {
+          if (layer && typeof layer.getSource === 'function') {
+            var src = layer.getSource();
+            if (src && typeof src.getFeatures === 'function') {
+              src.getFeatures().forEach(function (f) {
+                if (allFeatures.indexOf(f) === -1) allFeatures.push(f);
+              });
+            }
+          }
+        });
+      }
+
+      var roadFeatures = allFeatures.filter(function (f) {
+        var tipe = (f.get('tipe_layer') || '').toLowerCase();
+        var kode = (f.get('kode') || '').toUpperCase();
+        return tipe === 'polyline' || tipe === 'line' || kode.indexOf('JL-') === 0;
+      });
+
+      var activeRoad = roadFeatures.find(function (f) {
+        var kode = f.get('kode') || '';
+        var nama = f.get('nama') || '';
+        return (kode && popupText.indexOf(kode) !== -1) || (nama && popupText.indexOf(nama) !== -1);
+      });
+
+      var info = { count: 0, rating: 1, label: 'Minim Fasilitas', names: [] };
+
+      if (activeRoad) {
+        info = evaluateRoadFaskesRating(activeRoad);
+      } else {
+        // Cadangan pembacaan langsung dari teks tabel popup (Titik Awal & Titik Akhir)
+        var pointFeatures = allFeatures.filter(function (f) {
+          return (f.get('tipe_layer') || '').toLowerCase() === 'point' || /^FK-/i.test(f.get('kode') || '');
+        });
+        var textLower = popupText.toLowerCase();
+        var matched = [];
+        pointFeatures.forEach(function (pt) {
+          var kode = (pt.get('kode') || '').toLowerCase();
+          var nama = (pt.get('nama') || '').toLowerCase();
+          if ((kode && textLower.indexOf(kode) !== -1) || (nama && textLower.indexOf(nama) !== -1)) {
+            matched.push(pt.get('nama') || pt.get('kode'));
+          }
+        });
+        var r = c >= 8 ? 5 : c >= 5 ? 4 : c >= 3 ? 3 : c >= 1 ? 2 : 1;
+        var l = c >= 8 ? 'Koridor Utama Kesehatan' : c >= 5 ? 'Akses Layanan Baik' : c >= 3 ? 'Cukup Terjangkau' : c >= 1 ? 'Akses Terbatas' : 'Minim Fasilitas';
+        info = { count: c, rating: r, label: l, names: matched };
+      }
+
+      var rowHtml =
+        '<tr class="road-rating-row">' +
+          '<td>Rating Jalan</td>' +
+          '<td>' +
+            '<div style="display:flex;align-items:center;gap:2px;flex-wrap:wrap;">' +
+              buildStarIconsHtml(info.rating) +
+              '<span style="font-weight:700;color:#b45309;margin-left:5px;">' + info.rating + '.0/5 (' + info.count + ' Faskes)</span>' +
+            '</div>' +
+            '<div style="font-size:11px;color:#64748b;margin-top:2px;">' + info.label + '</div>' +
+          '</td>' +
+        '</tr>';
+
+      // Sisipkan langsung sebagai baris baru di dalam kotak tabel jalan (.popup-table)
+      var tableBody = popupContent.querySelector('.popup-table tbody') || popupContent.querySelector('.popup-table');
+      if (tableBody) {
+        tableBody.insertAdjacentHTML('beforeend', rowHtml);
+      }
+    }
+
+    // =========================================================================
+    // 2. FUNGSI setupPopupObserver YANG SUDAH MEMANGGIL injectRoadRatingCard
+    // =========================================================================
+    function setupPopupObserver() {
+      var popupContent = document.getElementById('popup-content');
+      if (!popupContent) return;
+
+      var observer = new MutationObserver(function () {
+        if (isEnhancing) return;
+
+        var hasEnhancement = popupContent.querySelector('.popup-cards-container');
+
+        if (!hasEnhancement) {
+          popupContent.dataset.enhancedKode = '';
+          clearTimeout(enhanceTimer);
+          enhanceTimer = setTimeout(function () {
+            isEnhancing = true;
+            enhancePopup();
+            injectRoadRatingCard(popupContent);
+            setTimeout(function () { isEnhancing = false; }, 150);
+          }, 50);
+        } else {
+          injectRoadRatingCard(popupContent);
+        }
+      });
+
+      observer.observe(popupContent, { childList: true, subtree: true });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', waitForMap);
+    } else {
+      waitForMap();
+    }
+  })();
+  </script>
+
+  <script type="module" src="./main.js"></script>
+
+  <script type="module">
+    import VectorLayer from 'ol/layer/Vector';
+    import VectorSource from 'ol/source/Vector';
+    import Feature from 'ol/Feature';
+    import LineString from 'ol/geom/LineString';
+    import Draw from 'ol/interaction/Draw';
+    import GeoJSON from 'ol/format/GeoJSON';
+    import Overlay from 'ol/Overlay';
+    import { toLonLat } from 'ol/proj';
+    import { Style, Fill, Stroke, Circle as CircleStyle } from 'ol/style';
+    import * as turf from '@turf/turf';
+
+    function waitForMap() {
+      if (!window.olMapInstance) return setTimeout(waitForMap, 100);
+
+      const map = window.olMapInstance;
+      const layers = map.getLayers().getArray();
+
+      // Cari lineLayer (zIndex: 1)
+      const lineLayer = layers.find(l => l.get('zIndex') === 1);
+      if (!lineLayer) return setTimeout(waitForMap, 100);
+      const lineSource = lineLayer.getSource();
+
+      // Cari layer titik faskes secara otomatis
+      const vectorLayer = layers.find(l => {
+        const s = l && typeof l.getSource === 'function' ? l.getSource() : null;
+        return s && typeof s.getFeatures === 'function' &&
+               s.getFeatures().some(f => f.get('tipe_layer') === 'point' || /^FK-/i.test(f.get('kode') || ''));
+      });
+      const vectorSource = vectorLayer ? vectorLayer.getSource() : null;
+
+      // =====================================================================
+      // 1. FITUR TAMBAH JALAN
+      // =====================================================================
+      const drawSource = new VectorSource();
+      const drawStyle = new Style({
+        stroke: new Stroke({ color: '#f59e0b', width: 4, lineDash: [8, 5] }),
+        image: new CircleStyle({ radius: 6, fill: new Fill({ color: '#f59e0b' }), stroke: new Stroke({ color: '#fff', width: 2 }) })
+      });
+      const drawLayer = new VectorLayer({ source: drawSource, style: drawStyle, zIndex: 99 });
+      map.addLayer(drawLayer);
+
+      let drawInteraction = null;
+      let pendingRoadFeature = null;
+
+      const btnAddRoad = document.getElementById('btnAddRoad');
+      const drawInfo = document.getElementById('drawInfo');
+      const roadModal = document.getElementById('roadModal');
+
+      window.cancelDraw = function () {
+        if (drawInteraction) { map.removeInteraction(drawInteraction); drawInteraction = null; }
+        if (drawInfo) drawInfo.style.display = 'none';
+        if (btnAddRoad) {
+          btnAddRoad.innerHTML = '➕ Tambah Jalan';
+          btnAddRoad.classList.remove('active');
+        }
+        drawSource.clear();
+        pendingRoadFeature = null;
+        if (roadModal) roadModal.style.display = 'none';
+      };
+
+      if (btnAddRoad) {
+        btnAddRoad.addEventListener('click', () => {
+          if (drawInteraction) return window.cancelDraw();
+
+          if (drawInfo) drawInfo.style.display = 'block';
+          btnAddRoad.innerHTML = '✖ Batal Menggambar';
+          btnAddRoad.classList.add('active');
+          drawSource.clear();
+
+          drawInteraction = new Draw({
+            source: drawSource,
+            type: 'LineString',
+            style: drawStyle
+          });
+
+          drawInteraction.on('drawend', (evt) => {
+            pendingRoadFeature = evt.feature;
+            window.cancelDraw();
+
+            const existingCodes = lineSource.getFeatures().map(f => f.get('kode') || '').filter(k => /^JL-\d+$/.test(k));
+            let maxNum = 0;
+            existingCodes.forEach(k => { const n = parseInt(k.replace('JL-', '')); if (n > maxNum) maxNum = n; });
+            document.getElementById('rd-kode').value = 'JL-' + String(maxNum + 1).padStart(2, '0');
+            document.getElementById('rd-nama').value = '';
+
+            if (roadModal) roadModal.style.display = 'flex';
+          });
+
+          map.addInteraction(drawInteraction);
+        });
+      }
+
+      const rdCancel = document.getElementById('rd-cancel');
+      if (rdCancel) rdCancel.addEventListener('click', window.cancelDraw);
+
+      const rdSave = document.getElementById('rd-save');
+      if (rdSave) {
+        rdSave.addEventListener('click', () => {
+          if (!pendingRoadFeature) return;
+          const kode = document.getElementById('rd-kode').value;
+          const nama = document.getElementById('rd-nama').value;
+          const kondisi = document.getElementById('rd-kondisi').value;
+
+          if (!kode || !nama) return alert('Kode & Nama wajib diisi!');
+
+          const coords = pendingRoadFeature.getGeometry().getCoordinates();
+          const newFeat = new Feature({ geometry: new LineString(coords) });
+
+          newFeat.setProperties({
+            tipe_layer: 'line',
+            kode: kode,
+            nama: nama,
+            kondisi: kondisi,
+            warna: '#e11d48',
+            keterangan: 'Jalur buatan pengguna',
+            isManualBaru: true,
+            isRouted: true,
+            panjang: (pendingRoadFeature.getGeometry().getLength() / 1000).toFixed(2) + ' km'
+          });
+
+          lineSource.addFeature(newFeat);
+          if (roadModal) roadModal.style.display = 'none';
+          pendingRoadFeature = null;
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && drawInteraction) window.cancelDraw();
+      });
+
+      // =====================================================================
+      // 2. FITUR BUFFER JALAN + RATING BERDASARKAN JUMLAH FASKES
+      // =====================================================================
+      const bufferSource = new VectorSource();
+      const bufferLayer = new VectorLayer({
+        source: bufferSource,
+        style: new Style({
+          fill: new Fill({ color: 'rgba(59, 130, 246, 0.20)' }),
+          stroke: new Stroke({ color: 'rgba(37, 99, 235, 0.8)', width: 2, lineDash: [10, 5] })
+        }),
+        zIndex: 0.5
+      });
+      map.addLayer(bufferLayer);
+
+      let currentRadius = 200;
+
+      function getRatingByJumlahFaskes(jumlah) {
+        if (jumlah >= 8) return 5;
+        if (jumlah >= 5) return 4;
+        if (jumlah >= 3) return 3;
+        if (jumlah >= 1) return 2;
+        return 1;
+      }
+
+      function renderBintang(rating) {
+        const k = Math.max(0, Math.min(5, Math.round(rating)));
+        return '★'.repeat(k) + '☆'.repeat(5 - k);
+      }
+
+      function analisisBuffer(feat) {
+        const geom = feat.getGeometry();
+        const lineGeom = feat.get('lineGeom');
+        const radiusMeter = feat.get('bufferMeters') || currentRadius;
+        const faskesDiDalam = [];
+        const breakdown = {};
+        const titikAwal = (feat.get('titik_awal') || '').toLowerCase();
+        const titikAkhir = (feat.get('titik_akhir') || '').toLowerCase();
+
+        const allPoints = [];
+        map.getLayers().forEach(l => {
+          const s = l && typeof l.getSource === 'function' ? l.getSource() : null;
+          if (s && typeof s.getFeatures === 'function') {
+            s.getFeatures().forEach(f => {
+              if (f.get('tipe_layer') === 'point' || /^FK-/i.test(f.get('kode') || '')) {
+                if (allPoints.indexOf(f) === -1) allPoints.push(f);
+              }
+            });
+          }
+        });
+
+        allPoints.forEach(f => {
+          const pt = f.getGeometry();
+          if (!pt) return;
+          const ptCoord = pt.getCoordinates();
+          const kode = (f.get('kode') || '').toLowerCase();
+          const isEndpoint = kode && (titikAwal.includes(kode) || titikAkhir.includes(kode));
+
+          let masuk = false;
+          if (lineGeom && typeof lineGeom.getClosestPoint === 'function') {
+            const closest = lineGeom.getClosestPoint(ptCoord);
+            const dx = ptCoord[0] - closest[0];
+            const dy = ptCoord[1] - closest[1];
+            const distMeter = Math.sqrt(dx * dx + dy * dy);
+            if (distMeter <= radiusMeter) masuk = true;
+          } else if (geom.intersectsCoordinate(ptCoord)) {
+            masuk = true;
+          }
+
+          if (masuk || isEndpoint) {
+            faskesDiDalam.push(f);
+            const jenis = f.get('jenis') || 'Lainnya';
+            breakdown[jenis] = (breakdown[jenis] || 0) + 1;
+          }
+        });
+
+        const panjangKm = parseFloat(feat.get('panjangKm')) || 0.1;
+        const kepadatan = (faskesDiDalam.length / panjangKm).toFixed(1);
+
+        return { faskesDiDalam, breakdown, panjangKm, kepadatan };
+      }
+
+      function buildBuffers() {
+        bufferSource.clear();
+        lineSource.getFeatures().forEach(lineFeat => {
+          const geom = lineFeat.getGeometry();
+          if (!geom || geom.getType() !== 'LineString') return;
+          if (geom.getCoordinates().length < 2) return;
+
+          try {
+            const coords4326 = geom.getCoordinates().map(c => toLonLat(c));
+            const line = turf.lineString(coords4326);
+            const buffered = turf.buffer(line, currentRadius, { units: 'meters' });
+            if (!buffered) return;
+
+            const bufFeat = new GeoJSON().readFeature(buffered, {
+              dataProjection: 'EPSG:4326',
+              featureProjection: 'EPSG:3857'
+            });
+
+            bufFeat.setProperties({
+              ...lineFeat.getProperties(),
+              lineGeom: geom.clone(),
+              isBuffer: true,
+              bufferMeters: currentRadius,
+              panjangKm: (geom.getLength() / 1000).toFixed(2)
+            });
+            bufferSource.addFeature(bufFeat);
+          } catch (err) {
+            console.warn('Gagal buffer:', lineFeat.get('kode'), err);
+          }
+        });
+      }
+
+      setTimeout(buildBuffers, 1500);
+      setTimeout(buildBuffers, 3500);
+      setTimeout(buildBuffers, 6000);
+      lineSource.on('addfeature', () => { clearTimeout(window.__bufTimer); window.__bufTimer = setTimeout(buildBuffers, 500); });
+      lineSource.on('changefeature', () => { clearTimeout(window.__bufTimer); window.__bufTimer = setTimeout(buildBuffers, 500); });
+
+      const slider = document.getElementById('bufferSlider');
+      if (slider) {
+        slider.addEventListener('input', (e) => {
+          currentRadius = parseInt(e.target.value);
+          document.getElementById('bufferVal').textContent = currentRadius;
+          clearTimeout(window.__bufTimer);
+          window.__bufTimer = setTimeout(buildBuffers, 300);
+        });
+      }
+
+      // Hover Tooltip
+      const tooltipEl = document.createElement('div');
+      Object.assign(tooltipEl.style, {
+        position: 'absolute', background: 'rgba(15,23,42,0.92)', color: '#fff',
+        padding: '10px 14px', borderRadius: '8px', fontSize: '12px',
+        pointerEvents: 'none', display: 'none', zIndex: '9999', fontFamily: 'var(--font)',
+        boxShadow: '0 4px 12px rgba(0,0,0,0.3)'
+      });
+      map.getTargetElement().appendChild(tooltipEl);
+
+      map.on('pointermove', (evt) => {
+        const feat = map.forEachFeatureAtPixel(evt.pixel, (f, layer) => {
+          return layer === bufferLayer ? f : null;
+        });
+
+        if (feat) {
+          const kode = feat.get('kode') || '-';
+          const nama = feat.get('nama') || '-';
+          const info = analisisBuffer(feat);
+          const rating = getRatingByJumlahFaskes(info.faskesDiDalam.length);
+          const stars = renderBintang(rating);
+
+          tooltipEl.innerHTML = `
+            <div style="font-weight:700; font-size:13px; margin-bottom:4px;">${kode} — ${nama}</div>
+            <div style="color:#fbbf24; font-size:14px; letter-spacing:2px;">${stars}</div>
+            <div style="color:#cbd5e1; margin-top:4px;">Faskes: <b>${info.faskesDiDalam.length}</b> (Radius ${feat.get('bufferMeters')}m)</div>
+            <div style="color:#94a3b8; font-size:11px; margin-top:4px; font-style:italic;">Klik untuk detail</div>
+          `;
+
+          tooltipEl.style.display = 'block';
+          tooltipEl.style.left = evt.pixel[0] + 15 + 'px';
+          tooltipEl.style.top = evt.pixel[1] + 15 + 'px';
+          map.getTargetElement().style.cursor = 'pointer';
+        } else {
+          tooltipEl.style.display = 'none';
+          map.getTargetElement().style.cursor = '';
+        }
+      });
+
+      // Klik Buffer -> Popup UI
+      const bufferPopupEl = document.createElement('div');
+      bufferPopupEl.className = 'ol-popup';
+      bufferPopupEl.style.display = 'none';
+      bufferPopupEl.innerHTML = `
+        <a href="#" id="close-buf" class="ol-popup-closer">✕</a>
+        <div id="buf-content" style="padding-top: 16px;"></div>
+      `;
+
+      const bufferPopupOverlay = new Overlay({
+        element: bufferPopupEl, positioning: 'bottom-center', offset: [0, -14], autoPan: true
+      });
+      map.addOverlay(bufferPopupOverlay);
+
+      map.on('singleclick', (evt) => {
+        const isLineOrPoint = map.forEachFeatureAtPixel(evt.pixel, (f, layer) => {
+          return layer === lineLayer || layer === vectorLayer;
+        });
+        if (isLineOrPoint) {
+          bufferPopupEl.style.display = 'none';
+          bufferPopupOverlay.setPosition(undefined);
+          return;
+        }
+
+        const feat = map.forEachFeatureAtPixel(evt.pixel, (f, layer) => {
+          return layer === bufferLayer ? f : null;
+        });
+
+        if (feat) {
+          const kode = feat.get('kode') || '-';
+          const nama = feat.get('nama') || '-';
+          const kondisi = feat.get('kondisi') || '-';
+          const panjang = feat.get('panjangKm') || '0';
+          const info = analisisBuffer(feat);
+          const rating = getRatingByJumlahFaskes(info.faskesDiDalam.length);
+          const stars = renderBintang(rating);
+
+          let chipsHtml = '';
+          Object.entries(info.breakdown).forEach(([jenis, jumlah]) => {
+            chipsHtml += `<span style="display:inline-block; background:#eff6ff; color:#1e40af; padding:3px 8px; border-radius:12px; font-size:11px; margin:2px 4px 2px 0; font-weight:600;">${jenis}: ${jumlah}</span>`;
+          });
+
+          let listHtml = '';
+          if (info.faskesDiDalam.length > 0) {
+            info.faskesDiDalam.slice(0, 5).forEach(f => {
+              listHtml += `<li style="font-size:12px; margin-bottom:4px; color:#334155;"><b>${f.get('kode')}</b> - ${f.get('nama')}</li>`;
+            });
+            if (info.faskesDiDalam.length > 5) {
+              listHtml += `<li style="font-size:11px; color:#64748b; font-style:italic;">... dan ${info.faskesDiDalam.length - 5} lainnya</li>`;
+            }
+          } else {
+            listHtml = `<li style="font-size:12px; color:#94a3b8; font-style:italic;">Tidak ada faskes dalam radius ini.</li>`;
+          }
+
+          document.getElementById('buf-content').innerHTML = `
+            <div style="padding: 0 16px;">
+              <h4 style="margin: 0 0 4px 0; font-size: 16px; color: var(--green-900);">${kode} — ${nama}</h4>
+              <div style="font-size: 11px; color: var(--muted); margin-bottom: 12px;">Radius Buffer: ${feat.get('bufferMeters')} m</div>
+            </div>
+
+            <div style="padding: 0 16px;">
+              <div style="background:#fffbeb; border:1px solid #fef3c7; border-radius:8px; padding:10px; margin-bottom:14px; display:flex; align-items:center; gap:12px;">
+                <div style="color:#f59e0b; font-size:22px; letter-spacing:2px; line-height:1;">${stars}</div>
+                <div>
+                  <div style="font-weight:700; color:#92400e; font-size:12px;">Rating Faskes: ${rating}/5 (${info.faskesDiDalam.length} Faskes)</div>
+                  <div style="font-size:11px; color:#b45309;">${kondisi}</div>
+                </div>
+              </div>
+
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;">
+                <div style="background:var(--green-50); border:1px solid var(--line); border-radius:8px; padding:10px;">
+                  <div style="font-size:10px; color:var(--muted); text-transform:uppercase; font-weight:700;">Panjang</div>
+                  <div style="font-size:14px; font-weight:800; color:var(--green-700);">${panjang} km</div>
+                </div>
+                <div style="background:var(--green-50); border:1px solid var(--line); border-radius:8px; padding:10px;">
+                  <div style="font-size:10px; color:var(--muted); text-transform:uppercase; font-weight:700;">Kepadatan</div>
+                  <div style="font-size:14px; font-weight:800; color:var(--green-700);">${info.kepadatan} faskes/km</div>
+                </div>
+              </div>
+
+              <div style="margin-bottom:12px;">
+                <div style="font-size:12px; font-weight:700; color:var(--ink); margin-bottom:6px;">Faskes di Sekitar (${info.faskesDiDalam.length}):</div>
+                ${chipsHtml ? `<div style="margin-bottom:8px;">${chipsHtml}</div>` : ''}
+                <ul style="margin:0; padding-left:16px; max-height:100px; overflow-y:auto;">${listHtml}</ul>
+              </div>
+            </div>
+          `;
+
+          bufferPopupOverlay.setPosition(evt.coordinate);
+          tooltipEl.style.display = 'none';
+          bufferPopupEl.style.display = 'block';
+
+          document.getElementById('close-buf').onclick = (e) => {
+            e.preventDefault();
+            bufferPopupEl.style.display = 'none';
+            bufferPopupOverlay.setPosition(undefined);
+          };
+        }
+      });
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', waitForMap);
+    else waitForMap();
+  </script>
+
+  <script>
+    (function () {
+      var sec = document.getElementById('filterSection');
+      var btn = document.getElementById('btnToggleFilter');
+      if (!sec || !btn) return;
+      var label = btn.querySelector('.ft-label');
+      function setCollapsed(c) {
+        sec.classList.toggle('collapsed', c);
+        btn.setAttribute('aria-expanded', String(!c));
+        label.textContent = c ? 'Tampilkan' : 'Sembunyikan';
+      }
+      btn.addEventListener('click', function () {
+        setCollapsed(!sec.classList.contains('collapsed'));
+      });
+      setCollapsed(window.innerHeight < 800);
+    })();
+  </script>
+
+</body>
+</html>
