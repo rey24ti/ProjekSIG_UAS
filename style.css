@@ -302,6 +302,89 @@ html, body {
   width: 36%;
 }
 
+/* =========================================================================
+   PANEL DESKRIPSI JALUR (Muncul saat garis jalan diklik)
+   ========================================================================= */
+.road-info {
+  position: fixed;
+  top: 24px; /* <-- DIUBAH KE TOP */
+  right: 24px;
+  width: 330px;
+  max-width: calc(100vw - 48px);
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 12px 34px rgba(15, 23, 42, 0.18);
+  padding: 16px 18px;
+  z-index: 2500; /* Berada di atas peta */
+  border: 1px solid #e2e8f0;
+}
+
+.road-info.hidden {
+  display: none;
+}
+
+.road-info-close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  border: 0;
+  background: transparent;
+  font-size: 24px;
+  line-height: 1;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.road-info-close:hover {
+  color: #0f172a;
+}
+
+.road-info-kode {
+  display: inline-block;
+  background: #e11d48;
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.road-info h3 {
+  margin: 8px 0 12px;
+  font-size: 16px;
+  line-height: 1.35;
+  color: #0f172a;
+  padding-right: 24px;
+}
+
+.road-info-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  border-top: 1px solid #e2e8f0;
+  padding: 6px 0;
+}
+
+.road-info-row span {
+  color: #64748b;
+  flex: 0 0 auto;
+}
+
+.road-info-row strong {
+  color: #0f172a;
+  text-align: right;
+  font-weight: 600;
+}
+
+.road-info-desc {
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #334155;
+}
+
 /* Responsif untuk layar HP / tablet */
 @media (max-width: 768px) {
   #map-view.active {
@@ -315,4 +398,37 @@ html, body {
   .map-wrapper {
     height: 55vh;
   }
+  
+  /* Penyesuaian panel jalan di layar HP */
+  .road-info {
+    top: 12px; /* <-- DIUBAH KE TOP */
+    right: 12px;
+    width: calc(100% - 24px);
+  }
+  .popup-section {
+  margin-top: 10px;
+  border-top: 1px dashed #cbd5e1;
+  padding-top: 8px;
+}
+.popup-section-title {
+  font-weight: 700;
+  font-size: 12px;
+  color: #1e293b;
+  margin-bottom: 4px;
+  letter-spacing: .3px;
+}
+.popup-section-body {
+  font-size: 12px;
+  line-height: 1.55;
+  color: #334155;
+  background: #f8fafc;
+  border-left: 3px solid #64748b;
+  padding: 6px 8px;
+  border-radius: 4px;
+}
+.popup-section-analisis .popup-section-body {
+  background: #eff6ff;
+  border-left-color: #2563eb;
+  color: #1e3a8a;
+}
 }

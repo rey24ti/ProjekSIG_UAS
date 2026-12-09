@@ -580,13 +580,152 @@
       font-weight: 600;
     }
 
-    /* ========== ENHANCEMENT POPUP PETA ========== */
+    /* MAP WRAPPER */
+    .map-wrapper { position: relative; flex: 1; min-width: 0; height: 100%; background: var(--green-50); }
+    #map { width: 100%; height: 100%; }
+
+    /* =====================================================================
+       UPGRADE CSS: POPUP PETA (LEBIH RAPI & MODERN)
+       ===================================================================== */
+    .ol-popup {
+      background: var(--white); border: 1px solid var(--line);
+      border-radius: 14px; box-shadow: var(--shadow-lg);
+      padding: 0; /* Padding dipindah ke dalam elemen */
+      min-width: 300px; max-width: 340px;
+      font-family: var(--font); font-size: 0.84rem; color: var(--ink-soft);
+      bottom: 16px; left: 50%; transform: translateX(-50%);
+      overflow: hidden; /* Agar sudut melengkung rapi */
+    }
+    .ol-popup::after {
+      content: ""; position: absolute; left: 50%; bottom: -8px;
+      width: 14px; height: 14px; transform: translateX(-50%) rotate(45deg);
+      background: var(--white); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    #popup-content { position: relative; }
+    #popup-content h4, #popup-content strong { color: var(--green-800); font-weight: 800; }
+
+    .ol-popup-closer {
+      position: absolute; top: 8px; right: 8px; width: 24px; height: 24px;
+      display: grid; place-items: center; border-radius: 50%;
+      background: rgba(255,255,255,0.8); color: var(--green-700);
+      border: 1px solid var(--green-100); text-decoration: none;
+      font-size: 0.9rem; font-weight: 700; line-height: 1; z-index: 10;
+      transition: background 0.18s ease, color 0.18s ease;
+      box-shadow: var(--shadow-xs);
+    }
+    .ol-popup-closer:hover { background: var(--green-500); color: var(--white); border-color: var(--green-500); }
+
+    /* Desain Header Popup */
+    .popup-header {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+      padding: 16px 16px 8px 16px;
+      line-height: 1.3;
+      padding-right: 36px; /* Hindari tabrakan dengan tombol close */
+    }
+
+    .popup-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      color: #fff;
+      margin: 0 16px 12px 16px;
+    }
+
+    /* Desain Tabel di Popup */
+    .popup-table {
+      width: calc(100% - 32px);
+      margin: 0 16px 16px 16px;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .popup-table td {
+      padding: 6px 0;
+      color: #334155;
+      vertical-align: top;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+    .popup-table tr:last-child td { border-bottom: none; }
+    .popup-table td:first-child {
+      font-weight: 600;
+      color: #64748b;
+      width: 38%;
+    }
+    .popup-table td:last-child {
+      color: #0f172a;
+    }
+
+    /* ==========================================
+       DESAIN BARU: CARD ALASAN & ANALISIS
+       ========================================== */
+    .popup-cards-container {
+      padding: 0 16px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .info-card {
+      border-radius: 8px;
+      padding: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+
+    .info-card-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .info-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .icon-alasan { background: #fef08a; color: #854d0e; }
+    .icon-analisis { background: #bfdbfe; color: #1e40af; }
+
+    .info-card-header h4 {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 800;
+      color: #1e293b;
+    }
+
+    .info-card-body {
+      font-size: 12px;
+      line-height: 1.6;
+      color: #475569;
+    }
+
+    .card-alasan { border-left: 4px solid #eab308; }
+    .card-analisis { border-left: 4px solid #3b82f6; }
+
+    .text-highlight {
+      background: #e2e8f0;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* ========== POPUP EXISTING ENHANCEMENT ========== */
     .popup-photo {
-      width: 100%;
+      width: calc(100% - 32px);
       max-height: 140px;
       object-fit: cover;
-      border-radius: 10px;
-      margin: 8px 0 6px;
+      border-radius: 8px;
+      margin: 0 16px 12px 16px;
       border: 1px solid var(--line);
       display: block;
     }
@@ -595,7 +734,7 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      margin-top: 6px;
+      margin: 0 16px 12px 16px;
       font-size: 0.75rem;
       font-weight: 700;
       color: var(--green-800);
@@ -612,35 +751,6 @@
     }
     .point-list::-webkit-scrollbar-thumb:hover, #filterContainer::-webkit-scrollbar-thumb:hover, .filter-list::-webkit-scrollbar-thumb:hover { background: var(--green-300); }
     .point-list::-webkit-scrollbar-track, #filterContainer::-webkit-scrollbar-track, .filter-list::-webkit-scrollbar-track { background: transparent; }
-
-    /* MAP WRAPPER */
-    .map-wrapper { position: relative; flex: 1; min-width: 0; height: 100%; background: var(--green-50); }
-    #map { width: 100%; height: 100%; }
-
-    /* POPUP */
-    .ol-popup {
-      background: var(--white); border: 1px solid var(--line);
-      border-radius: 14px; box-shadow: var(--shadow-lg);
-      padding: 16px 18px; min-width: 230px; max-width: 320px;
-      font-family: var(--font); font-size: 0.84rem; color: var(--ink-soft);
-      bottom: 16px; left: 50%; transform: translateX(-50%);
-    }
-    .ol-popup::after {
-      content: ""; position: absolute; left: 50%; bottom: -8px;
-      width: 14px; height: 14px; transform: translateX(-50%) rotate(45deg);
-      background: var(--white); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
-    }
-    #popup-content { position: relative; }
-    #popup-content h4, #popup-content strong { color: var(--green-800); font-weight: 800; }
-    .ol-popup-closer {
-      position: absolute; top: -6px; right: -4px; width: 24px; height: 24px;
-      display: grid; place-items: center; border-radius: 50%;
-      background: var(--green-50); color: var(--green-700);
-      border: 1px solid var(--green-100); text-decoration: none;
-      font-size: 0.9rem; font-weight: 700; line-height: 1; z-index: 2;
-      transition: background 0.18s ease, color 0.18s ease;
-    }
-    .ol-popup-closer:hover { background: var(--green-500); color: var(--white); border-color: var(--green-500); }
 
     /* LEGEND FLOATING */
     .legend-card {
@@ -691,9 +801,57 @@
       .footer-cols { gap: 32px; }
       .sidebar { width: 268px; flex-basis: 268px; }
       .sidebar-header h1 { font-size: 0.95rem; }
-      .ol-popup { min-width: 190px; max-width: 240px; }
+      .ol-popup { min-width: 260px; max-width: 300px; }
       .legend-card { width: 230px; bottom: 14px; right: 14px; padding: 12px 14px; }
     }
+    /* ========== FITUR TAMBAH JALAN & BUFFER ========== */
+    .map-btn-draw {
+      position: absolute; top: 16px; right: 16px; z-index: 1000;
+      padding: 10px 16px; background: var(--green-600); color: white;
+      border: none; border-radius: 8px; cursor: pointer;
+      font-family: var(--font); font-weight: 700; box-shadow: var(--shadow-md);
+      transition: background 0.2s, transform 0.2s;
+    }
+    .map-btn-draw:hover { background: var(--green-700); transform: translateY(-2px); }
+    .map-btn-draw.active { background: #dc2626; }
+    
+    .map-draw-info {
+      position: absolute; top: 64px; right: 16px; z-index: 1000;
+      background: rgba(15, 23, 42, 0.92); color: white;
+      padding: 12px; border-radius: 8px; font-size: 13px;
+      display: none; max-width: 260px; box-shadow: var(--shadow-lg);
+      font-family: var(--font);
+    }
+
+    .buffer-control {
+      position: absolute; bottom: 24px; left: 24px; z-index: 1000;
+      background: var(--white); padding: 12px; border-radius: 12px;
+      box-shadow: var(--shadow-md); font-size: 13px; font-family: var(--font);
+    }
+    .buffer-control input { width: 180px; cursor: pointer; }
+
+    /* Modal Form */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+      display: none; z-index: 10000; align-items: center; justify-content: center;
+    }
+    .modal-box {
+      background: white; border-radius: 12px; padding: 24px;
+      width: 100%; max-width: 400px; box-shadow: var(--shadow-lg);
+    }
+    .modal-box h3 { margin-bottom: 16px; color: var(--green-900); }
+    .modal-box label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: var(--ink-soft); }
+    .modal-box input, .modal-box select {
+      width: 100%; padding: 10px; margin-bottom: 12px;
+      border: 1px solid var(--line); border-radius: 6px; font-family: var(--font);
+    }
+    .modal-box button {
+      padding: 10px 16px; border-radius: 6px; font-weight: 600; cursor: pointer;
+      border: none; font-family: var(--font);
+    }
+    .btn-save { background: var(--green-600); color: white; }
+    .btn-cancel { background: #e2e8f0; color: var(--ink); margin-right: 8px; }
+
   </style>
 </head>
 <body>
@@ -964,6 +1122,44 @@
 
     <main class="map-wrapper">
       <div id="map"></div>
+            <!-- UI Tambah Jalan -->
+      <button type="button" id="btnAddRoad" class="map-btn-draw">➕ Tambah Jalan</button>
+      <div id="drawInfo" class="map-draw-info">
+        🖊️ <b>Mode Gambar Jalan</b><br>
+        • Klik peta untuk menambah titik<br>
+        • Double-click untuk mengakhiri<br>
+        • Tekan <b>ESC</b> untuk batal
+      </div>
+
+      <!-- UI Kontrol Buffer -->
+      <div class="buffer-control">
+        <label style="display:block; font-weight:600; margin-bottom:6px; color:var(--ink-soft);">
+          Radius Buffer: <span id="bufferVal">200</span> m
+        </label>
+        <input type="range" id="bufferSlider" min="50" max="1000" step="50" value="200" />
+      </div>
+
+      <!-- Modal Form Jalan Baru -->
+      <div id="roadModal" class="modal-overlay">
+        <div class="modal-box">
+          <h3>Tambah Jalan Baru</h3>
+          <label>Kode Jalan</label>
+          <input type="text" id="rd-kode" placeholder="JL-06" />
+          <label>Nama Jalan</label>
+          <input type="text" id="rd-nama" placeholder="Nama jalan..." />
+          <label>Kondisi</label>
+          <select id="rd-kondisi">
+            <option>Sangat Baik (Jalan Protokol)</option>
+            <option selected>Baik (Jalan Beraspal)</option>
+            <option>Sedang (Jalan Kolektor)</option>
+            <option>Rusak Ringan</option>
+          </select>
+          <div style="text-align:right; margin-top:16px;">
+            <button type="button" class="btn-cancel" id="rd-cancel">Batal</button>
+            <button type="button" class="btn-save" id="rd-save">Simpan Jalur</button>
+          </div>
+        </div>
+      </div>
       <div id="popup" class="ol-popup">
         <a href="#" id="popup-closer" class="ol-popup-closer">✕</a>
         <div id="popup-content"></div>
@@ -1055,274 +1251,689 @@
   </script>
 
   <!-- =====================================================================
-       SCRIPT : DAFTAR FASILITAS (FK-001 → FK-032) + FOTO + JUMLAH PASIEN
-       Semua logika data dari main.js dibaca via window.olMapInstance
-       (tidak perlu ubah main.js, kecuali 1 baris opsional untuk base64)
+       SCRIPT : DAFTAR FASILITAS & PENYUNTIKAN POPUP (CARD ALASAN & ANALISIS)
        ===================================================================== -->
-    <script>
-    (function () {
-      'use strict';
+  <script>
+  (function () {
+    'use strict';
 
-      var CATEGORY_COLORS = {
-        'Rumah Sakit': '#dc2626',
-        'Puskesmas': '#16a34a',
-        'Klinik': '#2563eb',
-        'Apotik': '#d97706',
-        'Praktek Dokter': '#7c3aed'
-      };
+    var CATEGORY_COLORS = {
+      'Rumah Sakit': '#dc2626',
+      'Puskesmas': '#16a34a',
+      'Klinik': '#2563eb',
+      'Apotik': '#d97706',
+      'Praktek Dokter': '#7c3aed'
+    };
 
-      var FOTO_BASE_PATH = './foto/';
+    var FOTO_BASE_PATH = './foto/';
 
-      // Mapping Jumlah Pasien per Bulan
-      var JUMLAH_PASIEN_MAP = {
-        'FK-001': 1650,   'FK-002': 2200,   'FK-003':  680,   'FK-004':  750,
-        'FK-005':  540,   'FK-006': 1850,   'FK-007': 3200,   'FK-008':  490,
-        'FK-009':  720,   'FK-010':  610,   'FK-011':  380,   'FK-012':  420,
-        'FK-013':  560,   'FK-014':  340,   'FK-015': 2750,   'FK-016':  980,
-        'FK-017': 6500,   'FK-018':  750,   'FK-019': 1120,   'FK-020':  680,
-        'FK-021':  280,   'FK-022':  890,   'FK-023':  720,   'FK-024':  840,
-        'FK-025':  920,   'FK-026': 7200,   'FK-027':  310,   'FK-028': 4100,
-        'FK-029': 3800,   'FK-030': 7800,   'FK-031':  810,   'FK-032':  470
-      };
+    // Mapping Jumlah Pasien per Bulan
+    var JUMLAH_PASIEN_MAP = {
+      'FK-001': 1650,   'FK-002': 2200,   'FK-003':  680,   'FK-004':  750,
+      'FK-005':  540,   'FK-006': 1850,   'FK-007': 3200,   'FK-008':  490,
+      'FK-009':  720,   'FK-010':  610,   'FK-011':  380,   'FK-012':  420,
+      'FK-013':  560,   'FK-014':  340,   'FK-015': 2750,   'FK-016':  980,
+      'FK-017': 6500,   'FK-018':  750,   'FK-019': 1120,   'FK-020':  680,
+      'FK-021':  280,   'FK-022':  890,   'FK-023':  720,   'FK-024':  840,
+      'FK-025':  920,   'FK-026': 7200,   'FK-027':  310,   'FK-028': 4100,
+      'FK-029': 3800,   'FK-030': 7800,   'FK-031':  810,   'FK-032':  470
+    };
 
-      var pointListEl   = document.getElementById('pointList');
-      var faskesCountEl = document.getElementById('faskesCount');
-      var sourceRef     = null;
-      var styleFnRef    = null;
-      var isRendering   = false;
-      
-      // Timer & Flag Anti-Loop untuk Popup
-      var enhanceTimer  = null;
-      var isEnhancing   = false; 
-      var pasienApplied = false;
+    var pointListEl   = document.getElementById('pointList');
+    var faskesCountEl = document.getElementById('faskesCount');
+    var sourceRef     = null;
+    var styleFnRef    = null;
+    var isRendering   = false;
+    
+    var enhanceTimer  = null;
+    var isEnhancing   = false; 
+    var pasienApplied = false;
 
-      function resolvePhotoUrl(kode, namaFile) {
-        if (window.faskesPhotos && window.faskesPhotos[kode]) {
-          return window.faskesPhotos[kode];
-        }
-        if (namaFile && namaFile !== '-' && namaFile !== '') {
-          return FOTO_BASE_PATH + encodeURIComponent(namaFile);
-        }
-        return null;
+    // Helper untuk membuat teks Alasan & Analisis Spasial
+    function getAlasan(props, tipe) {
+      if (props.alasan) return props.alasan;
+      if (tipe === 'polygon') {
+        const klas = props.klasifikasi || '-';
+        const dasar = props.dasar || 'analisis aksesibilitas';
+        const fas   = props.fasilitas || 'faskes terkait';
+        return `Zona <strong>${props.nama}</strong> ditetapkan sebagai <span class="text-highlight">${klas}</span>. Dasar penetapan: ${String(dasar).toLowerCase()}. Zona ini menjadi area layanan utama bagi ${fas}.`;
       }
-
-      function formatPasien(num) {
-        if (num === null || num === undefined || num === '' || isNaN(Number(num))) return null;
-        var n = Number(num);
-        if (n <= 0) return null;
-        return n.toLocaleString('id-ID');
+      if (tipe === 'line') {
+        const kondisi = props.kondisi || '-';
+        const awal    = props.titik_awal || '-';
+        const akhir   = props.titik_akhir || '-';
+        return `Jalur <strong>${props.nama}</strong> (${awal} → ${akhir}) diklasifikasikan dengan kondisi <span class="text-highlight">${kondisi}</span>. Jalur ini menjadi koridor penghubung utama menuju fasilitas kesehatan di sekitarnya.`;
       }
+      const klas = props.klasifikasi || '-';
+      return `Faskes <strong>${props.nama}</strong> dikategorikan sebagai <span class="text-highlight">${klas}</span>. Berdasarkan perhitungan, jaraknya adalah ${props.jarak_tetangga || '-'} dari faskes terdekat dan ${props.jarak_rs || '-'} dari RS terdekat.`;
+    }
 
-      function buildPhotoHtml(photoUrl, nama) {
-        if (photoUrl) {
-          return '<div class="faskes-item-photo"><img src="' + photoUrl + '" alt="Foto ' + nama + '" loading="lazy" onerror="this.parentElement.classList.add(\'is-empty\'); this.remove();" /></div>';
+    function getAnalisisSpasial(props, tipe) {
+      if (props.analisis_spasial) return props.analisis_spasial;
+      if (tipe === 'polygon') {
+        return `Zona ini mencakup area layanan <strong>${props.fasilitas || '-'}</strong>. Klasifikasi <strong>${props.klasifikasi || '-'}</strong> menunjukkan tingkat keterjangkauan spasial bagi masyarakat di dalam zona, yang dipengaruhi oleh jalur akses (polyline) yang melintas.`;
+      }
+      if (tipe === 'line') {
+        return `Sebagai koridor akses utama, jalur ini melintasi zona layanan (polygon). Kondisi <strong>${props.kondisi || '-'}</strong> pada jalur ini berdampak langsung pada estimasi waktu tempuh masyarakat menuju faskes terdekat.`;
+      }
+      return `Berada di koordinat ${(props.lat || 0).toFixed(6)}, ${(props.lon || 0).toFixed(6)}. Posisi faskes ini sangat strategis jika diukur dari jalur akses (polyline) di sekitarnya, memastikan jangkauan pelayanan yang optimal.`;
+    }
+
+    function resolvePhotoUrl(kode, namaFile) {
+      if (window.faskesPhotos && window.faskesPhotos[kode]) {
+        return window.faskesPhotos[kode];
+      }
+      if (namaFile && namaFile !== '-' && namaFile !== '') {
+        return FOTO_BASE_PATH + encodeURIComponent(namaFile);
+      }
+      return null;
+    }
+
+    function formatPasien(num) {
+      if (num === null || num === undefined || num === '' || isNaN(Number(num))) return null;
+      var n = Number(num);
+      if (n <= 0) return null;
+      return n.toLocaleString('id-ID');
+    }
+
+    function buildPhotoHtml(photoUrl, nama) {
+      if (photoUrl) {
+        return '<div class="faskes-item-photo"><img src="' + photoUrl + '" alt="Foto ' + nama + '" loading="lazy" onerror="this.parentElement.classList.add(\'is-empty\'); this.remove();" /></div>';
+      }
+      return '<div class="faskes-item-photo is-empty"></div>';
+    }
+
+    function buildPasienHtml(pasien) {
+      var fmt = formatPasien(pasien);
+      if (fmt) {
+        return '<span class="faskes-item-pasien"><span class="pasien-icon">👥</span>' + fmt + ' pasien/bln</span>';
+      }
+      return '<span class="faskes-item-pasien is-empty"><span class="pasien-icon">👥</span>Belum tersedia</span>';
+    }
+
+    function applyJumlahPasien() {
+      if (pasienApplied || !sourceRef) return;
+      sourceRef.getFeatures().forEach(function (f) {
+        var kode = f.get('kode');
+        if (kode && JUMLAH_PASIEN_MAP[kode] !== undefined) {
+          f.set('jumlah_pasien', JUMLAH_PASIEN_MAP[kode]);
         }
-        return '<div class="faskes-item-photo is-empty"></div>';
-      }
+      });
+      pasienApplied = true;
+    }
 
-      function buildPasienHtml(pasien) {
-        var fmt = formatPasien(pasien);
-        if (fmt) {
-          return '<span class="faskes-item-pasien"><span class="pasien-icon">👥</span>' + fmt + ' pasien/bln</span>';
-        }
-        return '<span class="faskes-item-pasien is-empty"><span class="pasien-icon">👥</span>Belum tersedia</span>';
-      }
+    function waitForMap() {
+      if (!window.olMapInstance) return setTimeout(waitForMap, 120);
 
-      function applyJumlahPasien() {
-        if (pasienApplied || !sourceRef) return;
-        sourceRef.getFeatures().forEach(function (f) {
-          var kode = f.get('kode');
-          if (kode && JUMLAH_PASIEN_MAP[kode] !== undefined) {
-            f.set('jumlah_pasien', JUMLAH_PASIEN_MAP[kode]);
+      var layers = window.olMapInstance.getLayers().getArray();
+      var pointLayer = null;
+      for (var i = 0; i < layers.length; i++) {
+        if (layers[i].get('zIndex') === 2) { pointLayer = layers[i]; break; }
+      }
+      if (!pointLayer) return setTimeout(waitForMap, 120);
+
+      var src = pointLayer.getSource();
+      if (!src) return setTimeout(waitForMap, 120);
+
+      sourceRef = src;
+      styleFnRef = typeof pointLayer.getStyleFunction === 'function' ? pointLayer.getStyleFunction() : null;
+
+      applyJumlahPasien();
+      renderSortedList();
+      setupPopupObserver();
+
+      if (pointListEl) {
+        var observer = new MutationObserver(function () {
+          if (isRendering) return;
+          var first = pointListEl.firstElementChild;
+          if (!first || !first.classList.contains('faskes-item')) {
+            renderSortedList();
           }
         });
-        pasienApplied = true;
+        observer.observe(pointListEl, { childList: true });
+      }
+    }
+
+    function renderSortedList() {
+      if (!sourceRef || !pointListEl) return;
+      isRendering = true;
+      applyJumlahPasien();
+
+      var features = sourceRef.getFeatures().filter(function (f) {
+        return f.get('tipe_layer') === 'point';
+      });
+
+      if (typeof styleFnRef === 'function') {
+        features = features.filter(function (f) {
+          try {
+            var s = styleFnRef(f);
+            return s !== null && s !== undefined;
+          } catch (e) { return true; }
+        });
       }
 
-      function waitForMap() {
-        if (!window.olMapInstance) return setTimeout(waitForMap, 120);
+      features.sort(function (a, b) {
+        return (a.get('no') || 0) - (b.get('no') || 0);
+      });
 
-        var layers = window.olMapInstance.getLayers().getArray();
-        var pointLayer = null;
-        for (var i = 0; i < layers.length; i++) {
-          if (layers[i].get('zIndex') === 2) { pointLayer = layers[i]; break; }
-        }
-        if (!pointLayer) return setTimeout(waitForMap, 120);
+      if (faskesCountEl) faskesCountEl.textContent = features.length + ' / 32';
 
-        var src = pointLayer.getSource();
-        if (!src) return setTimeout(waitForMap, 120);
-
-        sourceRef = src;
-        styleFnRef = typeof pointLayer.getStyleFunction === 'function' ? pointLayer.getStyleFunction() : null;
-
-        applyJumlahPasien();
-        renderSortedList();
-        setupPopupObserver();
-
-        if (pointListEl) {
-          var observer = new MutationObserver(function () {
-            if (isRendering) return;
-            var first = pointListEl.firstElementChild;
-            if (!first || !first.classList.contains('faskes-item')) {
-              renderSortedList();
-            }
-          });
-          observer.observe(pointListEl, { childList: true });
-        }
+      if (features.length === 0) {
+        pointListEl.innerHTML = '<div style="text-align:center;padding:16px;font-size:0.78rem;color:#94a3b8;font-style:italic;">Tidak ada fasilitas yang sesuai filter.</div>';
+        isRendering = false;
+        return;
       }
 
-      function renderSortedList() {
-        if (!sourceRef || !pointListEl) return;
-        isRendering = true;
-        applyJumlahPasien();
-
-        var features = sourceRef.getFeatures().filter(function (f) {
-          return f.get('tipe_layer') === 'point';
-        });
-
-        if (typeof styleFnRef === 'function') {
-          features = features.filter(function (f) {
-            try {
-              var s = styleFnRef(f);
-              return s !== null && s !== undefined;
-            } catch (e) { return true; }
-          });
-        }
-
-        features.sort(function (a, b) {
-          return (a.get('no') || 0) - (b.get('no') || 0);
-        });
-
-        if (faskesCountEl) faskesCountEl.textContent = features.length + ' / 32';
-
-        if (features.length === 0) {
-          pointListEl.innerHTML = '<div style="text-align:center;padding:16px;font-size:0.78rem;color:#94a3b8;font-style:italic;">Tidak ada fasilitas yang sesuai filter.</div>';
-          isRendering = false;
-          return;
-        }
-
-        pointListEl.innerHTML = features.map(function (f) {
-          var kode     = f.get('kode') || '-';
-          var nama     = f.get('nama') || '-';
-          var jenis    = f.get('jenis') || '-';
-          var alamat   = f.get('alamat') || '-';
-          var namaFile = f.get('foto') || '';
-          var pasien   = f.get('jumlah_pasien');
-          var color    = CATEGORY_COLORS[jenis] || '#12a184';
-          var photoUrl = resolvePhotoUrl(kode, namaFile);
-
-          return (
-            '<div class="faskes-item" data-kode="' + kode + '" style="border-left-color:' + color + ';">' +
-              buildPhotoHtml(photoUrl, nama) +
-              '<div class="faskes-item-body">' +
-                '<div class="faskes-item-head">' +
-                  '<span class="faskes-item-kode">' + kode + '</span>' +
-                  '<span class="faskes-item-jenis">' + jenis + '</span>' +
-                '</div>' +
-                '<div class="faskes-item-nama">' + nama + '</div>' +
-                '<div class="faskes-item-alamat">' + alamat + '</div>' +
-                buildPasienHtml(pasien) +
-              '</div>' +
-            '</div>'
-          );
-        }).join('');
-
-        var items = pointListEl.querySelectorAll('.faskes-item');
-        Array.prototype.forEach.call(items, function (el) {
-          el.addEventListener('click', function () {
-            var kode = el.getAttribute('data-kode');
-            var feature = sourceRef.getFeatures().find(function (f) { return f.get('kode') === kode; });
-            if (!feature) return;
-            var geom = feature.getGeometry();
-            if (!geom) return;
-            window.olMapInstance.getView().animate({ center: geom.getCoordinates(), zoom: 16.5, duration: 700 });
-          });
-        });
-
-        setTimeout(function () { isRendering = false; }, 0);
-      }
-
-      // =====================================================================
-      // PERBAIKAN POPUP: Mencegah infinite loop & mengabaikan Polyline
-      // =====================================================================
-      function enhancePopup() {
-        var popupContent = document.getElementById('popup-content');
-        if (!popupContent || !sourceRef) return;
-
-        var text = popupContent.textContent || '';
-
-        // JIKA POPUP BERISI "Polyline" ATAU "JL-", ABAIKAN (Jangan tambah foto/pasien)
-        if (text.includes('Polyline') || /JL-\d{2}/.test(text)) {
-          return; 
-        }
-
-        var match = text.match(/FK-\d{3}/);
-        if (!match) return;
-        
-        var kode = match[0];
-        if (popupContent.dataset.enhancedKode === kode) return; 
-
-        var feature = sourceRef.getFeatures().find(function (f) {
-          return f.get('kode') === kode && f.get('tipe_layer') === 'point';
-        });
-        if (!feature) return;
-
-        var namaFile = feature.get('foto') || '';
+      pointListEl.innerHTML = features.map(function (f) {
+        var kode     = f.get('kode') || '-';
+        var nama     = f.get('nama') || '-';
+        var jenis    = f.get('jenis') || '-';
+        var alamat   = f.get('alamat') || '-';
+        var namaFile = f.get('foto') || '';
+        var pasien   = f.get('jumlah_pasien');
+        var color    = CATEGORY_COLORS[jenis] || '#12a184';
         var photoUrl = resolvePhotoUrl(kode, namaFile);
-        var pasien = feature.get('jumlah_pasien');
+
+        return (
+          '<div class="faskes-item" data-kode="' + kode + '" style="border-left-color:' + color + ';">' +
+            buildPhotoHtml(photoUrl, nama) +
+            '<div class="faskes-item-body">' +
+              '<div class="faskes-item-head">' +
+                '<span class="faskes-item-kode">' + kode + '</span>' +
+                '<span class="faskes-item-jenis">' + jenis + '</span>' +
+              '</div>' +
+              '<div class="faskes-item-nama">' + nama + '</div>' +
+              '<div class="faskes-item-alamat">' + alamat + '</div>' +
+              buildPasienHtml(pasien) +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+
+      var items = pointListEl.querySelectorAll('.faskes-item');
+      Array.prototype.forEach.call(items, function (el) {
+        el.addEventListener('click', function () {
+          var kode = el.getAttribute('data-kode');
+          var feature = sourceRef.getFeatures().find(function (f) { return f.get('kode') === kode; });
+          if (!feature) return;
+          var geom = feature.getGeometry();
+          if (!geom) return;
+          window.olMapInstance.getView().animate({ center: geom.getCoordinates(), zoom: 16.5, duration: 700 });
+        });
+      });
+
+      setTimeout(function () { isRendering = false; }, 0);
+    }
+
+    // =====================================================================
+    // PERBAIKAN: BERSIHKAN TEKS DOBEL DARI MAIN.JS SEBELUM INJECT CARD
+    // =====================================================================
+    function enhancePopup() {
+      var popupContent = document.getElementById('popup-content');
+      if (!popupContent || !sourceRef) return;
+
+      var text = popupContent.textContent || '';
+      var match = text.match(/(FK|JL|ZN)-\d{3}/); 
+      
+      if (!match) return;
+      var kode = match[0];
+
+      // Cek jika sudah di-enhance dengan kode yang sama
+      if (popupContent.dataset.enhancedKode === kode) return; 
+
+      var feature = sourceRef.getFeatures().find(function (f) {
+        return f.get('kode') === kode;
+      });
+      if (!feature) return;
+
+      var tipe = feature.get('tipe_layer') === 'polygon' ? 'polygon' : feature.get('tipe_layer') === 'line' ? 'line' : 'point';
+      var props = feature.getProperties();
+
+      // ==========================================
+      // 1. BERSIHKAN SISA HTML LAMA DARI MAIN.JS
+      // ==========================================
+      // Hapus teks Alasan/Analisis lama (baik class .popup-section atau versi card dari main.js)
+      popupContent.querySelectorAll('.popup-section, .popup-section-analisis, .popup-cards-container').forEach(function(el) {
+        el.remove();
+      });
+      
+      // Hapus foto & pasien lama (jika main.js atau injeksi sebelumnya sudah menambahkannya)
+      var oldPhoto = popupContent.querySelector('.popup-photo');
+      if (oldPhoto) oldPhoto.remove();
+      var oldPasien = popupContent.querySelector('.popup-pasien');
+      if (oldPasien) oldPasien.remove();
+
+      // ==========================================
+      // 2. SUNTIKKAN KONTEN BARU
+      // ==========================================
+      
+      // Tambahkan Foto & Pasien (Hanya untuk Point)
+      if (tipe === 'point') {
+        var namaFile = props.foto || '';
+        var photoUrl = resolvePhotoUrl(kode, namaFile);
+        var pasien = props.jumlah_pasien;
         var pasienFmt = formatPasien(pasien);
 
-        var oldPhoto = popupContent.querySelector('.popup-photo');
-        if (oldPhoto) oldPhoto.remove();
-        var oldPasien = popupContent.querySelector('.popup-pasien');
-        if (oldPasien) oldPasien.remove();
-
         if (photoUrl) {
-          popupContent.insertAdjacentHTML('beforeend', '<img class="popup-photo" src="' + photoUrl + '" alt="Foto ' + feature.get('nama') + '" onerror="this.style.display=\'none\';" />');
+          popupContent.insertAdjacentHTML('beforeend', '<img class="popup-photo" src="' + photoUrl + '" alt="Foto ' + props.nama + '" onerror="this.style.display=\'none\';" />');
         }
 
         if (pasienFmt) {
           popupContent.insertAdjacentHTML('beforeend', '<div class="popup-pasien"><span class="pasien-icon">👥</span>' + pasienFmt + ' pasien/bulan</div>');
         }
-
-        popupContent.dataset.enhancedKode = kode;
       }
 
-      function setupPopupObserver() {
-        var popupContent = document.getElementById('popup-content');
-        if (!popupContent) return;
+      // Tambahkan Card Alasan & Analisis Spasial
+      var alasan   = getAlasan(props, tipe);
+      var analisis = getAnalisisSpasial(props, tipe);
 
-        var observer = new MutationObserver(function () {
-          if (isEnhancing) return; // Cegah eksekusi jika sedang proses penambahan
+      var blokAnalisis = `
+        <div class="popup-cards-container">
+          <div class="info-card card-alasan">
+            <div class="info-card-header">
+              <div class="info-icon icon-alasan">📍</div>
+              <h4>Alasan Penetapan</h4>
+            </div>
+            <div class="info-card-body">${alasan}</div>
+          </div>
+          <div class="info-card card-analisis">
+            <div class="info-card-header">
+              <div class="info-icon icon-analisis">🗺️</div>
+              <h4>Analisis Spasial</h4>
+            </div>
+            <div class="info-card-body">${analisis}</div>
+          </div>
+        </div>
+      `;
+      popupContent.insertAdjacentHTML('beforeend', blokAnalisis);
 
-          // Cek apakah badge pasien sudah ada di dalam popup
-          var hasEnhancement = popupContent.querySelector('.popup-pasien');
+      popupContent.dataset.enhancedKode = kode;
+    }
 
-          // Jika BELUM ADA, berarti main.js baru saja mengganti isi popup
-          if (!hasEnhancement) {
-            popupContent.dataset.enhancedKode = ''; // Reset status
-            clearTimeout(enhanceTimer);
-            enhanceTimer = setTimeout(function() {
-              isEnhancing = true;
-              enhancePopup();
-              // Beri jeda 150ms sebelum membuka lock agar layout stabil
-              setTimeout(function() { isEnhancing = false; }, 150); 
-            }, 50);
-          }
-        });
+    function setupPopupObserver() {
+      var popupContent = document.getElementById('popup-content');
+      if (!popupContent) return;
 
-        observer.observe(popupContent, { childList: true, subtree: true });
-      }
+      var observer = new MutationObserver(function () {
+        if (isEnhancing) return; 
 
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', waitForMap);
-      } else {
-        waitForMap();
-      }
-    })();
+        // Cek apakah card analisis sudah ada di dalam popup
+        var hasEnhancement = popupContent.querySelector('.popup-cards-container');
+
+        // Jika BELUM ADA, berarti main.js baru saja mengganti isi popup
+        if (!hasEnhancement) {
+          popupContent.dataset.enhancedKode = ''; // Reset status
+          clearTimeout(enhanceTimer);
+          enhanceTimer = setTimeout(function() {
+            isEnhancing = true;
+            enhancePopup();
+            setTimeout(function() { isEnhancing = false; }, 150); 
+          }, 50);
+        }
+      });
+
+      observer.observe(popupContent, { childList: true, subtree: true });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', waitForMap);
+    } else {
+      waitForMap();
+    }
+  })();
   </script>
 
   <script type="module" src="./main.js"></script>
+
+  <script type="module">
+    import VectorLayer from 'ol/layer/Vector';
+    import VectorSource from 'ol/source/Vector';
+    import Feature from 'ol/Feature';
+    import LineString from 'ol/geom/LineString';
+    import Draw from 'ol/interaction/Draw';
+    import GeoJSON from 'ol/format/GeoJSON';
+    import Overlay from 'ol/Overlay';
+    import { toLonLat } from 'ol/proj';
+    import { Style, Fill, Stroke, Circle as CircleStyle } from 'ol/style';
+    import * as turf from '@turf/turf';
+
+    function waitForMap() {
+      if (!window.olMapInstance) return setTimeout(waitForMap, 100);
+      
+      const map = window.olMapInstance;
+      const layers = map.getLayers().getArray();
+      
+      // Cari lineLayer (di main.js menggunakan zIndex: 1)
+      const lineLayer = layers.find(l => l.get('zIndex') === 1);
+      if (!lineLayer) return setTimeout(waitForMap, 100);
+      const lineSource = lineLayer.getSource();
+
+      // Cari vectorLayer (titik faskes) -> zIndex 2
+      const vectorLayer = layers.find(l => l.get('zIndex') === 2);
+      const vectorSource = vectorLayer ? vectorLayer.getSource() : null;
+    }
+      // =====================================================================
+      // 1. FITUR TAMBAH JALAN
+      // =====================================================================
+      const drawSource = new VectorSource();
+      const drawStyle = new Style({
+        stroke: new Stroke({ color: '#f59e0b', width: 4, lineDash: [8, 5] }),
+        image: new CircleStyle({ radius: 6, fill: new Fill({ color: '#f59e0b' }), stroke: new Stroke({ color: '#fff', width: 2 }) })
+      });
+      const drawLayer = new VectorLayer({ source: drawSource, style: drawStyle, zIndex: 99 });
+      map.addLayer(drawLayer);
+
+      let drawInteraction = null;
+      let pendingRoadFeature = null;
+
+      const btnAddRoad = document.getElementById('btnAddRoad');
+      const drawInfo = document.getElementById('drawInfo');
+      const roadModal = document.getElementById('roadModal');
+
+      window.cancelDraw = function() {
+        if (drawInteraction) { map.removeInteraction(drawInteraction); drawInteraction = null; }
+        drawInfo.style.display = 'none';
+        btnAddRoad.innerHTML = '➕ Tambah Jalan';
+        btnAddRoad.classList.remove('active');
+        drawSource.clear();
+        pendingRoadFeature = null;
+        roadModal.style.display = 'none';
+      };
+
+      btnAddRoad.addEventListener('click', () => {
+        if (drawInteraction) return window.cancelDraw();
+
+        drawInfo.style.display = 'block';
+        btnAddRoad.innerHTML = '✖ Batal Menggambar';
+        btnAddRoad.classList.add('active');
+        drawSource.clear();
+
+        drawInteraction = new Draw({
+          source: drawSource,
+          type: 'LineString',
+          style: drawStyle
+        });
+
+        drawInteraction.on('drawend', (evt) => {
+          pendingRoadFeature = evt.feature;
+          window.cancelDraw(); // matikan interaksi
+          
+          // Buka Modal
+          const existingCodes = lineSource.getFeatures().map(f => f.get('kode') || '').filter(k => /^JL-\d+$/.test(k));
+          let maxNum = 0;
+          existingCodes.forEach(k => { const n = parseInt(k.replace('JL-','')); if (n > maxNum) maxNum = n; });
+          document.getElementById('rd-kode').value = 'JL-' + String(maxNum + 1).padStart(2, '0');
+          document.getElementById('rd-nama').value = '';
+          
+          roadModal.style.display = 'flex';
+        });
+
+        map.addInteraction(drawInteraction);
+      });
+
+      document.getElementById('rd-cancel').addEventListener('click', window.cancelDraw);
+
+      document.getElementById('rd-save').addEventListener('click', () => {
+        if (!pendingRoadFeature) return;
+        const kode = document.getElementById('rd-kode').value;
+        const nama = document.getElementById('rd-nama').value;
+        const kondisi = document.getElementById('rd-kondisi').value;
+        
+        if (!kode || !nama) return alert('Kode & Nama wajib diisi!');
+
+        const coords = pendingRoadFeature.getGeometry().getCoordinates();
+        const newFeat = new Feature({ geometry: new LineString(coords) });
+        
+        // isRouted: true agar tidak dihapus/di-route ulang oleh OSRM di main.js
+        newFeat.setProperties({
+          tipe_layer: 'line',
+          kode: kode,
+          nama: nama,
+          kondisi: kondisi,
+          warna: '#e11d48',
+          keterangan: 'Jalur buatan pengguna',
+          isManualBaru: true,
+          isRouted: true, 
+          panjang: (pendingRoadFeature.getGeometry().getLength() / 1000).toFixed(2) + ' km'
+        });
+
+        lineSource.addFeature(newFeat);
+        roadModal.style.display = 'none';
+        pendingRoadFeature = null;
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && drawInteraction) window.cancelDraw();
+      });
+
+           // =====================================================================
+      // 2. FITUR BUFFER JALAN + RATING & POPUP UI (DISEMPURNAKAN)
+      // =====================================================================
+      const bufferSource = new VectorSource();
+      const bufferLayer = new VectorLayer({
+        source: bufferSource,
+        style: new Style({
+          fill: new Fill({ color: 'rgba(59, 130, 246, 0.20)' }), // Dibuat lebih biru agar terlihat
+          stroke: new Stroke({ color: 'rgba(37, 99, 235, 0.8)', width: 2, lineDash: [10, 5] })
+        }),
+        zIndex: 0.5
+      });
+      map.addLayer(bufferLayer);
+
+      let currentRadius = 200;
+
+      function getRatingJalan(kondisi) {
+        if (!kondisi) return 3;
+        if (kondisi.includes('Sangat Baik')) return 5;
+        if (kondisi.includes('Baik')) return 4;
+        if (kondisi.includes('Sedang')) return 3;
+        if (kondisi.includes('Rusak Ringan')) return 2;
+        if (kondisi.includes('Rusak Berat')) return 1;
+        return 3;
+      }
+
+      function renderBintang(rating) {
+        const k = Math.max(0, Math.min(5, Math.round(rating)));
+        return '★'.repeat(k) + '☆'.repeat(5 - k);
+      }
+
+      function analisisBuffer(feat) {
+        const geom = feat.getGeometry();
+        const faskesDiDalam = [];
+        const breakdown = {};
+
+        if (vectorSource) {
+          vectorSource.getFeatures().forEach(f => {
+            const pt = f.getGeometry();
+            if (geom.intersectsCoordinate(pt.getCoordinates())) {
+              faskesDiDalam.push(f);
+              const jenis = f.get('jenis') || 'Lainnya';
+              breakdown[jenis] = (breakdown[jenis] || 0) + 1;
+            }
+          });
+        }
+
+        const panjangKm = parseFloat(feat.get('panjangKm')) || 0.1;
+        const kepadatan = (faskesDiDalam.length / panjangKm).toFixed(1);
+
+        return { faskesDiDalam, breakdown, panjangKm, kepadatan };
+      }
+
+      function buildBuffers() {
+        bufferSource.clear();
+        lineSource.getFeatures().forEach(lineFeat => {
+          const geom = lineFeat.getGeometry();
+          if (!geom || geom.getType() !== 'LineString') return;
+          if (geom.getCoordinates().length < 2) return;
+
+          try {
+            const coords4326 = geom.getCoordinates().map(c => toLonLat(c));
+            const line = turf.lineString(coords4326);
+            const buffered = turf.buffer(line, currentRadius, { units: 'meters' });
+            if (!buffered) return;
+
+            const bufFeat = new GeoJSON().readFeature(buffered, {
+              dataProjection: 'EPSG:4326',
+              featureProjection: 'EPSG:3857'
+            });
+
+            bufFeat.setProperties({
+              ...lineFeat.getProperties(),
+              isBuffer: true,
+              bufferMeters: currentRadius,
+              panjangKm: (geom.getLength() / 1000).toFixed(2)
+            });
+            bufferSource.addFeature(bufFeat);
+          } catch (err) { console.warn('Gagal buffer:', lineFeat.get('kode'), err); }
+        });
+      }
+
+      setTimeout(buildBuffers, 1500); 
+      lineSource.on('addfeature', () => { clearTimeout(window.__bufTimer); window.__bufTimer = setTimeout(buildBuffers, 500); });
+      lineSource.on('changefeature', () => { clearTimeout(window.__bufTimer); window.__bufTimer = setTimeout(buildBuffers, 500); });
+
+      const slider = document.getElementById('bufferSlider');
+      if (slider) {
+        slider.addEventListener('input', (e) => {
+          currentRadius = parseInt(e.target.value);
+          document.getElementById('bufferVal').textContent = currentRadius;
+          clearTimeout(window.__bufTimer);
+          window.__bufTimer = setTimeout(buildBuffers, 300);
+        });
+      }
+
+      // Hover Tooltip
+      const tooltipEl = document.createElement('div');
+      Object.assign(tooltipEl.style, {
+        position: 'absolute', background: 'rgba(15,23,42,0.92)', color: '#fff',
+        padding: '10px 14px', borderRadius: '8px', fontSize: '12px',
+        pointerEvents: 'none', display: 'none', zIndex: '9999', fontFamily: 'var(--font)',
+        boxShadow: '0 4px 12px rgba(0,0,0,0.3)'
+      });
+      map.getTargetElement().appendChild(tooltipEl);
+
+      map.on('pointermove', (evt) => {
+        const feat = map.forEachFeatureAtPixel(evt.pixel, (f, layer) => {
+          return layer === bufferLayer ? f : null;
+        });
+
+        if (feat) {
+          const kode = feat.get('kode') || '-';
+          const nama = feat.get('nama') || '-';
+          const rating = getRatingJalan(feat.get('kondisi'));
+          const stars = renderBintang(rating);
+          const info = analisisBuffer(feat);
+
+          tooltipEl.innerHTML = `
+            <div style="font-weight:700; font-size:13px; margin-bottom:4px;">${kode} — ${nama}</div>
+            <div style="color:#fbbf24; font-size:14px; letter-spacing:2px;">${stars}</div>
+            <div style="color:#cbd5e1; margin-top:4px;">Faskes: <b>${info.faskesDiDalam.length}</b> (Radius ${feat.get('bufferMeters')}m)</div>
+            <div style="color:#94a3b8; font-size:11px; margin-top:4px; font-style:italic;">Klik untuk detail</div>
+          `;
+          
+          tooltipEl.style.display = 'block';
+          tooltipEl.style.left = evt.pixel[0] + 15 + 'px';
+          tooltipEl.style.top = evt.pixel[1] + 15 + 'px';
+          map.getTargetElement().style.cursor = 'pointer';
+        } else {
+          tooltipEl.style.display = 'none';
+          map.getTargetElement().style.cursor = '';
+        }
+      });
+
+      // Klik Buffer -> Popup UI (Menggunakan Class .ol-popup agar seragam)
+      const bufferPopupEl = document.createElement('div');
+      bufferPopupEl.className = 'ol-popup'; 
+      bufferPopupEl.style.display = 'none';
+      bufferPopupEl.innerHTML = `
+        <a href="#" id="close-buf" class="ol-popup-closer">✕</a>
+        <div id="buf-content" style="padding-top: 16px;"></div>
+      `;
+      
+      const bufferPopupOverlay = new Overlay({
+        element: bufferPopupEl, positioning: 'bottom-center', offset: [0, -14], autoPan: true
+      });
+      map.addOverlay(bufferPopupOverlay);
+
+      map.on('singleclick', (evt) => {
+        const feat = map.forEachFeatureAtPixel(evt.pixel, (f, layer) => {
+          return layer === bufferLayer ? f : null;
+        });
+
+        if (feat) {
+          const kode = feat.get('kode') || '-';
+          const nama = feat.get('nama') || '-';
+          const kondisi = feat.get('kondisi') || '-';
+          const panjang = feat.get('panjangKm') || '0';
+          const rating = getRatingJalan(kondisi);
+          const stars = renderBintang(rating);
+          const info = analisisBuffer(feat);
+          
+          let chipsHtml = '';
+          Object.entries(info.breakdown).forEach(([jenis, jumlah]) => {
+            chipsHtml += `<span style="display:inline-block; background:#eff6ff; color:#1e40af; padding:3px 8px; border-radius:12px; font-size:11px; margin:2px 4px 2px 0; font-weight:600;">${jenis}: ${jumlah}</span>`;
+          });
+
+          let listHtml = '';
+          if (info.faskesDiDalam.length > 0) {
+            info.faskesDiDalam.slice(0, 5).forEach(f => {
+              listHtml += `<li style="font-size:12px; margin-bottom:4px; color:#334155;"><b>${f.get('kode')}</b> - ${f.get('nama')}</li>`;
+            });
+            if (info.faskesDiDalam.length > 5) {
+              listHtml += `<li style="font-size:11px; color:#64748b; font-style:italic;">... dan ${info.faskesDiDalam.length - 5} lainnya</li>`;
+            }
+          } else {
+            listHtml = `<li style="font-size:12px; color:#94a3b8; font-style:italic;">Tidak ada faskes dalam radius ini.</li>`;
+          }
+
+          document.getElementById('buf-content').innerHTML = `
+            <div style="padding: 0 16px;">
+              <h4 style="margin: 0 0 4px 0; font-size: 16px; color: var(--green-900);">${kode} — ${nama}</h4>
+              <div style="font-size: 11px; color: var(--muted); margin-bottom: 12px;">Radius Buffer: ${feat.get('bufferMeters')} m</div>
+            </div>
+            
+            <div style="padding: 0 16px;">
+              <div style="background:#fffbeb; border:1px solid #fef3c7; border-radius:8px; padding:10px; margin-bottom:14px; display:flex; align-items:center; gap:12px;">
+                <div style="color:#f59e0b; font-size:22px; letter-spacing:2px; line-height:1;">${stars}</div>
+                <div>
+                  <div style="font-weight:700; color:#92400e; font-size:12px;">Rating: ${rating}/5</div>
+                  <div style="font-size:11px; color:#b45309;">${kondisi}</div>
+                </div>
+              </div>
+
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;">
+                <div style="background:var(--green-50); border:1px solid var(--line); border-radius:8px; padding:10px;">
+                  <div style="font-size:10px; color:var(--muted); text-transform:uppercase; font-weight:700;">Panjang</div>
+                  <div style="font-size:14px; font-weight:800; color:var(--green-700);">${panjang} km</div>
+                </div>
+                <div style="background:var(--green-50); border:1px solid var(--line); border-radius:8px; padding:10px;">
+                  <div style="font-size:10px; color:var(--muted); text-transform:uppercase; font-weight:700;">Kepadatan</div>
+                  <div style="font-size:14px; font-weight:800; color:var(--green-700);">${info.kepadatan} faskes/km</div>
+                </div>
+              </div>
+
+              <div style="margin-bottom:12px;">
+                <div style="font-size:12px; font-weight:700; color:var(--ink); margin-bottom:6px;">Faskes di Sekitar (${info.faskesDiDalam.length}):</div>
+                ${chipsHtml ? `<div style="margin-bottom:8px;">${chipsHtml}</div>` : ''}
+                <ul style="margin:0; padding-left:16px; max-height:100px; overflow-y:auto;">${listHtml}</ul>
+              </div>
+            </div>
+          `;
+          
+          bufferPopupOverlay.setPosition(evt.coordinate);
+          tooltipEl.style.display = 'none';
+          bufferPopupEl.style.display = 'block';
+
+          document.getElementById('close-buf').onclick = (e) => {
+            e.preventDefault();
+            bufferPopupEl.style.display = 'none';
+            bufferPopupOverlay.setPosition(undefined);
+          };
+        }
+      });
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', waitForMap);
+    else waitForMap();
+  </script>
 
 </body>
 </html>
